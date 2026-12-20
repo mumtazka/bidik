@@ -12,3 +12,6 @@
 - [ ] Rebuild all variants after ABI filter, UI changes and new JNI signature. Check emulator and release packaging.
 - [x] ARM64 debug, minified QA, production APK/AAB and research built. Lint 0 errors. Fixed stale ABI output. Bundle validated and split generation finished.
 - [ ] Verify clean checkout and emulator API 26. Physical camera, legal ML clearance and production signing blocked.
+- [x] Android API 26 x86_64 lab with synthetic camera, debug and QA launched in airplane mode. Two instrumentation tests passed including 20 lifecycle cycles. Corrected preview ratio and thumbnail sampling. 100 debug JPEGs decoded. QA reached Ready, review and cancel/auto paths after host load fell.
+- [x] Rebuilt the Rust library with path remapping after private-path inspection. Earlier Gradle clients disconnected during R8. Final retry completed with two active processors, all four builds, lint, tests, AAB validation and ARM64 splits. See docs/verification/android.log, audit.log, manifest.log and clean.log.
+- [ ] Remaining gates and ownership decisions in ACCEPTANCE.csv. Physical testing, photo quality, runtime 16 KB, production model and identity/signing outstanding. Do not publish.

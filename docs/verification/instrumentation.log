@@ -1,0 +1,52 @@
++ source work/dev
+++ set -eu
+++ export ANDROID_SERIAL=emulator-5586
+++ ANDROID_SERIAL=emulator-5586
+++ export ANDROID_HOME=[local]/sdk
+++ ANDROID_HOME=[local]/sdk
+++ export PATH=[local]/sdk/platform-tools:[local]/.mimocode/bin:[local]/.kimi-code/bin:[local]/.npm-global/bin:[local]/.opencode/bin:[local]/.pi/agent/bin:[local]/.bun/bin:[local]/.local/bin:[local]/.mimocode/bin:[local]/.kimi-code/bin:[local]/.npm-global/bin:[local]/.opencode/bin:[local]/.pi/agent/bin:[local]/.codex/tmp/arg0-linux/codex-arg0yFG8Gc:[local]/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:[local]/.bun/bin:[local]/.local/bin:[local]/.mimocode/bin:[local]/.kimi-code/bin:[local]/.npm-global/bin:[local]/.opencode/bin:[local]/.pi/agent/bin:[local]/.bun/bin:[local]/.local/bin:[local]/.local/bin:[local]/.stepcode/agent/bin:[local]/.stepcode/bin:[local]/.mimocode/bin:[local]/.kimi-code/bin:[local]/.npm-global/bin:[local]/.opencode/bin:[local]/.pi/agent/bin:/usr/local/sbin:/usr/local/bin:/usr/bin:[local]/.local/share/flatpak/exports/bin:/usr/lib/jvm/default/bin:/usr/bin/site_perl:/usr/bin/vendor_perl:/usr/bin/core_perl:[local]/.turso:[local]/.local/share/JetBrains/Toolbox/scripts:[local]/.turso:[local]/.local/share/JetBrains/Toolbox/scripts:[local]/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources:[local]/.turso:[local]/.local/share/JetBrains/Toolbox/scripts:[local]/.turso
+++ PATH=[local]/sdk/platform-tools:[local]/.mimocode/bin:[local]/.kimi-code/bin:[local]/.npm-global/bin:[local]/.opencode/bin:[local]/.pi/agent/bin:[local]/.bun/bin:[local]/.local/bin:[local]/.mimocode/bin:[local]/.kimi-code/bin:[local]/.npm-global/bin:[local]/.opencode/bin:[local]/.pi/agent/bin:[local]/.codex/tmp/arg0-linux/codex-arg0yFG8Gc:[local]/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:[local]/.bun/bin:[local]/.local/bin:[local]/.mimocode/bin:[local]/.kimi-code/bin:[local]/.npm-global/bin:[local]/.opencode/bin:[local]/.pi/agent/bin:[local]/.bun/bin:[local]/.local/bin:[local]/.local/bin:[local]/.stepcode/agent/bin:[local]/.stepcode/bin:[local]/.mimocode/bin:[local]/.kimi-code/bin:[local]/.npm-global/bin:[local]/.opencode/bin:[local]/.pi/agent/bin:/usr/local/sbin:/usr/local/bin:/usr/bin:[local]/.local/share/flatpak/exports/bin:/usr/lib/jvm/default/bin:/usr/bin/site_perl:/usr/bin/vendor_perl:/usr/bin/core_perl:[local]/.turso:[local]/.local/share/JetBrains/Toolbox/scripts:[local]/.turso:[local]/.local/share/JetBrains/Toolbox/scripts:[local]/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources:[local]/.turso:[local]/.local/share/JetBrains/Toolbox/scripts:[local]/.turso
+++ lab=[local]/device
+++ mkdir -p [local]/device
+++ app=dev.bidik.camera.debug
++ adb wait-for-device
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' 1 = 1 ']'
+++ adb shell getprop ro.kernel.qemu
+++ tr -d '\r'
++ test 1 = 1
++ adb shell getprop ro.build.version.sdk
+26
++ adb shell getprop ro.product.cpu.abi
+x86_64
++ adb shell 'grep -m1 KernelPageSize /proc/self/smaps'
+KernelPageSize:        4 kB
++ adb shell input keyevent 82
++ adb install -r work/emubuild/app/build/outputs/apk/debug/app-debug.apk
+Performing Streamed Install
+Success
++ adb shell am start -W -n dev.bidik.camera.debug/dev.bidik.camera.MainActivity
+Starting: Intent { cmp=dev.bidik.camera.debug/dev.bidik.camera.MainActivity }
+Status: ok
+Activity: dev.bidik.camera.debug/dev.bidik.camera.MainActivity
+ThisTime: 1147
+TotalTime: 1147
+WaitTime: 1184
+Complete
++ sleep 3
++ capture_ui permission
++ adb exec-out screencap -p
++ magick [local]/device/permission.png -resize 320x570 [local]/device/permission-small.png
++ adb install -r work/emubuild/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+Performing Streamed Install
+Success
++ adb shell am instrument -w dev.bidik.camera.debug.test/androidx.test.runner.AndroidJUnitRunner
+
+dev.bidik.camera.CameraTest:..
+
+Time: 11.704
+
+OK (2 tests)
+
+

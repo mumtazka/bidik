@@ -1,0 +1,88 @@
+scripts/verify.sh host
+Sun Dec 20 07:05:05 UTC 2026
+HEAD
+unpacked source
+    Checking frame-tracking v1.0.0 ([local]/crates/frame-tracking)
+    Checking frame-jni v1.0.0 ([local]/crates/frame-jni)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.56s
+   Compiling frame-tracking v1.0.0 ([local]/crates/frame-tracking)
+   Compiling frame-jni v1.0.0 ([local]/crates/frame-jni)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.47s
+     Running unittests src/main.rs (target/debug/build/frame-cli/359799ade3e95fff/out/frame_cli-359799ade3e95fff)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/frame-core/293d69bae3a41038/out/frame_core-293d69bae3a41038)
+
+running 4 tests
+test integral ... ok
+test geometry::roundtrip ... ok
+test localized_detail ... ok
+test geometry_and_groups ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+     Running unittests src/lib.rs (target/debug/build/frame-infer/a1272cb6e7f3ea06/out/frame_infer-a1272cb6e7f3ea06)
+
+running 1 test
+test fallback ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/frame-jni/367afcb43d80845a/out/frame_jni-367afcb43d80845a)
+
+running 1 test
+test stride ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/frame-tracking/2fc91c2cc88e17e5/out/frame_tracking-2fc91c2cc88e17e5)
+
+running 3 tests
+test timing ... ok
+test reference_and_occlusion ... ok
+GT Motion { a: 1.0, b: 0.0, x: 5.0, y: -3.0 } estimated Motion { a: 1.0, b: 0.0, x: 5.0, y: -3.0 } inliers=120 rms=0 max_corner_px=0
+GT Motion { a: 1.03, b: 0.0, x: -5.0, y: -4.0 } estimated Motion { a: 1.030251, b: 0.00016410761, x: -5.0376434, y: -4.077446 } inliers=100 rms=0.38325313 max_corner_px=0.08610986
+GT Motion { a: 1.0, b: 0.024, x: 3.0, y: -4.0 } estimated Motion { a: 1.0003318, b: 0.023921123, x: 2.9487152, y: -4.041168 } inliers=106 rms=0.38003606 max_corner_px=0.086144954
+test motion ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+   Doc-tests frame_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests frame_infer
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests frame_jni
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests frame_tracking
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `release` profile [optimized + debuginfo] target(s) in 0.05s
+Checker self-test PASS: 6 valid and 5 invalid examples. No app tested.
+PASS wide
+PASS portrait
+PASS protected
+PASS odd
+PASS infeasible
+PASS dark
+train/val/test {"schema": 1, "weights": [-0.7816511380889388, 0.09222832180373845, -0.07211394254193217, 0.0737167505900768, -0.5507860785231119, 0.0], "release": false, "counts": [25, 3, 2], "losses": [0.4204969108984261, 0.4094935798705617, 0.40942375251159113]} sha256 e6b318428821eb840e84781f70e61bb8b90d6e1553f8a10f23d808d7d583897c
+PASS synthetic train/export/Rust inference and invalid model fallback
+100 host CLI processes, PNG decode and JSON included, ms p50/p95/p99 5.44 7.744 9.267
+PASS corrupt file, nonfinite, deterministic repeat

@@ -1,0 +1,10 @@
+Starting: Intent { cmp=dev.bidik.camera.qa/dev.bidik.camera.MainActivity }
+Status: ok
+Activity: dev.bidik.camera.qa/dev.bidik.camera.MainActivity
+ThisTime: 1121
+TotalTime: 1121
+WaitTime: 1135
+Complete
+1
+        TOTAL    35243    23260     1768        0    60970    51773     9196
+               TOTAL:    35243       TOTAL SWAP PSS:        0

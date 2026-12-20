@@ -1,0 +1,8 @@
+Research inspection only. No deserialization. Local download removed after hash and size verification.
+https://huggingface.co/LiveCompose/Adacrop-MNV3-Distilled/resolve/d314be25e3d52b2225fa83d9cdf92b8730077bef/student_best.pth
+Bytes 18336390
+sha256sum research.pth
+f8754f42dba8ec738701aaca6893803bd8ebb6ce212f75e42da8e6186c54ebb1  research.pth
+sha256sum -c model.sha
+research.pth: OK
+Distribution BLOCKED. See docs/ML.md.
