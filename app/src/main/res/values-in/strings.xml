@@ -53,7 +53,10 @@
 <string name="autoshot">Rana otomatis</string>
  <string name="countdown">%1$s · %2$d</string>
 <string name="ai">AI lokal · Luring</string>
-<string name="rank8">Gunakan Rank8 eksperimental</string>
-<string name="fallback">AI tidak tersedia. Panduan komposisi aktif.</string>
+<string name="rank8">Rank8</string>
+<string name="lite">Lite</string>
+<string name="vision">Vision V2 · Beta</string>
+<string name="source">%1$s · %2$s</string>
+<string name="fallback">Pemindaian ini memakai panduan lebih ringan.</string>
 <string name="brand">BIDIK</string>
 </resources>

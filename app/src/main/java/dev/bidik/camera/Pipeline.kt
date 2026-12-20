@@ -9,6 +9,7 @@ import kotlin.math.abs
 internal object Native {
  init { System.loadLibrary("frame_jni") }
  external fun luma(buffer:ByteBuffer,meta:IntArray):ByteArray?
+ external fun faces(data:ByteArray):Boolean
  external fun scan(image:ByteArray,w:Int,h:Int,subject:FloatArray,weights:FloatArray):FloatArray?
  external fun track(reference:ByteArray,previous:ByteArray,current:ByteArray,w:Int,h:Int,state:FloatArray):FloatArray?
 }
@@ -37,9 +38,10 @@ internal class Stability {
  }
 }
 
-internal data class Request(val id:Long,val subject:FloatArray?,val manual:FloatArray?,val selected:Int=-1)
-internal data class Result(val id:Long,val at:Long,val message:Int,val quad:FloatArray?=null,val choices:List<Pair<Bitmap,Int>>?=null)
-internal class Pipeline(private val w:Int,private val h:Int,private val ranker:()->FloatArray,private val diagnostics:Boolean=false) {
+internal data class Request(val id:Long,val subject:FloatArray?,val manual:FloatArray?,val selected:Int=-1,val engine:Engine=Engine.LITE)
+internal data class Result(val id:Long,val at:Long,val message:Int,val quad:FloatArray?=null,val choices:List<Pair<Bitmap,Int>>?=null,val engine:Engine=Engine.LITE)
+internal class Pipeline(private val w:Int,private val h:Int,private val engines:Engines,private val diagnostics:Boolean=false) {
+ private val pixels by lazy{IntArray(w*h)}
  private var id=-1L
  private var ref:ByteArray?=null
  private var prev:ByteArray?=null
@@ -89,12 +91,15 @@ internal class Pipeline(private val w:Int,private val h:Int,private val ranker:(
    ref=current;lastGood=now
    if(manual!=null){boxes=listOf(manual);return null}
    val begin=System.nanoTime()
-   val weights=ranker()
-   val list=Native.scan(current,w,h,request.subject?:floatArrayOf(),weights)?:return stop(R.string.poor)
-   if(diagnostics)android.util.Log.i("BidikPerf","scan_us=${(System.nanoTime()-begin)/1000} weights=${weights.size}")
-   if(list.isEmpty())return stop(R.string.poor)
-   boxes=list.asList().chunked(4).map{it.toFloatArray()}
-   val image=Bitmap.createBitmap(IntArray(w*h){val y=current[it].toInt() and 255;Color.rgb(y,y,y)},w,h,Bitmap.Config.ARGB_8888)
+   val ranked=engines.scan(request.engine,slow){weights->
+    Native.scan(current,w,h,request.subject?:floatArrayOf(),weights)
+   }?:return stop(R.string.poor)
+   if(diagnostics)android.util.Log.i("BidikPerf","scan_us=${(System.nanoTime()-begin)/1000} weights=${ranked.engine.count} requested=${request.engine} actual=${ranked.engine}")
+   if(ranked.boxes.isEmpty())return stop(R.string.poor)
+   boxes=ranked.boxes.asList().chunked(4).map{it.toFloatArray()}
+   fun chroma(index:Int)=proxy.planes.getOrNull(index)?.let{Chroma(it.buffer.slice(),it.rowStride,it.pixelStride)}
+   previewPixels(pixels,current,w,h,c.left,c.top,c.width(),c.height(),proxy.imageInfo.rotationDegrees,chroma(1),chroma(2))
+   val image=Bitmap.createBitmap(pixels,w,h,Bitmap.Config.ARGB_8888)
    val choices=boxes.map {
     val x=(it[0]*w).toInt();val y=(it[1]*h).toInt()
     val width=(it[2]*w).toInt()-x
@@ -104,7 +109,7 @@ internal class Pipeline(private val w:Int,private val h:Int,private val ranker:(
      else->R.string.closer
     }
    }
-   return Result(id,now,R.string.choose,choices=choices)
+   return Result(id,now,R.string.choose,choices=choices,engine=ranked.engine)
   }
   val selected=if(manual!=null)0 else request.selected
   val box=boxes.getOrNull(selected)?:boxes.first()

@@ -31,20 +31,14 @@ import java.util.concurrent.Executors
 import kotlin.math.*
 
 class MainActivity:ComponentActivity(){
- @Volatile private var weights=floatArrayOf()
- private var modelLoaded=false
- private fun enableAI()=prefs.getBoolean("rank8",packageName.endsWith(".research"))
- private fun loadRanker(){
-  if(modelLoaded || !enableAI())return
-  modelLoaded=true
-  analysis.execute{
-   weights=runCatching{
-    val obj=org.json.JSONObject(assets.open("rank8.json").bufferedReader().use{it.readText()})
-    val a=obj.getJSONArray("weights")
-    require(obj.getInt("schema")==2 && a.length()==128)
-    FloatArray(128){a.getDouble(it).toFloat().also{v->require(abs(v)<100)}}
-   }.getOrDefault(floatArrayOf())
-   if(weights.isEmpty())runOnUiThread{if(!isDestroyed)toast(R.string.fallback)}
+ private val hasVision by lazy{assets.list("")?.contains(Engine.VISION.file)==true}
+ private fun engine():Engine{
+  val saved=prefs.getString("engine",null)
+  return when {
+   saved!=null->Engine.values().firstOrNull{it.name==saved}?:Engine.LITE
+   prefs.contains("rank8")->if(prefs.getBoolean("rank8",false))Engine.RANK8 else Engine.LITE
+   hasVision&&packageName.endsWith(".research")->Engine.VISION
+   else->Engine.LITE
   }
  }
  private val lab by lazy{packageName.substringAfterLast('.') in setOf("qa","debug","research")}
@@ -230,7 +224,6 @@ class MainActivity:ComponentActivity(){
   if(retries++==0)root.postDelayed({if(session==failed)showCamera()},1200)
  }
  private fun bind(token:Long){
-  loadRanker()
   val p=requireNotNull(provider)
   val rotation=preview.display.rotation
   if(lab)preview.previewStreamState.observe(this){if(session==token)android.util.Log.i("BidikPerf","preview=$it uptime=${SystemClock.elapsedRealtime()}")}
@@ -241,7 +234,7 @@ class MainActivity:ComponentActivity(){
    if(width!=0){
     val stream=ImageAnalysis.Builder().setTargetRotation(rotation).setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
      .setResolutionSelector(ResolutionSelector.Builder().setResolutionStrategy(ResolutionStrategy(Size(width,width*3/4),ResolutionStrategy.FALLBACK_RULE_CLOSEST_LOWER_THEN_HIGHER)).build()).build()
-    val pipe=Pipeline(if(landscape)320 else 240,if(landscape)240 else 320,{if(enableAI())weights else floatArrayOf()},lab)
+    val pipe=Pipeline(if(landscape)320 else 240,if(landscape)240 else 320,Engines({it.load(assets)}),lab)
     val latest=java.util.concurrent.atomic.AtomicReference<Result?>()
     var lastStamp=0L
     var powerCheck=0L
@@ -308,14 +301,17 @@ class MainActivity:ComponentActivity(){
  private fun settings(){
   clear()
   val col=row().apply{orientation=LinearLayout.VERTICAL;setPadding(dp(20),0,dp(20),0)}
-  col.addView(CheckBox(this).apply{
-   setText(R.string.rank8);minHeight=dp(48);isChecked=enableAI()
-   setOnCheckedChangeListener{_,value->
-    prefs.edit().putBoolean("rank8",value).apply()
-    loadRanker()
-    dialog?.dismiss()
-   }
-  },-1,-2)
+  val options=RadioGroup(this)
+  val selected=engine()
+  for(model in Engine.values()){
+   if(model==Engine.VISION&&!hasVision)continue
+   options.addView(RadioButton(this).apply{
+    id=View.generateViewId();setText(model.label);minHeight=dp(48)
+    isChecked=model==selected
+    setOnClickListener{prefs.edit().putString("engine",model.name).apply()}
+   },-1,-2)
+  }
+  col.addView(options,-1,-2)
   for((key,label) in listOf("grid" to R.string.grid,"slow" to R.string.economy,"haptic" to R.string.haptic)){
    col.addView(CheckBox(this).apply{
     setText(label);minHeight=dp(48);isChecked=prefs.getBoolean(key,key=="haptic")
@@ -346,7 +342,7 @@ class MainActivity:ComponentActivity(){
    },-1,dp(48))
   }
   col.add(TextView(this).apply{setText(R.string.help)})
-  dialog=AlertDialog.Builder(this).setTitle(if(enableAI()&&weights.isNotEmpty())R.string.ai else R.string.engine).setView(ScrollView(this).apply{addView(col)}).setPositiveButton(android.R.string.ok,null).show()
+  dialog=AlertDialog.Builder(this).setTitle(R.string.engine).setView(ScrollView(this).apply{addView(col)}).setPositiveButton(android.R.string.ok,null).show()
  }
  private fun message(id:Int){
   val s=if(id==0)"" else getString(id)
@@ -398,7 +394,7 @@ class MainActivity:ComponentActivity(){
   clear(R.string.hold)
   actions.removeAllViews();actions.add(button(R.string.cancel){clear()})
   scanStarted=SystemClock.elapsedRealtime()
-  req=Request(++sequence,subject,box);status.postDelayed(stale,1300)
+  req=Request(++sequence,subject,box,engine=engine());status.postDelayed(stale,1300)
  }
  private val expire=Runnable{if(req!=null)clear(R.string.lost)}
  private val stale=Runnable{
@@ -433,7 +429,10 @@ class MainActivity:ComponentActivity(){
   }
   markers.update(result.quad,result.message)
   val hint=if(result.message==R.string.zin&&zoom>=(camera?.cameraInfo?.zoomState?.value?.maxZoomRatio?:1f))R.string.limit else result.message
-  message(if(pending)R.string.hold else hint)
+  if(result.choices!=null){
+   status.text=getString(R.string.source,getString(hint),getString(result.engine.label))
+   if(current.engine!=result.engine)toast(R.string.fallback)
+  }else message(if(pending)R.string.hold else hint)
   status.removeCallbacks(stale).also{status.removeCallbacks(expire)}
   if(current.manual!=null||current.selected>=0)status.postDelayed(stale,max(1L,250-(SystemClock.elapsedRealtime()-result.at)))
   if(optIn){

@@ -53,7 +53,10 @@
 <string name="autoshot">Auto shutter</string>
  <string name="countdown">%1$s · %2$d</string>
 <string name="ai">Local AI · Offline</string>
-<string name="rank8">Use experimental Rank8</string>
-<string name="fallback">AI unavailable. Composition guide active.</string>
+<string name="rank8">Rank8</string>
+<string name="lite">Lite</string>
+<string name="vision">Vision V2 · Beta</string>
+<string name="source">%1$s · %2$s</string>
+<string name="fallback">Using a lighter guide for this scan.</string>
 <string name="brand">BIDIK</string>
 </resources>
