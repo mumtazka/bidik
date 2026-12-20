@@ -69,6 +69,29 @@ pub extern "system" fn Java_dev_bidik_camera_Native_luma(
     .flatten()
     .unwrap_or_default()
 }
+static DETECTOR: std::sync::OnceLock<frame_core::faces::Cascade> = std::sync::OnceLock::new();
+#[no_mangle]
+pub extern "system" fn Java_dev_bidik_camera_Native_faces(
+    env: JNIEnv,
+    _: JObject,
+    data: JByteArray,
+) -> jni::sys::jboolean {
+    catch_unwind(AssertUnwindSafe(|| {
+        if DETECTOR.get().is_some() {
+            return 1;
+        }
+        let Some(c) = env
+            .convert_byte_array(data)
+            .ok()
+            .and_then(|b| frame_core::faces::Cascade::load(&b))
+        else {
+            return 0;
+        };
+        DETECTOR.get_or_init(|| c);
+        1
+    }))
+    .unwrap_or(0)
+}
 #[no_mangle]
 pub extern "system" fn Java_dev_bidik_camera_Native_scan(
     env: JNIEnv,
@@ -93,7 +116,8 @@ pub extern "system" fn Java_dev_bidik_camera_Native_scan(
         } else {
             None
         };
-        let s = Scene::new(&env.convert_byte_array(image).ok()?, w as usize, h as usize)?;
+        let pixels = env.convert_byte_array(image).ok()?;
+        let s = Scene::new(&pixels, w as usize, h as usize)?;
         let mut net = [0f32; 128];
         let ranker = if env.get_array_length(&weights).ok()? == 128 {
             env.get_float_array_region(&weights, 0, &mut net).ok()?;
@@ -102,7 +126,15 @@ pub extern "system" fn Java_dev_bidik_camera_Native_scan(
             None
         };
         let ratio = w as f64 / h as f64;
-        let (_, p) = if model.is_some() {
+        let (_, p) = if env.get_array_length(&weights).ok()? == 512 {
+            let mut params = [0f32; 512];
+            env.get_float_array_region(&weights, 0, &mut params).ok()?;
+            if let Some(result) = s.vision(&pixels, ratio, &subjects, &params, DETECTOR.get()) {
+                s.choose_vision(result)
+            } else {
+                s.recommend(ratio, &subjects, None)
+            }
+        } else if model.is_some() {
             s.propose(ratio, &subjects, model)
         } else {
             s.recommend(ratio, &subjects, ranker)

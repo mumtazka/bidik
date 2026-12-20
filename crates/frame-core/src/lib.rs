@@ -1,6 +1,7 @@
-pub mod faces;
 mod context;
+pub mod faces;
 pub mod geometry;
+pub mod vision;
 use frame_infer::{score, Features};
 pub type Rect = [f64; 4];
 pub fn valid([x, y, r, b]: Rect) -> bool {

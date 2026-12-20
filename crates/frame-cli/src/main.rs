@@ -51,6 +51,47 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .transpose()?;
     let ratio = a as f64 / b as f64;
     let modern = args.iter().any(|x| x == "--improved") || net.is_some();
+    if let Some(path) = arg("--vision") {
+        let obj: serde_json::Value = serde_json::from_slice(&std::fs::read(path)?)?;
+        let raw: Vec<f32> = serde_json::from_value(obj["weights"].clone())?;
+        let weights: [f32; 512] = raw.try_into().map_err(|_| "shape")?;
+        if obj["schema"] != 3 {
+            return Err("invalid schema".into());
+        }
+        let detector = if args.iter().any(|k| k == "--protect") {
+            Some(
+                faces::Cascade::load(&std::fs::read(
+                    std::path::Path::new(path).with_file_name("face.bin"),
+                )?)
+                .ok_or("face model")?,
+            )
+        } else {
+            None
+        };
+        let start = std::time::Instant::now();
+        let v = scene
+            .vision(&img, ratio, &subjects, &weights, detector.as_ref())
+            .ok_or("invalid weights")?;
+        let elapsed = start.elapsed().as_micros();
+        let mut out =
+            json!({"engine":"vision-v2","faces":v.faces,"gain":v.confidence,"compute_us":elapsed});
+        if args.iter().any(|k| k == "--candidates") {
+            out["candidates"] = json!(v
+                .candidates
+                .iter()
+                .zip(&v.features)
+                .map(|(p, x)| json!({"rect":p.rect,"score":p.score,"x":x}))
+                .collect::<Vec<_>>());
+        }
+        let (status, ps) = scene.choose_vision(v);
+        out["status"] = json!(status);
+        out["proposals"] = json!(ps
+            .iter()
+            .map(|p| json!({"rect":p.rect,"score":p.score}))
+            .collect::<Vec<_>>());
+        std::fs::write(arg("--json").ok_or("json")?, out.to_string())?;
+        return Ok(());
+    }
     let (status, ps) = if modern {
         scene.recommend(ratio, &subjects, net.as_ref())
     } else {
