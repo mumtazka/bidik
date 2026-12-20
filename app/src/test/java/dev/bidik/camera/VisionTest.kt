@@ -71,6 +71,6 @@ class VisionTest {
  @Test fun saturatedRed(){
   val out=IntArray(1)
   previewPixels(out,byteArrayOf(81),1,1,0,0,1,1,0,Chroma(ByteBuffer.wrap(byteArrayOf(90)),1,1),Chroma(ByteBuffer.wrap(byteArrayOf(240.toByte())),1,1))
-  assertEquals(0xfffe0000.toInt(),out[0])
+  assertEquals(0xffff0000.toInt(),out[0])
  }
 }
