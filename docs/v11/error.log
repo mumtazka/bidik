@@ -1,0 +1,18 @@
+12-20 22:39:03.307  3134  3134 F DEBUG   :     #00 pc 00000af0  [vdso:f2048000] (__kernel_vsyscall+16)
+12-20 22:39:03.307  3134  3134 F DEBUG   :     #01 pc 00083edc  /system/lib/libc.so (tgkill+28)
+12-20 22:39:03.307  3134  3134 F DEBUG   :     #02 pc 0002e38e  /system/lib/libc.so (abort+110)
+12-20 22:39:03.307  3134  3134 F DEBUG   :     #03 pc 00007565  /system/lib/libbase.so (_ZN7android4base14DefaultAborterEPKc+37)
+12-20 22:39:03.307  3134  3134 F DEBUG   :     #07 pc 000cfb24  /system/lib/libcameraservice.so (_ZN7android23CameraHardwareInterface13setParametersERKNS_16CameraParametersE+132)
+12-20 22:39:03.307  3134  3134 F DEBUG   :     #08 pc 0009c93a  /system/lib/libcameraservice.so (_ZN7android12CameraClient13setParametersERKNS_7String8E+362)
+12-20 22:39:03.307  3134  3134 F DEBUG   :     #09 pc 00038558  /system/lib/libcamera_client.so (_ZN7android8hardware8BnCamera10onTransactEjRKNS_6ParcelEPS2_j+760)
+12-20 22:39:03.307  3134  3134 F DEBUG   :     #10 pc 00038ae0  /system/lib/libcamera_client.so (_ZThn4_N7android8hardware8BnCamera10onTransactEjRKNS_6ParcelEPS2_j+48)
+12-20 22:39:03.307  3134  3134 F DEBUG   :     #15 pc 00000a74  /system/bin/cameraserver (main+228)
+12-20 22:39:03.307  3134  3134 F DEBUG   :     #17 pc 000008e1  /system/bin/cameraserver (_start+97)
+12-20 22:39:02.944  1384  1598 F libc    : Fatal signal 6 (SIGABRT), code -6 in tid 1598 (HwBinder:1384_1)
+12-20 22:39:03.005  3123  3123 F DEBUG   : pid: 1384, tid: 1598, name: HwBinder:1384_1  >>> /vendor/bin/hw/android.hardware.camera.provider@2.4-service <<<
+12-20 22:39:03.005  3123  3123 F DEBUG   : signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+12-20 22:39:03.007  3123  3123 F DEBUG   : Abort message: 'Pure virtual function called!'
+12-20 22:39:03.193  1473  1473 F libc    : Fatal signal 6 (SIGABRT), code -6 in tid 1473 (cameraserver)
+12-20 22:39:03.294  3134  3134 F DEBUG   : pid: 1473, tid: 1473, name: cameraserver  >>> /system/bin/cameraserver <<<
+12-20 22:39:03.294  3134  3134 F DEBUG   : signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+12-20 22:39:03.295  3134  3134 F DEBUG   : Abort message: 'Status.cpp:142] Attempted to retrieve value from failed HIDL call: Status(EX_TRANSACTION_FAILED): 'DEAD_OBJECT: ''

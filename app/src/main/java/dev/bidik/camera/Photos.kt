@@ -1,4 +1,5 @@
 package dev.bidik.camera
+import androidx.core.content.edit
 
 import android.content.*
 import android.graphics.*
@@ -35,6 +36,7 @@ internal object Photos {
       val info=BitmapFactory.Options().apply{inJustDecodeBounds=true;inSampleSize=1}
       BitmapFactory.decodeFile(tmp.path,info)
       require(info.outWidth>0&&info.outHeight>0)
+      if(context.packageName.substringAfterLast('.') in setOf("qa","debug","research"))android.util.Log.i("BidikPerf","jpeg=${info.outWidth}x${info.outHeight}")
       val uri=if(Build.VERSION.SDK_INT>=29){
        val resolver=context.contentResolver
        val cv=ContentValues().apply{
@@ -55,7 +57,7 @@ internal object Photos {
        check(tmp.renameTo(file))
        FileProvider.getUriForFile(context,context.packageName+".photos",file)
       }
-      context.getSharedPreferences("camera",0).edit().putString("last",uri.toString()).apply()
+      context.getSharedPreferences("camera",0).edit { putString("last",uri.toString()) }
       uri
      }.getOrNull())
     }

@@ -1,17 +1,65 @@
 {
- "release": [],
- "research": [{
-  "id": "LiveCompose/Adacrop-MNV3-Distilled",
-  "url": "https://huggingface.co/LiveCompose/Adacrop-MNV3-Distilled",
-  "revision": "d314be25e3d52b2225fa83d9cdf92b8730077bef",
-  "file": "student_best.pth",
-  "bytes":18336390,
-  "sha256":"f8754f42dba8ec738701aaca6893803bd8ebb6ce212f75e42da8e6186c54ebb1",
-  "input":"RGB resize 224x224 float NCHW 0..1",
-  "output":"sigmoid cxcywh, unverified parity",
-  "opset":null,
-  "license":"MIT card, underlying code and training data distribution unresolved",
-  "approved":false,"evaluation":"hash only"
- }],
- "linear":{"schema":1,"features":["retention","density","edge_safety","balance","resolution","placement"],"approved":false}
+  "release": [
+    "rank8"
+  ],
+  "research": [
+    {
+      "id": "LiveCompose/Adacrop-MNV3-Distilled",
+      "url": "https://huggingface.co/LiveCompose/Adacrop-MNV3-Distilled",
+      "revision": "d314be25e3d52b2225fa83d9cdf92b8730077bef",
+      "file": "student_best.pth",
+      "bytes": 18336390,
+      "sha256": "f8754f42dba8ec738701aaca6893803bd8ebb6ce212f75e42da8e6186c54ebb1",
+      "input": "RGB resize 224x224 float NCHW 0..1",
+      "output": "sigmoid cxcywh, unverified parity",
+      "opset": null,
+      "license": "MIT card, underlying code and training data distribution unresolved",
+      "approved": false,
+      "evaluation": "hash only"
+    }
+  ],
+  "linear": {
+    "schema": 1,
+    "features": [
+      "retention",
+      "density",
+      "edge_safety",
+      "balance",
+      "resolution",
+      "placement"
+    ],
+    "approved": false
+  },
+  "rank8": {
+    "schema": 2,
+    "rights": "CC0-1.0 independent parameters",
+    "data": "models/photos.json",
+    "dataset_sha256": "a9ade0bacb92e3a918fd12b31ed4f8d2c3543682390c6a343d714bce06d1ae59",
+    "input": [
+      "retention",
+      "density",
+      "edge_safety",
+      "balance",
+      "resolution",
+      "placement",
+      "quiet",
+      "center",
+      "thirds",
+      "peak",
+      "inner",
+      "head",
+      "foot",
+      "side"
+    ],
+    "network": "14x8 tanh, linear output, row-major W,b,v",
+    "runtime": "Rust CPU FP32",
+    "production": "optional, default off",
+    "sha256": "5e30c776da8ad6b7bf69f65ebcc39a5f07178a6b538a4258c30857c142e81ddc",
+    "bytes": 1990,
+    "file": "assets/rank8.json",
+    "revision": "1.1.0",
+    "opset": 17,
+    "output": "relative score only",
+    "preprocess": "upright Y, integral gradient, 14 features, standardization folded into W and b"
+  }
 }

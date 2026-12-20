@@ -1,0 +1,10 @@
+scenario,p50_ms,p95_ms,losses_30,corner_error_px,drift_10px,reacquired
+still,0.1997,0.2533,0,0,0,true
+translation,0.5746,0.6472,0,0,0,true
+rotation,0.6053,0.7492,0,0.16917641,0.6151316,true
+zoom,0.5992,0.7205,0,0.19475791,0.68311054,true
+fast,2.8060,3.1001,0,0,0,true
+occlusion,0.5424,0.6610,30,,,true
+dark,0.6643,0.9109,0,0,0,true
+flat,0.2144,0.3767,30,,,false
+cut,2.0120,2.1119,30,,,true

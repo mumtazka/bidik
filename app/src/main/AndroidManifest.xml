@@ -2,7 +2,7 @@
  <uses-permission android:name="android.permission.CAMERA"/>
  <uses-feature android:name="android.hardware.camera" android:required="true"/>
  <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
- <application android:label="Bidik" android:theme="@style/Bidik" android:allowBackup="false" android:dataExtractionRules="@xml/extraction" tools:targetApi="31" android:icon="@mipmap/ic_launcher" android:usesCleartextTraffic="false" android:supportsRtl="true">
+ <application android:label="Bidik" android:theme="@style/Bidik" android:fullBackupContent="@xml/backup" android:allowBackup="false" android:dataExtractionRules="@xml/extraction" tools:targetApi="31" android:icon="@mipmap/ic_launcher" android:usesCleartextTraffic="false" android:supportsRtl="true">
   <activity android:name=".MainActivity" android:exported="true">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity>

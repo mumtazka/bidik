@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penilaian komposisi</title>
+<style>
+:root{background:#111514;color:#f2f5f2;font:17px system-ui;color-scheme:dark}
+body{max-width:920px;margin:5vh auto;padding:20px}
+main{display:flex;gap:10px}main button{width:50%;padding:6px}
+img{width:100%;display:block}
+button,input{padding:.8em 1.1em;font:inherit;background:#202b27;color:inherit;border-radius:10px;border:1px solid #405048}
+button{cursor:pointer}button:focus-visible,button[aria-pressed=true]{border-color:#c4f579;color:#c4f579}
+#status{color:#c4f579}nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+p{max-width:70ch;line-height:1.5}
+button:disabled{opacity:.45}input{width:10em}small{color:#bec7bf}
+</style>
+<h1>Komposisi mana yang Anda pilih?</h1>
+<p>Pertimbangkan posisi subjek, bagian yang terpotong, ruang kosong dan latar. Pilih seri jika hasilnya sama atau keduanya setara. Anda dapat mengubah pilihan sebelum mengunduh.</p>
+<label>Kode anonim <input id="who" maxlength="32" autocomplete="off" placeholder="mis. P07"></label>
+<p id="status" aria-live="polite"></p>
+<main><button id="a"><img alt="Foto A">A</button><button id="b"><img alt="Foto B">B</button></main>
+<nav><button id="tie">Seri</button><button id="back">Sebelumnya</button><button id="next">Berikutnya</button><button id="save">Unduh CSV</button></nav>
+<p><small>Jawaban hanya di memori halaman. Unduh sebelum menutup. Kode anonim hanya boleh memuat huruf, angka, garis bawah atau tanda hubung, diawali huruf atau angka.</small></p>
+<script>
+const el=id=>document.getElementById(id), votes=Array(48).fill('');let i=0;
+function show(){
+ for(const side of ['a','b'])el(side).firstElementChild.src=i+'-'+side.toUpperCase()+'.png';
+ for(const k of ['a','b','tie'])el(k).setAttribute('aria-pressed',String(votes[i].toLowerCase()===k));
+ el('status').textContent='Pasangan '+(i+1)+' / 48  ·  '+votes.filter(Boolean).length+' jawaban';
+ el('back').disabled=i===0;el('next').disabled=i===47;el('save').disabled=votes.includes('');
+}
+for(const k of ['a','b','tie'])el(k).onclick=()=>{votes[i]=k==='tie'?k:k.toUpperCase();if(i<47)i++;show()};
+el('back').onclick=()=>{i--;show()};el('next').onclick=()=>{i++;show()};
+el('save').onclick=()=>{
+ const id=el('who').value.trim();if(!/^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$/.test(id)){el('who').focus();return}
+ const blob=new Blob(['id,rater,vote\n'+votes.map((v,j)=>[j,id,v].join(',')).join('\n')+'\n'],{type:'text/csv'});
+ const a=document.createElement('a');a.download='votes-'+id+'.csv';a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+};show()
+</script></html>

@@ -1,3 +1,7 @@
+# Riwayat 1.0.0
+
+Dokumen ini merekam model lama. Untuk model 1.1.0 lihat RANK8.md.
+
 # Model dan evaluasi
 
 Checkpoint [LiveCompose](https://huggingface.co/LiveCompose/Adacrop-MNV3-Distilled) hanya diperiksa ukuran dan SHA-256. [common.py](https://huggingface.co/LiveCompose/Adacrop-MNV3-Distilled/blob/main/common.py) memperlihatkan resize dan ToTensor serta bbox sigmoid. [Quickstart](https://github.com/LiveCompose/LiveCompose/blob/main/QUICKSTART.md) mendeskripsikan distilasi. [Kartu data](https://huggingface.co/datasets/LiveCompose/LiveCompose-outpainted) membatasi pemakaian. Hubungan seluruh data dengan turunan dan izin kode belum dibuktikan. Model tidak dideserialisasi, dijalankan atau dikemas. Paritas ONNX, INT8, ORT dan pengujian perangkat belum berjalan. Minta bukti izin sebelum melanjutkan riset model tersebut.

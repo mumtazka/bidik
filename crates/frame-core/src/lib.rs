@@ -1,3 +1,4 @@
+mod context;
 pub mod geometry;
 use frame_infer::{score, Features};
 pub type Rect = [f64; 4];
@@ -98,16 +99,35 @@ impl Scene {
         subjects: &[Rect],
         model: Option<Features>,
     ) -> (&'static str, Vec<Proposal>) {
+        self.select(self.generate(ratio, subjects, model, false))
+    }
+    fn generate(
+        &self,
+        ratio: f64,
+        subjects: &[Rect],
+        model: Option<Features>,
+        modern: bool,
+    ) -> Vec<Proposal> {
         let k = ratio * self.h as f64 / self.w as f64;
         if !(0.001..=1000.).contains(&k) {
-            return ("no_fit", vec![]);
+            return vec![];
         }
         let mut all = vec![];
-        for scale in [1., 0.88, 0.76, 0.64, 0.52] {
+        for scale in [1., 0.88, 0.76, 0.64, 0.52, 0.94, 0.82, 0.70]
+            .into_iter()
+            .take(if modern { 8 } else { 5 })
+        {
             let (w, h) = (scale * k.min(1.), scale * (1. / k).min(1.));
             let mut add = |x: f64, y: f64| {
                 let (x, y) = (x.clamp(0., 1. - w), y.clamp(0., 1. - h));
                 let rect = [x, y, x + w, y + h];
+                if modern
+                    && (all.len() >= 128
+                        || subjects.iter().any(|&s| overlap(rect, s) + 1e-10 < area(s))
+                        || all.iter().any(|p: &Proposal| p.rect == rect))
+                {
+                    return;
+                }
                 if let Some(features) = self.features(rect, subjects) {
                     all.push(Proposal {
                         rect,
@@ -127,6 +147,9 @@ impl Scene {
                 }
             }
         }
+        all
+    }
+    fn select(&self, mut all: Vec<Proposal>) -> (&'static str, Vec<Proposal>) {
         if all.is_empty() {
             return ("no_fit", vec![]);
         }

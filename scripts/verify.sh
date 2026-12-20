@@ -12,8 +12,9 @@ case ${1:-all} in
  python3 tests/external/check_crops.py --self-test
  python3 tests/external/check_crops.py "$PWD/target/release/frame-cli"
  python3 tools/train.py --smoke
- python3 tools/regression.py;;
- android) ./gradlew testDebugUnitTest lintDebug assembleDebug assembleQa assembleRelease bundleRelease assembleDebugAndroidTest;;
+ python3 tools/regression.py
+ python3 tools/test_device.py;;
+ android) ./gradlew testDebugUnitTest lintDebug assembleDebug assembleQa assembleRelease bundleRelease assembleDebugAndroidTest assembleResearch;;
  device)
  : "${ANDROID_SERIAL:?only authorized lab emulator}"
  [[ "$ANDROID_SERIAL" == emulator-* ]]

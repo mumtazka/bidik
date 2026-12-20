@@ -1,3 +1,7 @@
+# Keputusan 1.1.0
+
+Dokumen historis di bawah berlaku untuk 1.0.0. Perubahan algoritma dan model ada di RANK8.md dan CHANGELOG.md.
+
 # Keputusan rekayasa
 
 - Kotlin Views, PreviewView dan Canvas. UseCaseGroup berbagi ViewPort setelah tata letak. Ukuran area bidik 3:4 atau 4:3. Koordinat tap dikirim melalui meteringPointFactory. Overlay dikalikan ukuran area yang identik dengan crop tegak. Tidak memakai CoordinateTransform eksplisit. Uji chart masih diperlukan untuk batas piksel, rotasi 180°, stabilisasi dan perbedaan OEM.

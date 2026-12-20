@@ -39,12 +39,37 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .filter(|v| v["schema"] == 1)
         .and_then(|v| serde_json::from_value::<[f64; 6]>(v["weights"].clone()).ok())
         .filter(|v| v.iter().all(|x| x.abs() < 100.));
-    let (status, ps) = scene.propose(a as f64 / b as f64, &subjects, model);
+    let net = arg("--network")
+        .map(|path| -> Result<[f32; 128], Box<dyn std::error::Error>> {
+            let obj: serde_json::Value = serde_json::from_slice(&std::fs::read(path)?)?;
+            let v: Vec<f32> = serde_json::from_value(obj["weights"].clone())?;
+            if obj["schema"] != 2 || v.iter().any(|x| x.abs() >= 100.) {
+                return Err("invalid network".into());
+            }
+            v.try_into().map_err(|_| "shape".into())
+        })
+        .transpose()?;
+    let ratio = a as f64 / b as f64;
+    let modern = args.iter().any(|x| x == "--improved") || net.is_some();
+    let (status, ps) = if modern {
+        scene.recommend(ratio, &subjects, net.as_ref())
+    } else {
+        scene.propose(ratio, &subjects, model)
+    };
+    let candidates = if args.iter().any(|x| x == "--candidates") {
+        scene
+            .candidates(ratio, &subjects, net.as_ref())
+            .iter()
+            .map(|p| json!({"rect":p.rect,"x":scene.context(p,&subjects),"score":p.score}))
+            .collect::<Vec<_>>()
+    } else {
+        vec![]
+    };
     let features = arg("--features")
         .map(parse)
         .transpose()?
         .and_then(|r| scene.features(r, &subjects));
-    let result = json!({"status":status,"engine":if model.is_some(){"linear"}else{"heuristic"},"features":features,"proposals":ps.iter().map(|p|json!({"rect":p.rect,"score":p.score,"features":p.features})).collect::<Vec<_>>()});
+    let result = json!({"candidates":candidates,"status":status,"engine":if net.is_some(){"rank8"}else if modern{"context"}else if model.is_some(){"linear"}else{"heuristic"},"features":features,"proposals":ps.iter().map(|p|json!({"rect":p.rect,"score":p.score,"features":p.features})).collect::<Vec<_>>()});
     std::fs::write(arg("--json").ok_or("json")?, result.to_string())?;
     Ok(())
 }

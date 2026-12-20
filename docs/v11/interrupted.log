@@ -1,0 +1,45 @@
+['TOTAL    30618    17028     6840        0    35732    29457     6274', 'TOTAL:    30618       TOTAL SWAP PSS:        0']
+1 611673 (1280, 960) EXIF orientation 6 wall including adb 1.104
+2 611673 (1280, 960) EXIF orientation 6 wall including adb 0.838
+3 611673 (1280, 960) EXIF orientation 6 wall including adb 0.871
+4 611673 (1280, 960) EXIF orientation 6 wall including adb 0.687
+5 611673 (1280, 960) EXIF orientation 6 wall including adb 1.007
+6 611673 (1280, 960) EXIF orientation 6 wall including adb 1.789
+7 611673 (1280, 960) EXIF orientation 6 wall including adb 1.182
+8 611673 (1280, 960) EXIF orientation 6 wall including adb 1.128
+9 611673 (1280, 960) EXIF orientation 6 wall including adb 1.115
+10 611673 (1280, 960) EXIF orientation 6 wall including adb 1.144
+11 611673 (1280, 960) EXIF orientation 6 wall including adb 1.193
+12 611673 (1280, 960) EXIF orientation 6 wall including adb 1.384
+13 611673 (1280, 960) EXIF orientation 6 wall including adb 1.096
+14 611673 (1280, 960) EXIF orientation 6 wall including adb 1.56
+15 611673 (1280, 960) EXIF orientation 6 wall including adb 1.192
+16 611673 (1280, 960) EXIF orientation 6 wall including adb 1.287
+17 611673 (1280, 960) EXIF orientation 6 wall including adb 1.181
+18 611673 (1280, 960) EXIF orientation 6 wall including adb 1.346
+19 611673 (1280, 960) EXIF orientation 6 wall including adb 1.155
+20 611673 (1280, 960) EXIF orientation 6 wall including adb 1.243
+21 611673 (1280, 960) EXIF orientation 6 wall including adb 1.355
+22 611673 (1280, 960) EXIF orientation 6 wall including adb 1.096
+error: closed
+Traceback (most recent call last):
+  File "[local]/tools/stress.py", line 28, in <module>
+    now=names()
+  File "[local]/tools/stress.py", line 15, in names
+    return set(shell("run-as",app,"ls","files/photos").splitlines())
+               ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[local]/tools/stress.py", line 8, in shell
+    return adb("shell",*cmd).decode().strip()
+           ~~~^^^^^^^^^^^^^^
+  File "[local]/tools/stress.py", line 6, in adb
+    return subprocess.check_output(["adb",*cmd],timeout=30)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['adb', 'shell', 'run-as', 'dev.bidik.camera.debug', 'ls', 'files/photos']' returned non-zero exit status 1.

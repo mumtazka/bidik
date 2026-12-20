@@ -1,0 +1,10 @@
+
+dev.bidik.camera.CameraTest:..
+dev.bidik.camera.RankTest:..
+
+Time: 7.276
+
+OK (4 tests)
+
+
+12-20 22:41:40.672  2715  2731 I BidikPerf: golden_scan_us p50=969 p95=2120 p99=2810

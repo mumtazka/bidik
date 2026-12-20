@@ -1,0 +1,25 @@
+
+Welcome to Gradle 9.9.4!
+
+Here are the highlights of this release:
+ - Performance improvements for Kotlin DSL compilation
+ - Test filtering for non-method JUnit Platform tests
+ - Wrapper settings preserved on upgrade
+ - Predefined groups in the Problems API
+
+For more details see https://docs.gradle.org/9.9.4/release-notes.html
+
+
+------------------------------------------------------------
+Gradle 9.9.4
+------------------------------------------------------------
+
+Build time:    2026-12-10 13:31:58 UTC
+Revision:      2ba2e7612d71111c28a471d1c68e0a7bf8605a7c
+
+Kotlin:        2.4.21
+Groovy:        4.0.33
+Ant:           Apache Ant(TM) version 1.10.17 compiled on April 6 2026
+Launcher JVM:  21.0.13.1 (Arch Linux 21.0.13.1+2)
+Daemon JVM:    /usr/lib/jvm/java-21-openjdk (no Daemon JVM specified, using current Java home)
+OS:            Linux 7.3.9-arch1-1 amd64

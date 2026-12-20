@@ -17,7 +17,7 @@
  <string name="lost">Target lost. Scan again.</string>
  <string name="poor">Need more detail or light</string>
  <string name="saved">Photo saved</string>
- <string name="error">Cannot save. Check storage.</string>
+ <string name="error">Photo not saved. Check camera and free space.</string>
  <string name="review">Last photo</string>
  <string name="share">Share</string>
  <string name="export">Save a copy</string>
@@ -52,4 +52,8 @@
  <string name="viewfinder">Viewfinder</string>
 <string name="autoshot">Auto shutter</string>
  <string name="countdown">%1$s · %2$d</string>
+<string name="ai">Local AI · Offline</string>
+<string name="rank8">Use experimental Rank8</string>
+<string name="fallback">AI unavailable. Composition guide active.</string>
+<string name="brand">BIDIK</string>
 </resources>

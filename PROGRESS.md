@@ -15,3 +15,12 @@
 - [x] Android API 26 x86_64 lab with synthetic camera, debug and QA launched in airplane mode. Two instrumentation tests passed including 20 lifecycle cycles. Corrected preview ratio and thumbnail sampling. 100 debug JPEGs decoded. QA reached Ready, review and cancel/auto paths after host load fell.
 - [x] Rebuilt the Rust library with path remapping after private-path inspection. Earlier Gradle clients disconnected during R8. Final retry completed with two active processors, all four builds, lint, tests, AAB validation and ARM64 splits. See docs/verification/android.log, audit.log, manifest.log and clean.log.
 - [ ] Remaining gates and ownership decisions in ACCEPTANCE.csv. Physical testing, photo quality, runtime 16 KB, production model and identity/signing outstanding. Do not publish.
+
+# Bidik 1.1.0
+- [x] Basis 3703bf6, pembanding CLI dan profiler sebelum perubahan.
+- [x] 64 gambar CC0, 44 latih, 8 validasi, 12 evaluasi. Rank8 telah dijalankan pada foto. Skor numerik dan cakupan region diuji oleh tools/rank/validate.py.
+- [x] Pencarian piramida, konfirmasi acuan, pooling JNI, timeout pemulihan, gyro dan kontrol AI.
+- [x] Uji ulang setelah timestamp negatif. Uji JNI golden dan emulator 26 lulus. QA menyimpan JPEG chart. Dua kegagalan vendor kamera virtual pada foto 819 dicatat.
+- [x] Tambahan 12 foto evaluasi, ONNX Runtime tiga presisi dan stress 100 JPEG.
+- [x] ARM64, audit bundel dan APK, lihat docs/v11.
+- [ ] Perangkat fisik, runtime 16 KB, studi preferensi manusia, hak dan proses distribusi. Lihat ACCEPTANCE.csv.

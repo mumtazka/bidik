@@ -23,7 +23,7 @@ else:
         pair=(r["id"],r["rater"])
         if not pair[1] or pair in seen or vote not in ["A","B","tie"]:raise ValueError(pair)
         seen.add(pair)
-        groups[k["category"]][k["scene"]].append(0 if vote=="tie" else 1 if vote==k["candidate"] else -1)
+        groups[(k.get("baseline","legacy"),k["category"])][k["scene"]].append(0 if vote=="tie" else 1 if vote==k["candidate"] else -1)
     for category,scenes in groups.items():
         data=list(scenes.values())
         votes=sum(data,[]);ci=[]

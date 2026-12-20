@@ -1,0 +1,5 @@
+12-20 22:46:24.459  4909  4948 I BidikPerf: scan_us=7230 weights=0
+12-20 22:46:24.482  4909  4909 I BidikPerf: tap_ms=145
+12-20 22:46:38.780  4909  4948 I BidikPerf: scan_us=1248 weights=0
+12-20 22:46:38.781  4909  4909 I BidikPerf: tap_ms=133
+12-20 22:46:43.732  4909  4926 I BidikPerf: jpeg=1280x960

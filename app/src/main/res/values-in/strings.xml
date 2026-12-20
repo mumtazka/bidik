@@ -17,7 +17,7 @@
  <string name="lost">Target hilang. Pindai ulang.</string>
  <string name="poor">Perlu detail atau cahaya tambahan</string>
  <string name="saved">Foto tersimpan</string>
- <string name="error">Gagal menyimpan. Periksa penyimpanan.</string>
+ <string name="error">Foto gagal disimpan. Periksa kamera dan ruang kosong.</string>
  <string name="review">Foto terakhir</string>
  <string name="share">Bagikan</string>
  <string name="export">Simpan salinan</string>
@@ -52,4 +52,8 @@
  <string name="viewfinder">Jendela bidik</string>
 <string name="autoshot">Rana otomatis</string>
  <string name="countdown">%1$s · %2$d</string>
+<string name="ai">AI lokal · Luring</string>
+<string name="rank8">Gunakan Rank8 eksperimental</string>
+<string name="fallback">AI tidak tersedia. Panduan komposisi aktif.</string>
+<string name="brand">BIDIK</string>
 </resources>

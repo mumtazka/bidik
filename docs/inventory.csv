@@ -1,8 +1,8 @@
 system,id,version,declared license,source
-Gradle,androidx.activity:activity,1.10.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.activity:activity,1.13.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,androidx.annotation:annotation-experimental,1.4.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
-Gradle,androidx.annotation:annotation-jvm,1.8.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
-Gradle,androidx.annotation:annotation,1.8.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.annotation:annotation-jvm,1.9.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.annotation:annotation,1.9.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,androidx.appcompat:appcompat-resources,1.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,androidx.appcompat:appcompat,1.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,androidx.arch.core:core-common,2.2.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
@@ -14,13 +14,18 @@ Gradle,androidx.camera:camera-core,1.5.3,"The Apache Software License, Version 2
 Gradle,androidx.camera:camera-lifecycle,1.5.3,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,androidx.camera:camera-video,1.5.3,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,androidx.camera:camera-view,1.5.3,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.collection:collection-jvm,1.4.2,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,androidx.collection:collection,1.0.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
-Gradle,androidx.collection:collection,1.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.collection:collection,1.4.2,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.compose.runtime:runtime-annotation-android,1.9.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.compose.runtime:runtime-annotation,1.9.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,androidx.concurrent:concurrent-futures-ktx,1.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.concurrent:concurrent-futures-ktx,1.2.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,androidx.concurrent:concurrent-futures,1.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
-Gradle,androidx.core:core-ktx,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.concurrent:concurrent-futures,1.2.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.core:core-ktx,1.18.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,androidx.core:core-viewtree,1.0.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
-Gradle,androidx.core:core,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.core:core,1.18.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,androidx.cursoradapter:cursoradapter,1.0.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,androidx.customview:customview,1.0.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,androidx.drawerlayout:drawerlayout,1.0.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
@@ -34,14 +39,16 @@ Gradle,androidx.lifecycle:lifecycle-runtime,2.6.2,"The Apache Software License, 
 Gradle,androidx.lifecycle:lifecycle-viewmodel-savedstate,2.6.2,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,androidx.lifecycle:lifecycle-viewmodel,2.6.2,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,androidx.loader:loader,1.0.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.navigationevent:navigationevent-android,1.0.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.navigationevent:navigationevent,1.0.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,androidx.profileinstaller:profileinstaller,1.4.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,androidx.savedstate:savedstate,1.2.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,androidx.startup:startup-runtime,1.1.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
-Gradle,androidx.test.services:storage,1.5.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
-Gradle,androidx.test:core,1.6.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
-Gradle,androidx.test:monitor,1.7.2,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
-Gradle,androidx.test:rules,1.6.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
-Gradle,androidx.test:runner,1.6.2,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.test.services:storage,1.6.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.test:core,1.7.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.test:monitor,1.8.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.test:rules,1.7.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.test:runner,1.7.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,androidx.tracing:tracing-ktx,1.2.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,androidx.tracing:tracing,1.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,androidx.tracing:tracing,1.2.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
@@ -62,26 +69,13 @@ Gradle,org.jetbrains.kotlin:kotlin-daemon-client,2.3.10,Apache-2.0,http://www.ap
 Gradle,org.jetbrains.kotlin:kotlin-daemon-embeddable,2.3.10,Apache-2.0,http://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,org.jetbrains.kotlin:kotlin-reflect,1.6.10,"The Apache License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,org.jetbrains.kotlin:kotlin-script-runtime,2.3.10,Apache-2.0,http://www.apache.org/licenses/LICENSE-2.0.txt
-Gradle,org.jetbrains.kotlin:kotlin-stdlib-common,2.3.10,Apache-2.0,http://www.apache.org/licenses/LICENSE-2.0.txt
-Gradle,org.jetbrains.kotlin:kotlin-stdlib-jdk7,1.8.0,"The Apache License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
-Gradle,org.jetbrains.kotlin:kotlin-stdlib-jdk7,1.8.20,"The Apache License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
-Gradle,org.jetbrains.kotlin:kotlin-stdlib-jdk8,1.8.0,"The Apache License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
-Gradle,org.jetbrains.kotlin:kotlin-stdlib-jdk8,1.8.20,"The Apache License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,org.jetbrains.kotlin:kotlin-stdlib,2.3.10,Apache-2.0,http://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,org.jetbrains.kotlin:kotlin-tooling-core,2.3.10,Apache-2.0,http://www.apache.org/licenses/LICENSE-2.0.txt
-Gradle,org.jetbrains.kotlinx:kotlinx-coroutines-android,1.6.4,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt
-Gradle,org.jetbrains.kotlinx:kotlinx-coroutines-android,1.7.1,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt
-Gradle,org.jetbrains.kotlinx:kotlinx-coroutines-android,1.8.1,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt
-Gradle,org.jetbrains.kotlinx:kotlinx-coroutines-bom,1.6.4,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt
-Gradle,org.jetbrains.kotlinx:kotlinx-coroutines-bom,1.7.1,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt
-Gradle,org.jetbrains.kotlinx:kotlinx-coroutines-bom,1.8.1,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt
-Gradle,org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm,1.6.4,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt
-Gradle,org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm,1.7.1,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains.kotlinx:kotlinx-coroutines-android,1.9.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains.kotlinx:kotlinx-coroutines-bom,1.9.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm,1.8.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt
-Gradle,org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm,1.8.1,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt
-Gradle,org.jetbrains.kotlinx:kotlinx-coroutines-core,1.6.4,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt
-Gradle,org.jetbrains.kotlinx:kotlinx-coroutines-core,1.7.1,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt
-Gradle,org.jetbrains.kotlinx:kotlinx-coroutines-core,1.8.1,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm,1.9.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains.kotlinx:kotlinx-coroutines-core,1.9.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,org.jetbrains:annotations,13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,org.jetbrains:annotations,23.0.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,org.jspecify:jspecify,1.0.0,"The Apache License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt

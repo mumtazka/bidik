@@ -45,12 +45,12 @@ pub struct Frame {
     pub h: usize,
 }
 impl Frame {
-    fn corners(&self) -> Vec<Point> {
+    fn corners(&self, threshold: f32) -> Vec<Point> {
         let mut pts = Vec::with_capacity(120);
         let w = self.w;
         for j in 0..10 {
             for i in 0..12 {
-                let mut best = 900.;
+                let mut best = threshold;
                 let mut p = None;
                 for y in (6 + j * (self.h - 12) / 10..6 + (j + 1) * (self.h - 12) / 10).step_by(3) {
                     for x in (6 + i * (w - 12) / 12..6 + (i + 1) * (w - 12) / 12).step_by(3) {
@@ -107,6 +107,32 @@ impl Frame {
         }
         out
     }
+    fn half(&self) -> Self {
+        let (w, h) = (self.w / 2, self.h / 2);
+        let mut data = Vec::with_capacity(w * h);
+        for y in 0..h {
+            for x in 0..w {
+                let i = 2 * (y * self.w + x);
+                let d = &self.data;
+                data.push(
+                    ((d[i] as u16
+                        + d[i + 1] as u16
+                        + d[i + self.w] as u16
+                        + d[i + self.w + 1] as u16)
+                        / 4) as u8,
+                );
+            }
+        }
+        Self { w, h, data }
+    }
+    fn flow(&self, next: &Self, coarse: (&Self, &Self), p: Point) -> Option<Point> {
+        let u = ((p.0 / 2.).floor(), (p.1 / 2.).floor());
+        if u.0 < 2. || u.1 < 2. || u.0 + 3. > coarse.0.w as f32 || u.1 + 3. > coarse.0.h as f32 {
+            return None;
+        }
+        let v = coarse.0.search(coarse.1, u, u, 13)?;
+        self.search(next, p, (p.0 + 2. * (v.0 - u.0), p.1 + 2. * (v.1 - u.1)), 2)
+    }
     pub fn estimate(&self, next: &Self) -> Option<(Motion, usize, f32)> {
         if self.w < 40
             || self.h < 40
@@ -117,23 +143,54 @@ impl Frame {
         {
             return None;
         }
-        let corners = self.corners();
-        let mut pairs = vec![];
+        let mut corners = self.corners(900.);
+        if corners.len() < 35 {
+            corners = self.corners(90.);
+        }
+        if corners.len() < 20 {
+            corners = self.corners(25.);
+        }
+        if corners.len() < 15 {
+            return None;
+        }
+        if self.data == next.data {
+            return Some((Motion::ID, corners.len(), 0.));
+        }
+        let mut pairs = Vec::with_capacity(corners.len());
         for &p in &corners {
-            if let Some(q) = self.search(next, p, p, 9) {
+            if let Some(q) = self.search(next, p, p, 6) {
                 if next
-                    .search(self, q, q, 9)
+                    .search(self, q, q, 6)
                     .is_some_and(|b| norm(sub(b, p)) <= 2.)
                 {
                     pairs.push((p, q))
                 }
             }
         }
+        if let Some(m) = Self::fit(&pairs, corners.len()) {
+            return Some(m);
+        }
+        let (a, b) = (self.half(), next.half());
+        pairs.clear();
+        for &p in &corners {
+            if let Some(q) = self.flow(next, (&a, &b), p) {
+                if next
+                    .flow(self, (&b, &a), q)
+                    .is_some_and(|back| norm(sub(back, p)) <= 2.)
+                {
+                    pairs.push((p, q))
+                }
+            }
+        }
+        Self::fit(&pairs, corners.len())
+    }
+    fn fit(pairs: &[(Point, Point)], total: usize) -> Option<(Motion, usize, f32)> {
         let n = pairs.len();
-        if n < 15 || n * 2 < corners.len() {
+        if n < 15 || n * 3 < total {
             return None;
         }
-        let mut best = vec![];
+        let mut best = Vec::with_capacity(n);
+        let mut ins = Vec::with_capacity(n);
         for i in 0..n {
             let (p, q) = pairs[i];
             let (u, v) = pairs[(i * 31 + 7) % n];
@@ -150,13 +207,15 @@ impl Frame {
                 y: 0.,
             };
             (m.x, m.y) = sub(q, m.map(p));
-            let ins: Vec<_> = pairs
-                .iter()
-                .copied()
-                .filter(|(a, b)| norm(sub(m.map(*a), *b)) < 4.)
-                .collect();
+            ins.clear();
+            ins.extend(
+                pairs
+                    .iter()
+                    .copied()
+                    .filter(|(a, b)| norm(sub(m.map(*a), *b)) < 4.),
+            );
             if ins.len() > best.len() {
-                best = ins
+                std::mem::swap(&mut best, &mut ins)
             }
             if best.len() == n {
                 break;
@@ -336,7 +395,7 @@ impl Frame {
             }
         }
         let denom = ((n * xx - sx * sx) * (n * yy - sy * sy)).sqrt();
-        n >= 120. && denom > n * n * 6. && (n * xy - sx * sy) / denom > 0.48
+        n >= 120. && denom > n * n * 6. && (n * xy - sx * sy) / denom > 0.68
     }
 }
 #[test]

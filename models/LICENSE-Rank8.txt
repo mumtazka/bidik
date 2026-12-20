@@ -1,0 +1,2 @@
+Parameter Rank8 dan label asli yang dibuat untuk proyek ini disediakan dengan dedikasi CC0 1.0 sejauh hak yang dimiliki pembuat memungkinkan. https://creativecommons.org/publicdomain/zero/1.0/legalcode.en
+Foto rujukan tetap mengikuti deklarasi sumber per entri models/photos.json. Tidak ada lisensi tambahan untuk merek, privasi atau hak pribadi.

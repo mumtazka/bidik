@@ -1,6 +1,11 @@
 package dev.bidik.camera
+import androidx.core.net.toUri
 
 import android.Manifest
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
 import android.app.AlertDialog
 import android.content.*
 import android.content.pm.*
@@ -26,6 +31,32 @@ import java.util.concurrent.Executors
 import kotlin.math.*
 
 class MainActivity:ComponentActivity(){
+ @Volatile private var weights=floatArrayOf()
+ private var modelLoaded=false
+ private fun enableAI()=prefs.getBoolean("rank8",packageName.endsWith(".research"))
+ private fun loadRanker(){
+  if(modelLoaded || !enableAI())return
+  modelLoaded=true
+  analysis.execute{
+   weights=runCatching{
+    val obj=org.json.JSONObject(assets.open("rank8.json").bufferedReader().use{it.readText()})
+    val a=obj.getJSONArray("weights")
+    require(obj.getInt("schema")==2 && a.length()==128)
+    FloatArray(128){a.getDouble(it).toFloat().also{v->require(abs(v)<100)}}
+   }.getOrDefault(floatArrayOf())
+   if(weights.isEmpty())runOnUiThread{if(!isDestroyed)toast(R.string.fallback)}
+  }
+ }
+ private val lab by lazy{packageName.substringAfterLast('.') in setOf("qa","debug","research")}
+ private val sensors by lazy{getSystemService(SensorManager::class.java)}
+ @Volatile private var motionUntil=0L
+ private val gyro=object:SensorEventListener{
+  override fun onAccuracyChanged(sensor:Sensor?,accuracy:Int){}
+  override fun onSensorChanged(e:SensorEvent){
+   val v=e.values
+   if(req!=null && v[0]*v[0]+v[1]*v[1]+v[2]*v[2]>0.015f)motionUntil=SystemClock.elapsedRealtime()+120
+  }
+ }
  private val prefs by lazy{getSharedPreferences("camera",0)}
  private val main by lazy{ContextCompat.getMainExecutor(this)}
  private val analysis=Executors.newSingleThreadExecutor()
@@ -46,6 +77,7 @@ class MainActivity:ComponentActivity(){
  private var provider:ProcessCameraProvider?=null
  private var session=0L
  private var sequence=0L
+ private var scanStarted=0L
  @Volatile private var req:Request?=null
  @Volatile private var saving=false
  @Volatile private var pending=false
@@ -76,10 +108,13 @@ class MainActivity:ComponentActivity(){
  private fun row()=LinearLayout(this).apply{gravity=Gravity.CENTER}
  private fun bar(v:View)=HorizontalScrollView(this).apply{isFillViewport=true;isHorizontalScrollBarEnabled=false;addView(v)}
  private fun button(label:String,action:()->Unit)=Button(this).apply{
-  text=label;isAllCaps=false;setTextColor(Color.WHITE);textSize=14f
+  text=label;isAllCaps=false;setTextColor(Color.WHITE);textSize=13f;typeface=Typeface.create("sans-serif-medium",Typeface.NORMAL)
   minWidth=dp(48);minimumWidth=dp(48);minHeight=dp(48)
-  setPadding(dp(10),0,dp(10),0)
-  background=GradientDrawable().apply{cornerRadius=dp(20).toFloat();setColor(0xff242b29.toInt())}
+  setPadding(dp(8),0,dp(8),0)
+  val emphasis=label==getString(R.string.scan)||label==getString(R.string.lock)||label==getString(R.string.allow)
+  if(emphasis)setTextColor(ink)
+  val bg=GradientDrawable().apply{cornerRadius=dp(24).toFloat();setColor(if(emphasis)lime else 0xff202725.toInt())}
+  background=android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x40888888),bg,null)
   setOnClickListener{action()}
  }
  private fun button(id:Int,action:()->Unit)=button(getString(id),action)
@@ -100,9 +135,12 @@ class MainActivity:ComponentActivity(){
   }
  }
  override fun onSaveInstanceState(outState:Bundle){outState.putString("export",exporting?.toString());super.onSaveInstanceState(outState)}
- override fun onResume(){super.onResume();showCamera()}
+ override fun onResume(){super.onResume()
+  sensors.getDefaultSensor(Sensor.TYPE_GYROSCOPE)?.let{sensors.registerListener(gyro,it,SensorManager.SENSOR_DELAY_GAME)}
+  showCamera()}
  override fun onPause(){
-  if(::status.isInitialized)status.removeCallbacks(stale)
+  if(::status.isInitialized)status.removeCallbacks(stale).also{status.removeCallbacks(expire)}
+  sensors.unregisterListener(gyro)
   optIn=false;auto.cancel();session++;req=null;pending=false;zoomTicket++
   dialog?.dismiss();provider?.unbindAll();camera=null;capture=null
   super.onPause()
@@ -110,7 +148,7 @@ class MainActivity:ComponentActivity(){
  override fun onDestroy(){analysis.shutdown();super.onDestroy()}
  private fun showCamera(){
   if(isFinishing||isDestroyed)return
-  if(::status.isInitialized)status.removeCallbacks(stale)
+  if(::status.isInitialized)status.removeCallbacks(stale).also{status.removeCallbacks(expire)}
   auto.cancel();pending=false;zoomTicket++
   val token=++session
   provider?.unbindAll();camera=null;capture=null;req=null;zoom=1f;manual=false
@@ -120,7 +158,7 @@ class MainActivity:ComponentActivity(){
    val column=row().apply{orientation=LinearLayout.VERTICAL;setPadding(dp(28),0,dp(28),0)}
    column.add(TextView(this).apply{setText(R.string.permission);textSize=18f;gravity=Gravity.CENTER;setPadding(0,0,0,dp(24))})
    column.add(button(if(denied)R.string.settings else R.string.allow){
-    if(denied)startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.parse("package:$packageName")))
+    if(denied)startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,"package:$packageName".toUri()))
     else{prefs.edit().putBoolean("asked",true).apply();permission.launch(Manifest.permission.CAMERA)}
    })
    root.addView(ScrollView(this).apply{isFillViewport=true;addView(column)},-1,-1)
@@ -143,7 +181,9 @@ class MainActivity:ComponentActivity(){
   thumb=ImageButton(this).apply{contentDescription=getString(R.string.review);setBackgroundColor(0xff2e3633.toInt());scaleType=ImageView.ScaleType.CENTER_CROP;setOnClickListener{review()};visibility=View.INVISIBLE}
   shutter=button(""){shoot()}.apply{
    contentDescription=getString(R.string.shutter)
-   background=GradientDrawable().apply{shape=GradientDrawable.OVAL;setColor(Color.WHITE);setStroke(dp(5),0xff65716c.toInt())}
+   val ring=GradientDrawable().apply{shape=GradientDrawable.OVAL;setColor(ink);setStroke(dp(2),Color.WHITE)}
+   val disc=GradientDrawable().apply{shape=GradientDrawable.OVAL;setColor(0xfff2f6f2.toInt())}
+   background=android.graphics.drawable.LayerDrawable(arrayOf(ring,disc)).apply{setLayerInset(1,dp(6),dp(6),dp(6),dp(6))}
    isEnabled=false
   }
   zoomButton=button("1×"){zoomTo(1f)}.apply{contentDescription=getString(R.string.zoom)}
@@ -152,7 +192,7 @@ class MainActivity:ComponentActivity(){
   bottom.addView(zoomButton,dp(64),dp(52))
   panel.addView(bottom,-1,-2)
   root.addView(ScrollView(this).apply{addView(panel)},if(landscape)min(dp(258),resources.displayMetrics.widthPixels/2) else -1,if(landscape)-1 else -2)
-  prefs.getString("last",null)?.let{thumbnail(Uri.parse(it))}
+  prefs.getString("last",null)?.let{thumbnail(it.toUri())}
   gestures()
   area.addOnLayoutChangeListener{_,left,up,right,bottom,_,_,_,_->
    val ratio=if(landscape)4f/3 else 3f/4
@@ -178,8 +218,10 @@ class MainActivity:ComponentActivity(){
   actions.add(button(R.string.retry){showCamera()})
  }
  private fun bind(token:Long){
+  loadRanker()
   val p=requireNotNull(provider)
   val rotation=preview.display.rotation
+  if(lab)preview.previewStreamState.observe(this){if(session==token)android.util.Log.i("BidikPerf","preview=$it uptime=${SystemClock.elapsedRealtime()}")}
   val view=Preview.Builder().setTargetRotation(rotation).build().also{it.setSurfaceProvider(preview.surfaceProvider)}
   val photo=ImageCapture.Builder().setTargetRotation(rotation).setCaptureMode(ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY).build()
   for(width in listOf(640,320,0)){
@@ -187,14 +229,30 @@ class MainActivity:ComponentActivity(){
    if(width!=0){
     val stream=ImageAnalysis.Builder().setTargetRotation(rotation).setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
      .setResolutionSelector(ResolutionSelector.Builder().setResolutionStrategy(ResolutionStrategy(Size(width,width*3/4),ResolutionStrategy.FALLBACK_RULE_CLOSEST_LOWER_THEN_HIGHER)).build()).build()
-    val pipe=Pipeline(if(landscape)320 else 240,if(landscape)240 else 320,model())
+    val pipe=Pipeline(if(landscape)320 else 240,if(landscape)240 else 320,{if(enableAI())weights else floatArrayOf()},lab)
+    val latest=java.util.concurrent.atomic.AtomicReference<Result?>()
+    var lastStamp=0L
+    var powerCheck=0L
+    var constrained=false
     stream.setAnalyzer(analysis){proxy->
      try{
+      if(lab){
+       val stamp=proxy.imageInfo.timestamp
+       android.util.Log.i("BidikPerf","analysis_ns=$stamp delta_ns=${if(lastStamp==0L)0L else stamp-lastStamp}")
+       lastStamp=stamp
+      }
       val request=req
       if(request!=null&&!saving){
-       val hot=Build.VERSION.SDK_INT>=29&&power.currentThermalStatus>=PowerManager.THERMAL_STATUS_MODERATE
-       val result=pipe.process(proxy,request,pending,slow||power.isPowerSaveMode||hot)
-       if(result!=null)runOnUiThread{if(session==token&&req?.id==result.id)render(result)}
+       val tick=SystemClock.elapsedRealtime()
+       if(tick>=powerCheck){
+        constrained=power.isPowerSaveMode || (Build.VERSION.SDK_INT>=29&&power.currentThermalStatus>=PowerManager.THERMAL_STATUS_MODERATE)
+        powerCheck=tick+1000
+       }
+       val result=pipe.process(proxy,request,pending,slow||constrained,tick<motionUntil)
+       if(result!=null && latest.getAndSet(result)==null)runOnUiThread{
+        val fresh=latest.getAndSet(null)
+        if(session==token&&fresh!=null&&req?.id==fresh.id)render(fresh)
+       }
       }
      } catch(e:Exception){runOnUiThread{if(token==session)clear(R.string.poor)}}
      finally{proxy.close()}
@@ -215,11 +273,6 @@ class MainActivity:ComponentActivity(){
   }
   unavailable()
  }
- private fun model():FloatArray=if(!packageName.endsWith(".research"))floatArrayOf() else runCatching{
-  val obj=org.json.JSONObject(assets.open("ranker.json").bufferedReader().use{it.readText()})
-  require(obj.getInt("schema")==1)
-  FloatArray(6){obj.getJSONArray("weights").getDouble(it).toFloat().also{v->require(abs(v)<100)}}
- }.getOrDefault(floatArrayOf())
  private fun toolbar(){
   top.removeAllViews()
   val cam=camera?:return
@@ -231,12 +284,21 @@ class MainActivity:ComponentActivity(){
     prefs.edit().putInt("flash",photo.flashMode).apply();toolbar()
    })
   }
-  top.add(TextView(this).apply{text=if(landscape)"4:3" else "3:4";setPadding(dp(10),0,dp(10),0)})
+  top.add(TextView(this).apply{text=getString(R.string.brand);letterSpacing=0.18f;setTextColor(lime);textSize=13f;typeface=Typeface.DEFAULT_BOLD})
+  top.add(TextView(this).apply{text=if(landscape)"4:3" else "3:4";setPadding(dp(8),0,dp(8),0)})
   top.add(button(R.string.settings){settings()})
  }
  private fun settings(){
   clear()
   val col=row().apply{orientation=LinearLayout.VERTICAL;setPadding(dp(20),0,dp(20),0)}
+  col.addView(CheckBox(this).apply{
+   setText(R.string.rank8);minHeight=dp(48);isChecked=enableAI()
+   setOnCheckedChangeListener{_,value->
+    prefs.edit().putBoolean("rank8",value).apply()
+    loadRanker()
+    dialog?.dismiss()
+   }
+  },-1,-2)
   for((key,label) in listOf("grid" to R.string.grid,"slow" to R.string.economy,"haptic" to R.string.haptic)){
    col.addView(CheckBox(this).apply{
     setText(label);minHeight=dp(48);isChecked=prefs.getBoolean(key,key=="haptic")
@@ -267,14 +329,14 @@ class MainActivity:ComponentActivity(){
    },-1,dp(48))
   }
   col.add(TextView(this).apply{setText(R.string.help)})
-  dialog=AlertDialog.Builder(this).setTitle(R.string.engine).setView(ScrollView(this).apply{addView(col)}).setPositiveButton(android.R.string.ok,null).show()
+  dialog=AlertDialog.Builder(this).setTitle(if(enableAI()&&weights.isNotEmpty())R.string.ai else R.string.engine).setView(ScrollView(this).apply{addView(col)}).setPositiveButton(android.R.string.ok,null).show()
  }
  private fun message(id:Int){
   val s=if(id==0)"" else getString(id)
   if(status.text.toString()!=s)status.text=s
  }
  private fun clear(text:Int=0){
-  auto.cancel();status.removeCallbacks(stale);req=null;manual=false;vibrated=false;markers.box=null;markers.quad=null;markers.invalidate()
+  auto.cancel();status.removeCallbacks(stale).also{status.removeCallbacks(expire)};req=null;manual=false;vibrated=false;markers.box=null;markers.quad=null;markers.invalidate()
   actions.removeAllViews();message(text)
   if(supported){
    actions.add(button(if(guide)R.string.photo else R.string.guide){
@@ -318,38 +380,51 @@ class MainActivity:ComponentActivity(){
  private fun start(subject:FloatArray?,box:FloatArray?){
   clear(R.string.hold)
   actions.removeAllViews();actions.add(button(R.string.cancel){clear()})
-  req=Request(++sequence,subject,box)
+  scanStarted=SystemClock.elapsedRealtime()
+  req=Request(++sequence,subject,box);status.postDelayed(stale,1300)
  }
- private val stale=Runnable{if(req!=null)clear(R.string.lost)}
+ private val expire=Runnable{if(req!=null)clear(R.string.lost)}
+ private val stale=Runnable{
+  if(req!=null){
+   auto.cancel();markers.quad=null;markers.invalidate();message(R.string.hold)
+   status.removeCallbacks(expire);status.postDelayed(expire,1800)
+  }
+ }
  private fun render(result:Result){
   val current=req?:return
-  if(SystemClock.elapsedRealtime()-result.at>200){clear(R.string.lost);return}
   if(result.message==R.string.lost||result.message==R.string.poor){clear(result.message);return}
+  if(result.choices!=null && SystemClock.elapsedRealtime()-result.at>900){clear(R.string.lost);return}
+  if(result.choices==null && SystemClock.elapsedRealtime()-result.at>200){
+   auto.cancel();markers.quad=null;markers.invalidate();message(R.string.hold);return
+  }
   if(result.choices!=null){
+   if(lab)android.util.Log.i("BidikPerf","tap_ms=${SystemClock.elapsedRealtime()-scanStarted}")
    actions.removeAllViews()
    result.choices.forEachIndexed{i,(bm,label)->
     val v=ImageButton(this).apply{
-     setImageBitmap(bm);scaleType=ImageView.ScaleType.FIT_CENTER;setPadding(0,0,0,0)
+     setImageBitmap(bm);scaleType=ImageView.ScaleType.FIT_CENTER;setPadding(dp(3),dp(3),dp(3),dp(3))
+     background=GradientDrawable().apply{cornerRadius=dp(9).toFloat();setColor(0xff242b29.toInt());if(i==0)setStroke(dp(1),lime)}
      contentDescription=getString(label)+" "+(i+1)
      setOnClickListener{
-      req=current.copy(selected=i);message(R.string.hold)
+      req=current.copy(selected=i);status.postDelayed(stale,250);message(R.string.hold)
       actions.removeAllViews();actions.add(button(R.string.cancel){clear()});actions.add(button(R.string.scan){start(current.subject,null)})
      }
     }
-    actions.addView(v,dp(64),dp(60))
+    actions.addView(v,LinearLayout.LayoutParams(dp(66),dp(60)).apply{setMargins(dp(2),0,dp(2),0)})
    }
    actions.add(button(R.string.cancel){clear()})
   }
-  markers.quad=result.quad;markers.invalidate()
+  markers.update(result.quad,result.message)
   val hint=if(result.message==R.string.zin&&zoom>=(camera?.cameraInfo?.zoomState?.value?.maxZoomRatio?:1f))R.string.limit else result.message
   message(if(pending)R.string.hold else hint)
-  status.removeCallbacks(stale)
-  if(current.manual!=null||current.selected>=0)status.postDelayed(stale,450)
+  status.removeCallbacks(stale).also{status.removeCallbacks(expire)}
+  if(current.manual!=null||current.selected>=0)status.postDelayed(stale,max(1L,250-(SystemClock.elapsedRealtime()-result.at)))
   if(optIn){
    val left=auto.tick(result.at,result.id,!pending&&hint==R.string.ready&&lifecycle.currentState==androidx.lifecycle.Lifecycle.State.RESUMED)
    if(left==0){shoot();return}
    if(left>0)status.text=getString(R.string.countdown,getString(R.string.autoshot),left)
   }
+  if(lab&&result.quad!=null)android.util.Log.i("BidikPerf","quad=${result.quad.joinToString(",")} preview_px=${preview.width}x${preview.height}")
   if(!pending&&hint==R.string.ready&&!vibrated){
    vibrated=true
    if(prefs.getBoolean("haptic",true))shutter.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
@@ -405,6 +480,7 @@ class MainActivity:ComponentActivity(){
  private fun shoot(){
   val photo=capture?:return
   if(Photos.busy.get()||saving)return
+  if(android.animation.ValueAnimator.areAnimatorsEnabled())shutter.animate().scaleX(.88f).scaleY(.88f).setDuration(70).withEndAction{shutter.animate().scaleX(1f).scaleY(1f).setDuration(120).start()}.start()
   clear();saving=true;shutter.isEnabled=false
   Photos.capture(applicationContext,photo){uri->
    runOnUiThread{

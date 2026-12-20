@@ -1,0 +1,227 @@
+--------- beginning of main
+12-20 22:41:41.493  3084  3084 I BidikPerf: preview=IDLE uptime=60220
+12-20 22:41:42.181  3084  3084 I BidikPerf: preview=STREAMING uptime=60908
+12-20 22:41:46.342  3084  3122 I BidikPerf: scan_us=1886 weights=0
+12-20 22:41:46.358  3084  3084 I BidikPerf: tap_ms=78
+12-20 22:41:46.462  3084  3122 I BidikPerf: track_us=403 time=65188 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:46.526  3084  3122 I BidikPerf: track_us=709 time=65251 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:46.557  3084  3122 I BidikPerf: track_us=421 time=65283 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:46.590  3084  3122 I BidikPerf: track_us=695 time=65316 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:46.624  3084  3122 I BidikPerf: track_us=501 time=65350 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:46.656  3084  3122 I BidikPerf: track_us=395 time=65383 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:46.691  3084  3122 I BidikPerf: track_us=457 time=65417 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:46.723  3084  3122 I BidikPerf: track_us=419 time=65450 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:46.773  3084  3122 I BidikPerf: track_us=434 time=65499 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:46.824  3084  3122 I BidikPerf: track_us=402 time=65550 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:46.857  3084  3122 I BidikPerf: track_us=387 time=65583 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:46.892  3084  3122 I BidikPerf: track_us=523 time=65618 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:46.951  3084  3122 I BidikPerf: track_us=1599 time=65676 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:46.982  3084  3122 I BidikPerf: track_us=754 time=65708 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:47.028  3084  3122 I BidikPerf: track_us=420 time=65754 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:47.060  3084  3122 I BidikPerf: track_us=417 time=65786 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:47.091  3084  3122 I BidikPerf: track_us=449 time=65817 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:47.125  3084  3122 I BidikPerf: track_us=511 time=65851 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:47.159  3084  3122 I BidikPerf: track_us=381 time=65886 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:47.195  3084  3122 I BidikPerf: track_us=2384 time=65919 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:47.239  3084  3122 I BidikPerf: track_us=7566 time=65958 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:47.275  3084  3122 I BidikPerf: track_us=431 time=66001 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:47.331  3084  3122 I BidikPerf: track_us=912 time=66057 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:47.365  3084  3122 I BidikPerf: track_us=681 time=66090 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:47.403  3084  3122 I BidikPerf: track_us=685 time=66128 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:47.439  3084  3122 I BidikPerf: track_us=425 time=66165 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:47.507  3084  3122 I BidikPerf: track_us=509 time=66227 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:47.536  3084  3122 I BidikPerf: track_us=800 time=66261 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:47.569  3084  3122 I BidikPerf: track_us=890 time=66294 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:47.627  3084  3122 I BidikPerf: track_us=684 time=66353 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:47.661  3084  3122 I BidikPerf: track_us=471 time=66387 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:47.697  3084  3122 I BidikPerf: track_us=927 time=66422 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:47.742  3084  3122 I BidikPerf: track_us=996 time=66467 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:47.776  3084  3122 I BidikPerf: track_us=910 time=66502 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:47.810  3084  3122 I BidikPerf: track_us=811 time=66535 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:47.842  3084  3122 I BidikPerf: track_us=516 time=66568 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:47.892  3084  3122 I BidikPerf: track_us=753 time=66617 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:47.975  3084  3122 I BidikPerf: track_us=438 time=66701 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:48.010  3084  3122 I BidikPerf: track_us=467 time=66736 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:48.084  3084  3122 I BidikPerf: track_us=3218 time=66807 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:48.141  3084  3122 I BidikPerf: track_us=1051 time=66866 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:48.224  3084  3122 I BidikPerf: track_us=1858 time=66948 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:48.228  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:48.257  3084  3122 I BidikPerf: track_us=752 time=66982 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:48.258  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:48.426  3084  3122 I BidikPerf: track_us=817 time=67151 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:48.438  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:48.475  3084  3122 I BidikPerf: track_us=709 time=67200 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:48.475  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:48.525  3084  3122 I BidikPerf: track_us=898 time=67251 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:48.526  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:48.560  3084  3122 I BidikPerf: track_us=895 time=67285 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:48.561  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:48.589  3084  3122 I BidikPerf: track_us=482 time=67315 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:48.590  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:48.628  3084  3122 I BidikPerf: track_us=463 time=67354 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:48.628  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:48.674  3084  3122 I BidikPerf: track_us=645 time=67400 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:48.679  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:48.712  3084  3122 I BidikPerf: track_us=532 time=67438 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:48.715  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:48.758  3084  3122 I BidikPerf: track_us=456 time=67484 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:48.762  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:48.809  3084  3122 I BidikPerf: track_us=415 time=67535 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:48.813  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:48.856  3084  3122 I BidikPerf: track_us=422 time=67582 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:48.863  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:48.894  3084  3122 I BidikPerf: track_us=1741 time=67618 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:48.894  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:48.960  3084  3122 I BidikPerf: track_us=791 time=67685 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:48.960  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:49.010  3084  3122 I BidikPerf: track_us=519 time=67736 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:49.011  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:49.060  3084  3122 I BidikPerf: track_us=846 time=67785 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:49.061  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:49.116  3084  3122 I BidikPerf: track_us=6234 time=67836 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:49.116  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:49.165  3084  3122 I BidikPerf: track_us=1610 time=67890 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:49.166  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:49.209  3084  3122 I BidikPerf: track_us=551 time=67935 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:49.213  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:49.271  3084  3122 I BidikPerf: track_us=684 time=67996 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:49.271  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:49.311  3084  3122 I BidikPerf: track_us=949 time=68033 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:49.311  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:49.343  3084  3122 I BidikPerf: track_us=1308 time=68067 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:49.343  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:49.374  3084  3122 I BidikPerf: track_us=413 time=68100 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:49.378  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:49.427  3084  3122 I BidikPerf: track_us=432 time=68153 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:49.428  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:49.464  3084  3122 I BidikPerf: track_us=1022 time=68188 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:49.465  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:49.504  3084  3122 I BidikPerf: track_us=753 time=68230 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:49.505  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:49.547  3084  3122 I BidikPerf: track_us=1312 time=68272 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:49.551  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:49.604  3084  3122 I BidikPerf: track_us=403 time=68330 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:49.612  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:49.672  3084  3122 I BidikPerf: track_us=786 time=68397 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:49.673  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:49.753  3084  3122 I BidikPerf: track_us=707 time=68474 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:49.754  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:49.798  3084  3122 I BidikPerf: track_us=776 time=68523 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:49.799  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:49.850  3084  3122 I BidikPerf: track_us=827 time=68575 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:49.850  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:49.926  3084  3122 I BidikPerf: track_us=5373 time=68647 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:49.935  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:49.985  3084  3122 I BidikPerf: track_us=697 time=68711 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:49.987  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:50.045  3084  3122 I BidikPerf: track_us=549 time=68771 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:50.045  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:50.083  3084  3122 I BidikPerf: track_us=1214 time=68805 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:50.083  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:50.109  3084  3122 I BidikPerf: track_us=480 time=68835 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:50.110  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:50.169  3084  3122 I BidikPerf: track_us=852 time=68895 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:50.169  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:50.216  3084  3122 I BidikPerf: track_us=889 time=68942 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:50.217  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:50.271  3084  3122 I BidikPerf: track_us=988 time=68996 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:50.272  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:50.326  3084  3122 I BidikPerf: track_us=456 time=69052 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:41:50.329  3084  3084 I BidikPerf: quad=0.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0 preview_px=519x692
+12-20 22:41:54.342  3084  3189 I BidikPerf: jpeg=1280x960
+12-20 22:42:16.984  3084  3122 I BidikPerf: scan_us=625 weights=128
+12-20 22:42:17.006  3084  3084 I BidikPerf: tap_ms=125
+12-20 22:42:17.049  3084  3122 I BidikPerf: track_us=644 time=95775 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:17.118  3084  3122 I BidikPerf: track_us=2712 time=95842 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:17.184  3084  3122 I BidikPerf: track_us=1246 time=95909 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:17.242  3084  3122 I BidikPerf: track_us=691 time=95967 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:17.275  3084  3122 I BidikPerf: track_us=671 time=96000 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:17.319  3084  3122 I BidikPerf: track_us=1551 time=96043 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:17.376  3084  3122 I BidikPerf: track_us=458 time=96102 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:17.408  3084  3122 I BidikPerf: track_us=947 time=96132 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:17.478  3084  3122 I BidikPerf: track_us=1131 time=96202 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:17.543  3084  3122 I BidikPerf: track_us=15747 time=96254 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:17.597  3084  3122 I BidikPerf: track_us=6283 time=96317 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:17.641  3084  3122 I BidikPerf: track_us=870 time=96365 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:17.672  3084  3122 I BidikPerf: track_us=557 time=96398 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:17.716  3084  3122 I BidikPerf: track_us=691 time=96441 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:17.752  3084  3122 I BidikPerf: track_us=574 time=96478 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:17.819  3084  3122 I BidikPerf: track_us=1368 time=96544 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:17.862  3084  3122 I BidikPerf: track_us=1256 time=96588 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:17.936  3084  3122 I BidikPerf: track_us=1415 time=96661 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:18.025  3084  3122 I BidikPerf: track_us=2667 time=96741 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:18.093  3084  3122 I BidikPerf: track_us=1388 time=96818 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:18.155  3084  3122 I BidikPerf: track_us=711 time=96880 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:18.230  3084  3122 I BidikPerf: track_us=602 time=96956 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:18.267  3084  3122 I BidikPerf: track_us=596 time=96992 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:18.308  3084  3122 I BidikPerf: track_us=3308 time=97031 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:18.349  3084  3122 I BidikPerf: track_us=1577 time=97074 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:18.391  3084  3122 I BidikPerf: track_us=976 time=97116 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:18.431  3084  3122 I BidikPerf: track_us=626 time=97157 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:18.521  3084  3122 I BidikPerf: track_us=10664 time=97236 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:18.553  3084  3122 I BidikPerf: track_us=453 time=97279 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:18.594  3084  3122 I BidikPerf: track_us=679 time=97320 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:18.627  3084  3122 I BidikPerf: track_us=709 time=97352 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:18.665  3084  3122 I BidikPerf: track_us=733 time=97391 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:18.703  3084  3122 I BidikPerf: track_us=1359 time=97428 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:18.732  3084  3122 I BidikPerf: track_us=848 time=97458 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:18.776  3084  3122 I BidikPerf: track_us=937 time=97500 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:18.823  3084  3122 I BidikPerf: track_us=1347 time=97548 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:18.872  3084  3122 I BidikPerf: track_us=1304 time=97597 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:18.928  3084  3122 I BidikPerf: track_us=1401 time=97651 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:18.928  3084  3084 I BidikPerf: quad=0.03,0.0,0.91,0.0,0.91,0.88,0.03,0.88 preview_px=519x692
+12-20 22:42:18.992  3084  3122 I BidikPerf: track_us=711 time=97717 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:19.010  3084  3084 I BidikPerf: quad=0.03,0.0,0.91,0.0,0.91,0.88,0.03,0.88 preview_px=519x692
+12-20 22:42:19.081  3084  3122 I BidikPerf: track_us=1408 time=97805 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:19.094  3084  3084 I BidikPerf: quad=0.03,0.0,0.91,0.0,0.91,0.88,0.03,0.88 preview_px=519x692
+12-20 22:42:19.144  3084  3122 I BidikPerf: track_us=495 time=97870 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:19.171  3084  3084 I BidikPerf: quad=0.03,0.0,0.91,0.0,0.91,0.88,0.03,0.88 preview_px=519x692
+12-20 22:42:19.177  3084  3122 I BidikPerf: track_us=797 time=97901 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:19.199  3084  3084 I BidikPerf: quad=0.03,0.0,0.91,0.0,0.91,0.88,0.03,0.88 preview_px=519x692
+12-20 22:42:19.227  3084  3122 I BidikPerf: track_us=1077 time=97952 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:19.227  3084  3084 I BidikPerf: quad=0.03,0.0,0.91,0.0,0.91,0.88,0.03,0.88 preview_px=519x692
+12-20 22:42:19.281  3084  3122 I BidikPerf: track_us=2006 time=98005 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:19.281  3084  3084 I BidikPerf: quad=0.03,0.0,0.91,0.0,0.91,0.88,0.03,0.88 preview_px=519x692
+12-20 22:42:19.338  3084  3122 I BidikPerf: track_us=472 time=98064 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:19.339  3084  3084 I BidikPerf: quad=0.03,0.0,0.91,0.0,0.91,0.88,0.03,0.88 preview_px=519x692
+12-20 22:42:19.393  3084  3122 I BidikPerf: track_us=446 time=98119 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:19.393  3084  3084 I BidikPerf: quad=0.03,0.0,0.91,0.0,0.91,0.88,0.03,0.88 preview_px=519x692
+12-20 22:42:19.433  3084  3122 I BidikPerf: track_us=3622 time=98156 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:19.434  3084  3084 I BidikPerf: quad=0.03,0.0,0.91,0.0,0.91,0.88,0.03,0.88 preview_px=519x692
+12-20 22:42:19.479  3084  3122 I BidikPerf: track_us=934 time=98204 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:19.480  3084  3084 I BidikPerf: quad=0.03,0.0,0.91,0.0,0.91,0.88,0.03,0.88 preview_px=519x692
+12-20 22:42:19.522  3084  3122 I BidikPerf: track_us=474 time=98248 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:19.524  3084  3084 I BidikPerf: quad=0.03,0.0,0.91,0.0,0.91,0.88,0.03,0.88 preview_px=519x692
+12-20 22:42:19.584  3084  3122 I BidikPerf: track_us=1105 time=98309 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:19.587  3084  3084 I BidikPerf: quad=0.03,0.0,0.91,0.0,0.91,0.88,0.03,0.88 preview_px=519x692
+12-20 22:42:19.654  3084  3122 I BidikPerf: track_us=676 time=98379 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:19.657  3084  3084 I BidikPerf: quad=0.03,0.0,0.91,0.0,0.91,0.88,0.03,0.88 preview_px=519x692
+12-20 22:42:19.715  3084  3122 I BidikPerf: track_us=781 time=98439 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:19.715  3084  3084 I BidikPerf: quad=0.03,0.0,0.91,0.0,0.91,0.88,0.03,0.88 preview_px=519x692
+12-20 22:42:19.825  3084  3122 I BidikPerf: track_us=664 time=98551 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:19.826  3084  3084 I BidikPerf: quad=0.03,0.0,0.91,0.0,0.91,0.88,0.03,0.88 preview_px=519x692
+12-20 22:42:19.881  3084  3122 I BidikPerf: track_us=574 time=98607 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:19.881  3084  3084 I BidikPerf: quad=0.03,0.0,0.91,0.0,0.91,0.88,0.03,0.88 preview_px=519x692
+12-20 22:42:19.948  3084  3122 I BidikPerf: track_us=2070 time=98672 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:19.950  3084  3084 I BidikPerf: quad=0.03,0.0,0.91,0.0,0.91,0.88,0.03,0.88 preview_px=519x692
+12-20 22:42:19.991  3084  3122 I BidikPerf: track_us=1837 time=98715 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:19.991  3084  3084 I BidikPerf: quad=0.03,0.0,0.91,0.0,0.91,0.88,0.03,0.88 preview_px=519x692
+12-20 22:42:20.079  3084  3122 I BidikPerf: track_us=612 time=98805 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:20.080  3084  3084 I BidikPerf: quad=0.03,0.0,0.91,0.0,0.91,0.88,0.03,0.88 preview_px=519x692
+12-20 22:42:20.116  3084  3122 I BidikPerf: track_us=627 time=98842 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:20.117  3084  3084 I BidikPerf: quad=0.03,0.0,0.91,0.0,0.91,0.88,0.03,0.88 preview_px=519x692
+12-20 22:42:20.168  3084  3122 I BidikPerf: track_us=1665 time=98890 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:20.171  3084  3084 I BidikPerf: quad=0.03,0.0,0.91,0.0,0.91,0.88,0.03,0.88 preview_px=519x692
+12-20 22:42:20.201  3084  3122 I BidikPerf: track_us=1522 time=98926 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:20.202  3084  3084 I BidikPerf: quad=0.03,0.0,0.91,0.0,0.91,0.88,0.03,0.88 preview_px=519x692
+12-20 22:42:20.262  3084  3122 I BidikPerf: track_us=654 time=98987 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:20.262  3084  3084 I BidikPerf: quad=0.03,0.0,0.91,0.0,0.91,0.88,0.03,0.88 preview_px=519x692
+12-20 22:42:20.316  3084  3122 I BidikPerf: track_us=702 time=99042 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:20.317  3084  3084 I BidikPerf: quad=0.03,0.0,0.91,0.0,0.91,0.88,0.03,0.88 preview_px=519x692
+12-20 22:42:20.361  3084  3122 I BidikPerf: track_us=838 time=99087 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:20.361  3084  3084 I BidikPerf: quad=0.03,0.0,0.91,0.0,0.91,0.88,0.03,0.88 preview_px=519x692
+12-20 22:42:20.428  3084  3122 I BidikPerf: track_us=790 time=99154 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:20.429  3084  3084 I BidikPerf: quad=0.03,0.0,0.91,0.0,0.91,0.88,0.03,0.88 preview_px=519x692
+12-20 22:42:20.497  3084  3122 I BidikPerf: track_us=2448 time=99221 valid=true recovering=false inliers=33.0 rms=0.0
+12-20 22:42:20.501  3084  3084 I BidikPerf: quad=0.03,0.0,0.91,0.0,0.91,0.88,0.03,0.88 preview_px=519x692
+12-20 22:42:20.555  3084  3122 I BidikPerf: track_us=6563 time=99275 valid=true recovering=false inliers=33.0 rms=0.0

@@ -1,0 +1,5 @@
+A iou=0.8360 retention=1.0000 area=1.0000 imbalance=0.0665 rim_energy=0.1048 quiet=0.1823 count=1.0000 unchanged=1.0000 cut 0
+B iou=0.7281 retention=0.9011 area=0.6400 imbalance=0.0711 rim_energy=0.1357 quiet=0.1510 count=1.0000 unchanged=0.0000 cut 9
+C iou=0.7397 retention=0.9324 area=0.8784 imbalance=0.0710 rim_energy=0.1182 quiet=0.1406 count=1.3333 unchanged=0.8333 cut 2
+D iou=0.8008 retention=0.9891 area=0.9648 imbalance=0.0648 rim_energy=0.1078 quiet=0.1719 count=1.1667 unchanged=0.9167 cut 1
+E iou=0.8253 retention=0.9939 area=0.9424 imbalance=0.0662 rim_energy=0.1082 quiet=0.1719 count=1.7500 unchanged=0.5833 cut 2

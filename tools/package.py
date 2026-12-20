@@ -1,8 +1,14 @@
 import sys,zipfile,tempfile,pathlib,subprocess,json
-assert json.load(open("models/manifest.json"))["release"]==[]
+assert json.load(open("models/manifest.json"))["release"]==["rank8"]
 with zipfile.ZipFile(sys.argv[1]) as z,tempfile.TemporaryDirectory() as d:
     libs=[]
+    import hashlib
+    key=("base/" if sys.argv[1].endswith(".aab") else "")+"assets/rank8.json"
+    assert hashlib.sha256(z.read(key)).hexdigest()==json.load(open("models/manifest.json"))["rank8"]["sha256"]
+    print("Rank8 SHA-256 OK")
     for name in z.namelist():
+        if name in (key,"assets/dexopt/baseline.prof","assets/dexopt/baseline.profm"):continue
+        if name.startswith(("assets/","base/assets/")):raise ValueError(name)
         if name.lower().endswith((".pth",".pt",".onnx",".tflite",".jks",".keystore","ranker.json",".safetensors")):
             raise ValueError(name)
         if name.endswith(".so"):

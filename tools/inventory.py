@@ -2,7 +2,7 @@ from pathlib import Path
 import json,subprocess,csv,xml.etree.ElementTree as ET
 cache=Path.home()/".gradle/caches/modules-2/files-2.1"
 with Path("docs/inventory.csv").open("w") as f:
-    table=csv.writer(f)
+    table=csv.writer(f,lineterminator="\n")
     table.writerow(["system","id","version","declared license","source"])
     for line in Path("app/gradle.lockfile").read_text().splitlines():
         if line.count(":")!=2 or line.startswith("#"):continue

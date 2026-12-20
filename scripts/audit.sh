@@ -7,7 +7,7 @@ out=app/build/outputs
 aab="$out/bundle/release/app-release.aab"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-for v in qa debug release; do
+for v in qa debug release research; do
  path="$out/apk/$v/app-$v"
  if [[ $v = release ]]; then path+=-unsigned;fi
  apk=$path.apk
