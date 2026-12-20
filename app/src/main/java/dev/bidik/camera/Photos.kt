@@ -15,11 +15,20 @@ import java.util.UUID
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 
+// CameraX can deliver a late callback after disconnection. Only the first
+// completion may start MediaStore publication or release the shutter.
+internal class CaptureGate {
+ private val claimed=AtomicBoolean()
+ fun claim()=claimed.compareAndSet(false,true)
+}
+
 internal object Photos {
  val io=Executors.newSingleThreadExecutor()
  val busy=AtomicBoolean()
  fun capture(context:Context,camera:ImageCapture,done:(Uri?)->Unit){
-  if(!busy.compareAndSet(false,true))return
+  if(!busy.compareAndSet(false,true)){done(null);return}
+  val gate=CaptureGate()
+  val main=android.os.Handler(android.os.Looper.getMainLooper())
   val name="Bidik-"+UUID.randomUUID().toString()+".jpg"
   val tmp=File(context.cacheDir,name)
   fun finish(uri:Uri?){
@@ -27,10 +36,26 @@ internal object Photos {
    busy.set(false)
    done(uri)
   }
+  val timeout=Runnable{
+   if(gate.claim()){
+    android.util.Log.w("BidikCamera","ImageCapture timed out")
+    finish(null)
+   }
+  }
+  fun begin():Boolean {
+   if(!gate.claim()){tmp.delete();return false}
+   main.removeCallbacks(timeout)
+   return true
+  }
+  main.postDelayed(timeout,15000L)
   try {
    camera.takePicture(ImageCapture.OutputFileOptions.Builder(tmp).build(),io,object:ImageCapture.OnImageSavedCallback{
-    override fun onError(error:ImageCaptureException)=finish(null)
+    override fun onError(error:ImageCaptureException){
+     android.util.Log.w("BidikCamera","ImageCapture error ${error.imageCaptureError}")
+     if(begin())finish(null)
+    }
     override fun onImageSaved(output:ImageCapture.OutputFileResults){
+     if(!begin())return
      finish(runCatching {
       require(tmp.length()>0)
       val info=BitmapFactory.Options().apply{inJustDecodeBounds=true;inSampleSize=1}
@@ -62,7 +87,7 @@ internal object Photos {
      }.getOrNull())
     }
    })
-  }catch(e:Exception){finish(null)}
+  }catch(e:Exception){if(begin())finish(null)}
  }
  fun read(context:Context,uri:Uri,limit:Int):Bitmap?=runCatching{
   val resolver=context.contentResolver

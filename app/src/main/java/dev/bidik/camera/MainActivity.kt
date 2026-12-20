@@ -76,6 +76,11 @@ class MainActivity:ComponentActivity(){
  private var capture:ImageCapture?=null
  private var provider:ProcessCameraProvider?=null
  private var session=0L
+ private var retries=0
+ private fun detachObservers(){
+  camera?.cameraInfo?.cameraState?.removeObservers(this)
+  if(::preview.isInitialized)preview.previewStreamState.removeObservers(this)
+ }
  private var sequence=0L
  private var scanStarted=0L
  @Volatile private var req:Request?=null
@@ -135,14 +140,14 @@ class MainActivity:ComponentActivity(){
   }
  }
  override fun onSaveInstanceState(outState:Bundle){outState.putString("export",exporting?.toString());super.onSaveInstanceState(outState)}
- override fun onResume(){super.onResume()
+ override fun onResume(){super.onResume();retries=0
   sensors.getDefaultSensor(Sensor.TYPE_GYROSCOPE)?.let{sensors.registerListener(gyro,it,SensorManager.SENSOR_DELAY_GAME)}
   showCamera()}
  override fun onPause(){
   if(::status.isInitialized)status.removeCallbacks(stale).also{status.removeCallbacks(expire)}
   sensors.unregisterListener(gyro)
   optIn=false;auto.cancel();session++;req=null;pending=false;zoomTicket++
-  dialog?.dismiss();provider?.unbindAll();camera=null;capture=null
+  dialog?.dismiss();detachObservers();provider?.unbindAll();camera=null;capture=null
   super.onPause()
  }
  override fun onDestroy(){analysis.shutdown();super.onDestroy()}
@@ -150,6 +155,7 @@ class MainActivity:ComponentActivity(){
   if(isFinishing||isDestroyed)return
   if(::status.isInitialized)status.removeCallbacks(stale).also{status.removeCallbacks(expire)}
   auto.cancel();pending=false;zoomTicket++
+  detachObservers()
   val token=++session
   provider?.unbindAll();camera=null;capture=null;req=null;zoom=1f;manual=false
   root.removeAllViews()
@@ -214,8 +220,14 @@ class MainActivity:ComponentActivity(){
   }
  }
  private fun unavailable(){
-  shutter.isEnabled=false;req=null;status.setText(R.string.busy);actions.removeAllViews()
-  actions.add(button(R.string.retry){showCamera()})
+  val failed=++session
+  detachObservers()
+  optIn=false;pending=false;zoomTicket++;supported=false
+  camera=null;capture=null;shutter.isEnabled=false
+  top.removeAllViews();clear(R.string.busy)
+  actions.add(button(R.string.retry){retries=0;showCamera()})
+  // Post rebind outside CameraX state dispatch. Never replay a shutter event.
+  if(retries++==0)root.postDelayed({if(session==failed)showCamera()},1200)
  }
  private fun bind(token:Long){
   loadRanker()
@@ -235,13 +247,13 @@ class MainActivity:ComponentActivity(){
     var powerCheck=0L
     var constrained=false
     stream.setAnalyzer(analysis){proxy->
+     val request=req
      try{
       if(lab){
        val stamp=proxy.imageInfo.timestamp
        android.util.Log.i("BidikPerf","analysis_ns=$stamp delta_ns=${if(lastStamp==0L)0L else stamp-lastStamp}")
        lastStamp=stamp
       }
-      val request=req
       if(request!=null&&!saving){
        val tick=SystemClock.elapsedRealtime()
        if(tick>=powerCheck){
@@ -254,7 +266,7 @@ class MainActivity:ComponentActivity(){
         if(session==token&&fresh!=null&&req?.id==fresh.id)render(fresh)
        }
       }
-     } catch(e:Exception){runOnUiThread{if(token==session)clear(R.string.poor)}}
+     } catch(e:Exception){runOnUiThread{if(token==session&&request!=null&&req?.id==request.id)clear(R.string.poor)}}
      finally{proxy.close()}
     }
     group.addUseCase(stream)
@@ -265,9 +277,14 @@ class MainActivity:ComponentActivity(){
     if(!supported)guide=false
     slow=prefs.getBoolean("slow",false)
     shutter.isEnabled=true
-    cam.cameraInfo.cameraState.observe(this){if(session==token&&it.error!=null)unavailable()}
     photo.flashMode=if(cam.cameraInfo.hasFlashUnit())prefs.getInt("flash",ImageCapture.FLASH_MODE_OFF) else ImageCapture.FLASH_MODE_OFF
     toolbar();clear(if(supported)0 else R.string.noanalysis)
+    cam.cameraInfo.cameraState.observe(this){state->
+     if(session==token&&state.error!=null){
+      android.util.Log.w("BidikCamera","Camera state error ${state.error?.code}")
+      unavailable()
+     }
+    }
     return
    }catch(e:IllegalArgumentException){p.unbindAll()}
   }
@@ -435,7 +452,7 @@ class MainActivity:ComponentActivity(){
   val cam=camera?:return
   val limits=cam.cameraInfo.zoomState.value?:return
   zoom=value.coerceIn(limits.minZoomRatio,limits.maxZoomRatio)
-  pending=true
+  pending=true;shutter.isEnabled=false
   if(req!=null)message(R.string.hold)
   val ticket=++zoomTicket
   val future=cam.cameraControl.setZoomRatio(zoom)
@@ -443,7 +460,7 @@ class MainActivity:ComponentActivity(){
    if(ticket==zoomTicket){
     runCatching{future.get()}.onFailure{zoom=limits.zoomRatio;clear(R.string.lost)}
     zoomButton.text=String.format(java.util.Locale.getDefault(),"%.1f×",zoom)
-    zoomButton.postDelayed({if(ticket==zoomTicket)pending=false},150)
+    zoomButton.postDelayed({if(ticket==zoomTicket){pending=false;shutter.isEnabled=!saving&&camera!=null}},150)
    }
   },main)
  }
@@ -479,7 +496,8 @@ class MainActivity:ComponentActivity(){
  }
  private fun shoot(){
   val photo=capture?:return
-  if(Photos.busy.get()||saving)return
+  if(Photos.busy.get()||saving||pending)return
+  val token=session
   if(android.animation.ValueAnimator.areAnimatorsEnabled())shutter.animate().scaleX(.88f).scaleY(.88f).setDuration(70).withEndAction{shutter.animate().scaleX(1f).scaleY(1f).setDuration(120).start()}.start()
   clear();saving=true;shutter.isEnabled=false
   Photos.capture(applicationContext,photo){uri->
@@ -488,7 +506,7 @@ class MainActivity:ComponentActivity(){
     if(!isDestroyed&&::shutter.isInitialized){
      shutter.isEnabled=camera!=null
      toast(if(uri==null)R.string.error else R.string.saved)
-     if(uri!=null)thumbnail(uri)
+     if(uri!=null){retries=0;thumbnail(uri)}else if(token==session)unavailable()
     }
    }
   }
