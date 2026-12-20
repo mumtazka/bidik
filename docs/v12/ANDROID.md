@@ -2,7 +2,7 @@
 
 ## Audit dan penggunaan
 
-Audit visual atas 25 PNG di [arsip verifikasi](../verification/) mencakup izin, pratinjau, pengaturan, pemilihan subjek, kunci, kontrol manual, pemotretan dan tinjauan foto. Pada [pemilihan lama](../verification/final_proposals.png), tampilan kecil monokrom menyulitkan perbandingan warna. [Mode lanskap](../verification/landscape.png) menempatkan kontrol di sisi kanan. [Pengaturan lama](../verification/final_settings.png) memakai dialog abu-abu dengan uraian rapat. Gambar tersebut merupakan bukti tampilan versi terdahulu saja.
+Audit visual atas 26 PNG di [arsip verifikasi](../verification/) mencakup izin, pratinjau, pengaturan, pemilihan subjek, kunci, kontrol manual, pemotretan dan tinjauan foto. Pada [pemilihan lama](../verification/final_proposals.png), tampilan kecil monokrom menyulitkan perbandingan warna. [Mode lanskap](../verification/landscape.png) menempatkan kontrol di sisi kanan. [Pengaturan lama](../verification/final_settings.png) memakai dialog abu-abu dengan uraian rapat. Gambar tersebut merupakan bukti tampilan versi terdahulu saja.
 
 - Ketuk **Cari frame** langsung dari kamera. **Panduan** membuka kontrol tambahan. Tahan subjek untuk menentukan area, atau pilih **Manual** untuk menentukan bingkai sendiri.
 - Ketuk layar untuk pengukuran fokus. Lingkaran menunjukkan posisi sentuhan. Kamera menentukan keberhasilan fokus. Jepit layar untuk zoom atau ubah ukuran area yang sedang diedit.
