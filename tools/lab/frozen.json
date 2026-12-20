@@ -1,0 +1,211 @@
+{
+  "824": {
+    "cohort": "ambigu",
+    "tags": [
+      "Kontras rendah",
+      "Potret tunggal"
+    ],
+    "annotation_hash": "bf0903fd519b964c4668006911636bbc5a2e565c7f707701f57b6f82d9ac8209",
+    "faces": [
+      [
+        0.32,
+        0.19,
+        0.56,
+        0.67
+      ]
+    ]
+  },
+  "21": {
+    "cohort": "perbaiki",
+    "tags": [
+      "Tubuh penuh"
+    ],
+    "annotation_hash": "ef73217028051600cc09645bfc9e794ed86965f90d1aed1f61a2cbf12cffc8f2",
+    "faces": [
+      [
+        0.48,
+        0.06,
+        0.75,
+        0.26
+      ]
+    ]
+  },
+  "43": {
+    "cohort": "ambigu",
+    "tags": [
+      "Grup",
+      "Ruang negatif"
+    ],
+    "annotation_hash": "e418c87981a19b76724924453613d1608ef07ec9f5145e989075e0db1a85d7af",
+    "faces": []
+  },
+  "66": {
+    "cohort": "pertahankan",
+    "tags": [
+      "Cahaya belakang"
+    ],
+    "annotation_hash": "5da59da0aa7c41007a829cde0eaf57435ba112f4db7b78fdf42d399a0925a2f2",
+    "faces": []
+  },
+  "81": {
+    "cohort": "pertahankan",
+    "tags": [],
+    "annotation_hash": "1b748aeb5177820b49a371db3d98899523ce7043bea7bfbdcd3d1b006bd8a00e",
+    "faces": []
+  },
+  "809": {
+    "cohort": "perbaiki",
+    "tags": [],
+    "annotation_hash": "e5f6f170d14def59fa2db192b2f6a73ede6a30fb4b089de8fab6fb545944a0f1",
+    "faces": []
+  },
+  "800": {
+    "cohort": "perbaiki",
+    "tags": [],
+    "annotation_hash": "77a871802c104b0a1ea8e329a4ab92ad5a47ffe0d04750e793a976771b329808",
+    "faces": []
+  },
+  "805": {
+    "cohort": "ambigu",
+    "tags": [
+      "Ruang negatif"
+    ],
+    "annotation_hash": "f6c3fc3c5024a9d10865334b54e005504f817818b745716ee026027332c2892e",
+    "faces": []
+  },
+  "803": {
+    "cohort": "pertahankan",
+    "tags": [],
+    "annotation_hash": "14810c7e229ab4e1e03a0564ef87f67bdb5439f7496914cad6e893fa030a4c67",
+    "faces": []
+  },
+  "818": {
+    "cohort": "perbaiki",
+    "tags": [
+      "Malam"
+    ],
+    "annotation_hash": "03a0200eae1e9e4ac83bca16cbfaa3fab26fd2caf2d9981fec9a5831bd2046d9",
+    "faces": []
+  },
+  "822": {
+    "cohort": "perbaiki",
+    "tags": [],
+    "annotation_hash": "f360b200069b355b7546b187b76180c9759e51aab5d62948d13222dc70dd3b31",
+    "faces": []
+  },
+  "834": {
+    "cohort": "pertahankan",
+    "tags": [
+      "Potret grup"
+    ],
+    "annotation_hash": "832ab867f74b0aa48eeed055df76181a60e21a318b3ad820493c8cf78d58df9d",
+    "faces": [
+      [
+        0.03,
+        0.04,
+        0.14,
+        0.25
+      ],
+      [
+        0.25,
+        0.13,
+        0.4,
+        0.35
+      ],
+      [
+        0.46,
+        0.14,
+        0.57,
+        0.35
+      ],
+      [
+        0.62,
+        0.15,
+        0.73,
+        0.34
+      ],
+      [
+        0.86,
+        0.0,
+        0.98,
+        0.21
+      ]
+    ]
+  },
+  "835": {
+    "cohort": "pertahankan",
+    "tags": [
+      "Potret grup"
+    ],
+    "annotation_hash": "4a32860c5a6bdf501e45c26dd812c073ea589e3db1eaf3b142a87b40aa7544ff",
+    "faces": []
+  },
+  "836": {
+    "cohort": "perbaiki",
+    "tags": [],
+    "annotation_hash": "7d8a254d3a8acd28f9fc73698085d261fecb76e178eac934f223dcb0dcdd3845",
+    "faces": []
+  },
+  "838": {
+    "cohort": "perbaiki",
+    "tags": [],
+    "annotation_hash": "636af01eb0f4d92a1be3239b2b89a2d9750fee900ea431571ff76b8dc9f5ac03",
+    "faces": []
+  },
+  "839": {
+    "cohort": "ambigu",
+    "tags": [],
+    "annotation_hash": "8acf7e6d79906ec1841ceae16a6ed356d50abc687e856837306f6b129d876ceb",
+    "faces": []
+  },
+  "840": {
+    "cohort": "ambigu",
+    "tags": [],
+    "annotation_hash": "51672cc81432160e02b741ea8842d7432faa681453e2d3a45390eb7b8adc191d",
+    "faces": []
+  },
+  "841": {
+    "cohort": "pertahankan",
+    "tags": [],
+    "annotation_hash": "74b5d7f6a8ce618d0584e55e55d057d003e8e2f8c681ba8d3d8f4042ca47616e",
+    "faces": []
+  },
+  "842": {
+    "cohort": "ambigu",
+    "tags": [],
+    "annotation_hash": "901a9e539e327f1c5a8d47930ff9bbdcc260c239e294d540adae3c98b365aa92",
+    "faces": []
+  },
+  "843": {
+    "cohort": "ambigu",
+    "tags": [],
+    "annotation_hash": "9ca0c9f94802dd2bbb1e07964bca6a3e6069af1550c021cdcecd1a47fc61405a",
+    "faces": []
+  },
+  "845": {
+    "cohort": "ambigu",
+    "tags": [],
+    "annotation_hash": "dc03e2990de46ff6b833fc2caab6701e1cf66fffabfad03d61c6eb3c89f9c2b5",
+    "faces": []
+  },
+  "846": {
+    "cohort": "perbaiki",
+    "tags": [],
+    "annotation_hash": "32ff4643f110148d8f26b6f487c99629f4376f9939f1f6fc0830a02f630fb8f4",
+    "faces": []
+  },
+  "847": {
+    "cohort": "pertahankan",
+    "tags": [],
+    "annotation_hash": "cf851b6e3705d8f03487adadb4974aee598ab0d2e7a4e63dc59f613b7bbc895e",
+    "faces": []
+  },
+  "850": {
+    "cohort": "pertahankan",
+    "tags": [
+      "Cahaya belakang"
+    ],
+    "annotation_hash": "4acec798ac15344dcecc6a6571726eeccb357bdeb47de8429c0e98bed3628413",
+    "faces": []
+  }
+}
