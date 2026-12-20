@@ -10,3 +10,5 @@
 - Roadmap setelah validasi mencakup rasio tambahan, kamera depan, RAW, video, editor galeri, iOS, pose, generasi gambar dan AR.
 
 Referensi implementasi meliputi [analisis CameraX](https://developer.android.com/media/camera/camerax/analyze), [transformasi](https://developer.android.com/media/camera/camerax/transform-output), [CameraControl](https://developer.android.com/reference/androidx/camera/core/CameraControl) dan [JNI](https://developer.android.com/ndk/guides/jni-tips).
+
+Untuk mengulang jalur Arch tanpa rustup, gunakan compiler sistem dengan versi persis di atas. Ekstrak rust-src dari https://static.rust-lang.org/dist/2026-11-27/rust-src-1.100.1.tar.xz setelah verifikasi SHA. Atur BIDIK_RUST_SOURCE ke direktori rust-src-1.100.1. Setelah memasang NDK r28c penuh dan llvm/lld, jalankan source tools/arch/environment.sh dari root proyek di shell build terpisah. Gunakan perintah verifikasi yang sama. File tools/arch/ndk.sha256 memuat hash bagian NDK yang dipakai host lokal, relatif terhadap direktori kerja penyiapan. Konfigurasi alternatif ini terbatas pada lab pengembangan.

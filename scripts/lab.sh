@@ -6,7 +6,7 @@ set -euo pipefail
 id=dev.bidik.camera.debug
 dir=${1:-lab-results}
 mkdir -p "$dir"
-adb shell getconf PAGE_SIZE >"$dir/page.txt"
+adb shell 'grep -m1 KernelPageSize /proc/self/smaps' >"$dir/page.txt"
 adb shell am start -W -n "$id/dev.bidik.camera.MainActivity" >"$dir/start.txt"
 sleep 3
 adb exec-out screencap -p >"$dir/initial.png"

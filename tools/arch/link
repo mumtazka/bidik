@@ -1,0 +1,8 @@
+#!/bin/bash
+base="$ANDROID_HOME/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64"
+arch=${ARCH:-aarch64}
+lib="$base/lib/clang/19/lib/linux"
+sys="$base/sysroot/usr/lib/$arch-linux-android/26"
+args=()
+for v in "$@"; do if [[ "$v" != -Wl,* ]];then args+=("$v");fi;done
+exec ld.lld -z max-page-size=16384 --no-undefined -L"$sys" -L"$lib/$arch" "$sys/crtbegin_so.o" "${args[@]}" "$lib/libclang_rt.builtins-${arch}-android.a" -lunwind -lc -lm -ldl "$sys/crtend_so.o"

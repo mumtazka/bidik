@@ -10,3 +10,5 @@
 - [x] Verified ARM64 and x86_64 Rust linkage using std from source. Repaired linker dispatch. Added correlation check, synthetic occlusion case, inverse mapping tolerance fix.
 - [x] Debug APK and instrumentation package compiled. Lint retry completed without errors, three JVM tests passed.
 - [ ] Rebuild all variants after ABI filter, UI changes and new JNI signature. Check emulator and release packaging.
+- [x] ARM64 debug, minified QA, production APK/AAB and research built. Lint 0 errors. Fixed stale ABI output. Bundle validated and split generation finished.
+- [ ] Verify clean checkout and emulator API 26. Physical camera, legal ML clearance and production signing blocked.

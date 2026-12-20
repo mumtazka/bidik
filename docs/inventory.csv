@@ -24,7 +24,6 @@ Gradle,androidx.core:core,1.13.0,"The Apache Software License, Version 2.0",http
 Gradle,androidx.cursoradapter:cursoradapter,1.0.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,androidx.customview:customview,1.0.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,androidx.drawerlayout:drawerlayout,1.0.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
-Gradle,androidx.exifinterface:exifinterface,1.4.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,androidx.exifinterface:exifinterface,1.4.2,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,androidx.fragment:fragment,1.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
 Gradle,androidx.interpolator:interpolator,1.0.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt

@@ -1,0 +1,17 @@
+c00aa236fdb205e9be9edd9e2169763e48aca52735efff4e16f34205d49783b5  subset/android-ndk-r28c/source.properties
+cee1176cb585dbd90891470f8c40ae913922515edb225698d819290fc0132787  subset/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/aarch64/libunwind.a
+9c94855d5c2e6db3797dc4b45fc4122927bd508944ac8ca4f4519c68a58f2ab1  subset/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/libclang_rt.builtins-aarch64-android.a
+82419d3e4735288342b2042c7418c3f49e352a721f43ce3966918a835580326a  subset/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/libclang_rt.builtins-x86_64-android.a
+a1d9a8a7242c22c32c1ce57108f2c4f6687f4af5c0526b207e394f2099e8482a  subset/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/x86_64/libunwind.a
+e42fd78509c4151edbd24c98f104b8894352aefdcd6cfb5d1f6ba4961b3da74c  subset/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtbegin_so.o
+60ac71634f21a7b2ba70e0c60deaaeee2058f4aa06b7000dc63677771a87c3b6  subset/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtend_so.o
+abfc3e17c2babb61a88aa4a5f399505dffe19a24d7a57d8460406413e1c77edf  subset/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26/libc.so
+25eefefafd831de263619071cf85bc0cad8f77efcd741e071acc0ad264eedaa5  subset/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26/libdl.so
+40a4e3e8c29ab14d7fabfca9d3707b73caf5b96ad9ead41d3f1d5407b5930cac  subset/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26/liblog.so
+e38489e92d995f77ceef18918ca27183ac81115979ec295d3c8e74f41949328c  subset/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26/libm.so
+7d22fbc0ab4dc56a9ff4366b9e95bb57f69a5cfeb2657824195767e1f84669b0  subset/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/x86_64-linux-android/26/crtbegin_so.o
+793ea43b5c52399fdc7a4c7bbf04c02abaf59d2c34d0b630ece694110f6f3b2c  subset/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/x86_64-linux-android/26/crtend_so.o
+a838ab3f9026b4678f3336eea1456b411345a0acab6cae58b8b0c6a47a8f4a13  subset/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/x86_64-linux-android/26/libc.so
+6d129144d4f65a2a18efb28607e1bb7a2f31a3cec2ce423e468541cc7f33cb09  subset/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/x86_64-linux-android/26/libdl.so
+06cd918bc30ec27315346d2b149850a8c8e5766ff96a2eccb1aa7a5e32480180  subset/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/x86_64-linux-android/26/liblog.so
+03081bd559ed6e10614790686bba2dfcd740d0650a1d8c73864afd1eef8ebb07  subset/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/x86_64-linux-android/26/libm.so
