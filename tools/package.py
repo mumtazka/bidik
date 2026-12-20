@@ -7,6 +7,7 @@ with zipfile.ZipFile(sys.argv[1]) as z,tempfile.TemporaryDirectory() as d:
             raise ValueError(name)
         if name.endswith(".so"):
             libs.append(name)
+            if b"/home/" in z.read(name) and name.endswith("libframe_jni.so"):raise ValueError("private build path")
             path=pathlib.Path(d)/"lib.so"
             path.write_bytes(z.read(name))
             output=subprocess.check_output(["readelf","-lW",path],text=True)

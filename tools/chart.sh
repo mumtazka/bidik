@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+set -eu
+magick -size 1280x960 xc:'#e0ded5' -seed 77 -attenuate 0.16 +noise Gaussian -fill '#152124' -draw 'rectangle 0,0 1279,22 rectangle 0,0 22,959 rectangle 0,938 1279,959 rectangle 1258,0 1279,959' -font DejaVu-Sans-Bold -pointsize 62 -draw "text 52,110 'A' text 1162,110 'B' text 52,890 'C' text 1162,890 'D' text 360,290 'BIDIK   ·   LAB' text 345,724 '1280   ×   960'" -fill '#2c6c5a' -draw 'circle 745,480 745,344' -fill '#ff9d54' -draw 'polygon 400,570 540,344 680,570' -stroke '#152124' -strokewidth 6 -fill none -draw 'rectangle 142,158 1137,802 rectangle 60,70 1220,890' -rotate -90 -quality 96 "$1"

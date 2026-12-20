@@ -131,7 +131,7 @@ class MainActivity:ComponentActivity(){
   val area=FrameLayout(this)
   val frame=FrameLayout(this).apply{addView(preview);addView(markers)}
   area.addView(frame,FrameLayout.LayoutParams(1,1,Gravity.CENTER))
-  top=row();actions=row()
+  top=row().apply{minimumHeight=dp(48)};actions=row()
   val panel=row().apply{orientation=LinearLayout.VERTICAL}
   root.addView(area,if(landscape)LinearLayout.LayoutParams(0,-1,1f) else LinearLayout.LayoutParams(-1,0,1f))
   if(!landscape)root.addView(bar(top),0,LinearLayout.LayoutParams(-1,-2))
@@ -154,6 +154,13 @@ class MainActivity:ComponentActivity(){
   root.addView(ScrollView(this).apply{addView(panel)},if(landscape)min(dp(258),resources.displayMetrics.widthPixels/2) else -1,if(landscape)-1 else -2)
   prefs.getString("last",null)?.let{thumbnail(Uri.parse(it))}
   gestures()
+  area.addOnLayoutChangeListener{_,left,up,right,bottom,_,_,_,_->
+   val ratio=if(landscape)4f/3 else 3f/4
+   val fw=min(right-left,((bottom-up)*ratio).roundToInt())
+   if(fw>0&&fw!=frame.layoutParams.width){
+    frame.layoutParams=FrameLayout.LayoutParams(fw,(fw/ratio).roundToInt(),Gravity.CENTER)
+   }
+  }
   area.doOnLayout {
    val ratio=if(landscape)4f/3 else 3f/4
    val fw=min(it.width,(it.height*ratio).roundToInt())

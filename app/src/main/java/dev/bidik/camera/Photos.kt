@@ -32,7 +32,7 @@ internal object Photos {
     override fun onImageSaved(output:ImageCapture.OutputFileResults){
      finish(runCatching {
       require(tmp.length()>0)
-      val info=BitmapFactory.Options().apply{inJustDecodeBounds=true}
+      val info=BitmapFactory.Options().apply{inJustDecodeBounds=true;inSampleSize=1}
       BitmapFactory.decodeFile(tmp.path,info)
       require(info.outWidth>0&&info.outHeight>0)
       val uri=if(Build.VERSION.SDK_INT>=29){
@@ -64,7 +64,7 @@ internal object Photos {
  }
  fun read(context:Context,uri:Uri,limit:Int):Bitmap?=runCatching{
   val resolver=context.contentResolver
-  val info=BitmapFactory.Options().apply{inJustDecodeBounds=true}
+  val info=BitmapFactory.Options().apply{inJustDecodeBounds=true;inSampleSize=1}
   resolver.openInputStream(uri).use{BitmapFactory.decodeStream(it,null,info)}
   while(maxOf(info.outWidth,info.outHeight)/info.inSampleSize>limit)info.inSampleSize*=2
   info.inJustDecodeBounds=false
