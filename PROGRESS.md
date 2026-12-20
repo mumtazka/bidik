@@ -25,3 +25,7 @@
 - [x] ARM64, audit bundel dan APK, lihat docs/v11.
 - [ ] Perangkat fisik, runtime 16 KB, studi preferensi manusia, hak dan proses distribusi. Lihat ACCEPTANCE.csv.
 - [x] Gradle 9.9.4 offline 187 tugas, audit paket dan split. Dua peringatan deprecation dan hambatan strip ulang dicatat.
+
+# 1.2.0 · feature/bidik-vision-v2
+- [x] Audit awal di docs/v12/AUDIT.md. Basis v1.1.0 dipertahankan.
+- [ ] Vision V2, evaluasi independen, kamera dan pengujian.
