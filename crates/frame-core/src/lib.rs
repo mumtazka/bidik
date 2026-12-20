@@ -1,3 +1,4 @@
+pub mod faces;
 mod context;
 pub mod geometry;
 use frame_infer::{score, Features};
