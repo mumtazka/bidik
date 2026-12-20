@@ -1,0 +1,12 @@
+# Bidik 1.0.0
+- [x] Audit 6 files
+- [ ] Rust, CameraX, tests, packages
+- Device absent. Next: build locally.
+- [x] CLI release passes six external cases. Synthetic tracker rotation/scale/translation pass.
+- [ ] Android toolchain downloads in progress. Next integrate luma and capture.
+- [x] CameraX and Kotlin pipeline compiled after correcting symbol shadowing. JVM stability tests executed.
+- [x] Synthetic pairwise training, holdout, Rust inference parity smoke passed. Pinned external checkpoint hash matched, distribution approval missing.
+- [ ] Arch rustc E0514. Rebuilding std from verified upstream source. Next assemble and inspect.
+- [x] Verified ARM64 and x86_64 Rust linkage using std from source. Repaired linker dispatch. Added correlation check, synthetic occlusion case, inverse mapping tolerance fix.
+- [x] Debug APK and instrumentation package compiled. Lint retry completed without errors, three JVM tests passed.
+- [ ] Rebuild all variants after ABI filter, UI changes and new JNI signature. Check emulator and release packaging.

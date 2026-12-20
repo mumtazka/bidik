@@ -1,0 +1,129 @@
+system,id,version,declared license,source
+Gradle,androidx.activity:activity,1.10.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.annotation:annotation-experimental,1.4.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.annotation:annotation-jvm,1.8.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.annotation:annotation,1.8.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.appcompat:appcompat-resources,1.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.appcompat:appcompat,1.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.arch.core:core-common,2.2.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.arch.core:core-runtime,2.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.arch.core:core-runtime,2.2.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.camera.featurecombinationquery:featurecombinationquery,1.5.3,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.camera:camera-camera2,1.5.3,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.camera:camera-core,1.5.3,"The Apache Software License, Version 2.0 / BSD License",http://www.apache.org/licenses/LICENSE-2.0.txt https://chromium.googlesource.com/libyuv/libyuv/+/refs/heads/main/README.chromium
+Gradle,androidx.camera:camera-lifecycle,1.5.3,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.camera:camera-video,1.5.3,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.camera:camera-view,1.5.3,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.collection:collection,1.0.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.collection:collection,1.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.concurrent:concurrent-futures-ktx,1.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.concurrent:concurrent-futures,1.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.core:core-ktx,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.core:core-viewtree,1.0.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.core:core,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.cursoradapter:cursoradapter,1.0.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.customview:customview,1.0.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.drawerlayout:drawerlayout,1.0.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.exifinterface:exifinterface,1.4.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.exifinterface:exifinterface,1.4.2,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.fragment:fragment,1.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.interpolator:interpolator,1.0.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.lifecycle:lifecycle-common,2.6.2,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.lifecycle:lifecycle-livedata-core,2.6.2,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.lifecycle:lifecycle-livedata,2.6.2,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.lifecycle:lifecycle-runtime,2.6.2,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.lifecycle:lifecycle-viewmodel-savedstate,2.6.2,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.lifecycle:lifecycle-viewmodel,2.6.2,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.loader:loader,1.0.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.profileinstaller:profileinstaller,1.4.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.savedstate:savedstate,1.2.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.startup:startup-runtime,1.1.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.test.services:storage,1.5.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.test:core,1.6.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.test:monitor,1.7.2,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.test:rules,1.6.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.test:runner,1.6.2,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.tracing:tracing-ktx,1.2.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.tracing:tracing,1.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.tracing:tracing,1.2.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.vectordrawable:vectordrawable-animated,1.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.vectordrawable:vectordrawable,1.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.versionedparcelable:versionedparcelable,1.1.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,androidx.viewpager:viewpager,1.0.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,com.google.auto.value:auto-value-annotations,1.6.3,review,
+Gradle,com.google.guava:listenablefuture,1.0,review,
+Gradle,junit:junit,4.13.2,Eclipse Public License 1.0,http://www.eclipse.org/legal/epl-v10.html
+Gradle,org.hamcrest:hamcrest-core,1.3,review,
+Gradle,org.jetbrains.kotlin:kotlin-build-tools-api,2.3.10,Apache-2.0,http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains.kotlin:kotlin-build-tools-compat,2.3.10,Apache-2.0,http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains.kotlin:kotlin-build-tools-impl,2.3.10,Apache-2.0,http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains.kotlin:kotlin-compiler-embeddable,2.3.10,Apache-2.0,http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains.kotlin:kotlin-compiler-runner,2.3.10,Apache-2.0,http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains.kotlin:kotlin-daemon-client,2.3.10,Apache-2.0,http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains.kotlin:kotlin-daemon-embeddable,2.3.10,Apache-2.0,http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains.kotlin:kotlin-reflect,1.6.10,"The Apache License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains.kotlin:kotlin-script-runtime,2.3.10,Apache-2.0,http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains.kotlin:kotlin-stdlib-common,2.3.10,Apache-2.0,http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains.kotlin:kotlin-stdlib-jdk7,1.8.0,"The Apache License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains.kotlin:kotlin-stdlib-jdk7,1.8.20,"The Apache License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains.kotlin:kotlin-stdlib-jdk8,1.8.0,"The Apache License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains.kotlin:kotlin-stdlib-jdk8,1.8.20,"The Apache License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains.kotlin:kotlin-stdlib,2.3.10,Apache-2.0,http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains.kotlin:kotlin-tooling-core,2.3.10,Apache-2.0,http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains.kotlinx:kotlinx-coroutines-android,1.6.4,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains.kotlinx:kotlinx-coroutines-android,1.7.1,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains.kotlinx:kotlinx-coroutines-android,1.8.1,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains.kotlinx:kotlinx-coroutines-bom,1.6.4,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains.kotlinx:kotlinx-coroutines-bom,1.7.1,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains.kotlinx:kotlinx-coroutines-bom,1.8.1,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm,1.6.4,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm,1.7.1,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm,1.8.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm,1.8.1,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains.kotlinx:kotlinx-coroutines-core,1.6.4,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains.kotlinx:kotlinx-coroutines-core,1.7.1,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains.kotlinx:kotlinx-coroutines-core,1.8.1,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains:annotations,13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jetbrains:annotations,23.0.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt
+Gradle,org.jspecify:jspecify,1.0.0,"The Apache License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt
+Cargo,adler2,2.0.1,0BSD OR MIT OR Apache-2.0,https://github.com/oyvindln/adler2
+Cargo,autocfg,1.5.2,Apache-2.0 OR MIT,https://github.com/cuviper/autocfg
+Cargo,bitflags,2.13.2,MIT OR Apache-2.0,https://github.com/bitflags/bitflags
+Cargo,bytemuck,1.25.2,Zlib OR Apache-2.0 OR MIT,https://github.com/Lokathor/bytemuck
+Cargo,byteorder-lite,0.1.0,Unlicense OR MIT,https://github.com/image-rs/byteorder-lite
+Cargo,bytes,1.12.2,MIT,https://github.com/tokio-rs/bytes
+Cargo,cesu8,1.1.0,Apache-2.0/MIT,https://github.com/emk/cesu8-rs
+Cargo,cfg-if,1.0.5,MIT OR Apache-2.0,https://github.com/rust-lang/cfg-if
+Cargo,combine,4.6.10,MIT,https://github.com/Marwes/combine
+Cargo,crc32fast,1.5.6,MIT OR Apache-2.0,https://github.com/srijs/rust-crc32fast
+Cargo,fdeflate,0.3.7,MIT OR Apache-2.0,https://github.com/image-rs/fdeflate
+Cargo,flate2,1.1.11,MIT OR Apache-2.0,https://github.com/rust-lang/flate2-rs
+Cargo,image,0.25.10,MIT OR Apache-2.0,https://github.com/image-rs/image
+Cargo,itoa,1.0.19,MIT OR Apache-2.0,https://github.com/dtolnay/itoa
+Cargo,jni,0.21.1,MIT/Apache-2.0,https://github.com/jni-rs/jni-rs
+Cargo,jni-sys,0.3.1,MIT OR Apache-2.0,https://github.com/jni-rs/jni-sys
+Cargo,jni-sys,0.4.1,MIT OR Apache-2.0,https://github.com/jni-rs/jni-sys
+Cargo,jni-sys-macros,0.4.1,MIT OR Apache-2.0,https://github.com/jni-rs/jni-sys
+Cargo,log,0.4.35,MIT OR Apache-2.0,https://github.com/rust-lang/log
+Cargo,memchr,2.8.4,Unlicense OR MIT,https://github.com/BurntSushi/memchr
+Cargo,miniz_oxide,0.8.9,MIT OR Zlib OR Apache-2.0,https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide
+Cargo,miniz_oxide,0.9.1,MIT OR Zlib OR Apache-2.0,https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide
+Cargo,moxcms,0.8.2,BSD-3-Clause OR Apache-2.0,https://github.com/awxkee/moxcms.git
+Cargo,num-traits,0.2.19,MIT OR Apache-2.0,https://github.com/rust-num/num-traits
+Cargo,png,0.18.1,MIT OR Apache-2.0,https://github.com/image-rs/image-png
+Cargo,proc-macro2,1.0.107,MIT OR Apache-2.0,https://github.com/dtolnay/proc-macro2
+Cargo,pxfm,0.2.2,BSD-3-Clause OR Apache-2.0,https://github.com/awxkee/pxfm
+Cargo,quote,1.0.47,MIT OR Apache-2.0,https://github.com/dtolnay/quote
+Cargo,same-file,1.0.6,Unlicense/MIT,https://github.com/BurntSushi/same-file
+Cargo,serde_core,1.0.230,MIT OR Apache-2.0,https://github.com/serde-rs/serde
+Cargo,serde_json,1.0.157,MIT OR Apache-2.0,https://github.com/serde-rs/json
+Cargo,simd-adler32,0.3.10,MIT,https://github.com/mcountryman/simd-adler32
+Cargo,syn,2.0.119,MIT OR Apache-2.0,https://github.com/dtolnay/syn
+Cargo,thiserror,1.0.69,MIT OR Apache-2.0,https://github.com/dtolnay/thiserror
+Cargo,thiserror-impl,1.0.69,MIT OR Apache-2.0,https://github.com/dtolnay/thiserror
+Cargo,unicode-ident,1.0.27,(MIT OR Apache-2.0) AND Unicode-3.0,https://github.com/dtolnay/unicode-ident
+Cargo,walkdir,2.5.1,Unlicense/MIT,https://github.com/BurntSushi/walkdir
+Cargo,zlib-rs,0.6.10,Zlib,https://github.com/trifectatechfoundation/zlib-rs
+Cargo,zmij,1.0.23,MIT,https://github.com/dtolnay/zmij
+Cargo,zune-core,0.5.5,MIT OR Apache-2.0 OR Zlib,https://github.com/etemesi254/zune-image
+Cargo,zune-jpeg,0.5.17,MIT OR Apache-2.0 OR Zlib,https://github.com/etemesi254/zune-image/tree/dev/crates/zune-jpeg

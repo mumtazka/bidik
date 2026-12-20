@@ -1,0 +1,17 @@
+{
+ "release": [],
+ "research": [{
+  "id": "LiveCompose/Adacrop-MNV3-Distilled",
+  "url": "https://huggingface.co/LiveCompose/Adacrop-MNV3-Distilled",
+  "revision": "d314be25e3d52b2225fa83d9cdf92b8730077bef",
+  "file": "student_best.pth",
+  "bytes":18336390,
+  "sha256":"f8754f42dba8ec738701aaca6893803bd8ebb6ce212f75e42da8e6186c54ebb1",
+  "input":"RGB resize 224x224 float NCHW 0..1",
+  "output":"sigmoid cxcywh, unverified parity",
+  "opset":null,
+  "license":"MIT card, underlying code and training data distribution unresolved",
+  "approved":false,"evaluation":"hash only"
+ }],
+ "linear":{"schema":1,"features":["retention","density","edge_safety","balance","resolution","placement"],"approved":false}
+}

@@ -1,0 +1,10 @@
+[package]
+name="frame-jni"
+version="1.0.0"
+edition="2021"
+[lib]
+crate-type=["cdylib","rlib"]
+[dependencies]
+frame-core={path="../frame-core"}
+frame-tracking={path="../frame-tracking"}
+jni="=0.21.1"

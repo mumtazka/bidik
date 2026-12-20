@@ -1,0 +1,360 @@
+// Similarity transform in upright luma pixels, preserving aspect and rotation.
+type Point = (f32, f32);
+#[derive(Clone, Copy, Debug)]
+pub struct Motion {
+    pub a: f32,
+    pub b: f32,
+    pub x: f32,
+    pub y: f32,
+}
+impl Motion {
+    pub const ID: Self = Self {
+        a: 1.,
+        b: 0.,
+        x: 0.,
+        y: 0.,
+    };
+    pub fn map(self, (x, y): Point) -> Point {
+        (
+            self.a * x - self.b * y + self.x,
+            self.b * x + self.a * y + self.y,
+        )
+    }
+    pub fn then(self, next: Self) -> Self {
+        let (x, y) = next.map((self.x, self.y));
+        Self {
+            a: self.a * next.a - self.b * next.b,
+            b: self.a * next.b + self.b * next.a,
+            x,
+            y,
+        }
+    }
+    pub fn scale(self) -> f32 {
+        self.a.hypot(self.b)
+    }
+}
+fn sub(a: Point, b: Point) -> Point {
+    (a.0 - b.0, a.1 - b.1)
+}
+fn norm(a: Point) -> f32 {
+    a.0 * a.0 + a.1 * a.1
+}
+pub struct Frame {
+    pub data: Vec<u8>,
+    pub w: usize,
+    pub h: usize,
+}
+impl Frame {
+    fn corners(&self) -> Vec<Point> {
+        let mut pts = Vec::with_capacity(120);
+        let w = self.w;
+        for j in 0..10 {
+            for i in 0..12 {
+                let mut best = 900.;
+                let mut p = None;
+                for y in (6 + j * (self.h - 12) / 10..6 + (j + 1) * (self.h - 12) / 10).step_by(3) {
+                    for x in (6 + i * (w - 12) / 12..6 + (i + 1) * (w - 12) / 12).step_by(3) {
+                        let (mut a, mut b, mut c) = (0., 0., 0.);
+                        for k in [
+                            y * w + x,
+                            y * w + x + 2,
+                            (y + 2) * w + x,
+                            (y + 2) * w + x + 2,
+                        ] {
+                            let dx = self.data[k + 1] as f32 - self.data[k - 1] as f32;
+                            let dy = self.data[k + w] as f32 - self.data[k - w] as f32;
+                            a += dx * dx;
+                            b += dy * dy;
+                            c += dx * dy;
+                        }
+                        let score = (a * b - c * c) / (a + b + 1.);
+                        if score > best {
+                            best = score;
+                            p = Some((x as f32, y as f32))
+                        }
+                    }
+                }
+                pts.extend(p);
+            }
+        }
+        pts
+    }
+    fn search(&self, next: &Self, p: Point, center: Point, r: i32) -> Option<Point> {
+        let w = self.w;
+        let k = p.1 as usize * w + p.0 as usize;
+        let mut best = 25 * 38;
+        let mut out = None;
+        for y in (center.1 as i32 - r).max(2)..=(center.1 as i32 + r).min(self.h as i32 - 3) {
+            for x in (center.0 as i32 - r).max(2)..=(center.0 as i32 + r).min(w as i32 - 3) {
+                let n = y as usize * w + x as usize;
+                let mut err = 0;
+                for row in 0..5 {
+                    let offset = row * w;
+                    for col in 0..5 {
+                        let u = offset + col;
+                        err += self.data[k + u - 2 * w - 2].abs_diff(next.data[n + u - 2 * w - 2])
+                            as i32;
+                    }
+                    if err >= best {
+                        break;
+                    }
+                }
+                if err < best {
+                    best = err;
+                    out = Some((x as f32, y as f32))
+                }
+            }
+        }
+        out
+    }
+    pub fn estimate(&self, next: &Self) -> Option<(Motion, usize, f32)> {
+        if self.w < 40
+            || self.h < 40
+            || self.w != next.w
+            || self.h != next.h
+            || self.w.checked_mul(self.h)? != self.data.len()
+            || self.data.len() != next.data.len()
+        {
+            return None;
+        }
+        let corners = self.corners();
+        let mut pairs = vec![];
+        for &p in &corners {
+            if let Some(q) = self.search(next, p, p, 9) {
+                if next
+                    .search(self, q, q, 9)
+                    .is_some_and(|b| norm(sub(b, p)) <= 2.)
+                {
+                    pairs.push((p, q))
+                }
+            }
+        }
+        let n = pairs.len();
+        if n < 15 || n * 2 < corners.len() {
+            return None;
+        }
+        let mut best = vec![];
+        for i in 0..n {
+            let (p, q) = pairs[i];
+            let (u, v) = pairs[(i * 31 + 7) % n];
+            let d = sub(u, p);
+            let e = sub(v, q);
+            let mag = norm(d);
+            if mag < 400. {
+                continue;
+            }
+            let mut m = Motion {
+                a: (d.0 * e.0 + d.1 * e.1) / mag,
+                b: (d.0 * e.1 - d.1 * e.0) / mag,
+                x: 0.,
+                y: 0.,
+            };
+            (m.x, m.y) = sub(q, m.map(p));
+            let ins: Vec<_> = pairs
+                .iter()
+                .copied()
+                .filter(|(a, b)| norm(sub(m.map(*a), *b)) < 4.)
+                .collect();
+            if ins.len() > best.len() {
+                best = ins
+            }
+            if best.len() == n {
+                break;
+            }
+        }
+        let len = best.len();
+        if len < 15 || len * 5 < n * 3 {
+            return None;
+        }
+        let mean = |side: bool| {
+            let mut s = (0., 0.);
+            for &(a, b) in &best {
+                let p = if side { a } else { b };
+                s.0 += p.0;
+                s.1 += p.1
+            }
+            (s.0 / len as f32, s.1 / len as f32)
+        };
+        let (p, q) = (mean(true), mean(false));
+        let (mut a, mut b, mut mag) = (0., 0., 0.);
+        for &(u, v) in &best {
+            let d = sub(u, p);
+            let e = sub(v, q);
+            a += d.0 * e.0 + d.1 * e.1;
+            b += d.0 * e.1 - d.1 * e.0;
+            mag += norm(d)
+        }
+        if mag < 900. * len as f32 {
+            return None;
+        }
+        let mut m = Motion {
+            a: a / mag,
+            b: b / mag,
+            x: 0.,
+            y: 0.,
+        };
+        (m.x, m.y) = sub(q, m.map(p));
+        let rms = (best
+            .iter()
+            .map(|(a, b)| norm(sub(m.map(*a), *b)))
+            .sum::<f32>()
+            / len as f32)
+            .sqrt();
+        ((0.91..1.1).contains(&m.scale()) && rms < 1.3).then_some((m, len, rms))
+    }
+}
+#[derive(Default)]
+pub struct Dwell {
+    since: Option<u64>,
+    last: u64,
+}
+impl Dwell {
+    pub fn guide(&mut self, t: u64, delta: Point, scale: f32, roll: f32, stable: bool) -> i32 {
+        let (x, y) = delta;
+        if t <= self.last || t - self.last > 200 || !stable {
+            self.since = None
+        }
+        self.last = t;
+        let d = if x.abs() > 0.02 && x.abs() >= y.abs() {
+            if x < 0. {
+                1
+            } else {
+                2
+            }
+        } else if y.abs() > 0.02 {
+            if y < 0. {
+                3
+            } else {
+                4
+            }
+        } else if roll.abs() > 2. {
+            5
+        } else if scale < 0.95 {
+            6
+        } else if scale > 1.05 {
+            7
+        } else {
+            0
+        };
+        if d != 0 || !stable {
+            self.since = None;
+            return d;
+        }
+        if t - *self.since.get_or_insert(t) >= 400 {
+            8
+        } else {
+            0
+        }
+    }
+}
+#[test]
+fn timing() {
+    let mut d = Dwell::default();
+    for t in (0..400).step_by(50) {
+        assert_eq!(d.guide(t, (0., 0.), 1., 0., true), 0)
+    }
+    assert_eq!(d.guide(400, (0., 0.), 1., 0., true), 8);
+    assert_eq!(d.guide(401, (0., 0.), 1., 0., false), 0);
+    assert_eq!(d.guide(999, (0., 0.), 1., 0., true), 0);
+    for (i, p) in [(-0.1, 0.), (0.1, 0.), (0., -0.1), (0., 0.1)]
+        .into_iter()
+        .enumerate()
+    {
+        assert_eq!(d.guide(1000 + i as u64, p, 1., 0., true), 1 + i as i32)
+    }
+}
+#[test]
+fn motion() {
+    let frame = |a: f32, b: f32, x: f32, y: f32, seed: u32| Frame {
+        w: 320,
+        h: 240,
+        data: (0..76800)
+            .map(|i| {
+                let u = (i % 320) as f32 - x;
+                let v = (i / 320) as f32 - y;
+                let px = ((a * u + b * v) / (a * a + b * b)).round() as i32;
+                let py = ((a * v - b * u) / (a * a + b * b)).round() as i32;
+                let n = ((px + py * 320) as u32 ^ seed).wrapping_mul(2654435761);
+                (n ^ (n >> 14)) as u8
+            })
+            .collect(),
+    };
+    let f = frame(1., 0., 0., 0., 0);
+    for (a, b, x, y) in [
+        (1., 0., 5., -3.),
+        (1.03, 0., -5., -4.),
+        (1., 0.024, 3., -4.),
+    ] {
+        let g = frame(a, b, x, y, 0);
+        let (m, n, rms) = f.estimate(&g).unwrap();
+        let gt = Motion { a, b, x, y };
+        let err = [(0., 0.), (320., 0.), (0., 240.), (320., 240.)]
+            .into_iter()
+            .map(|p| norm(sub(m.map(p), gt.map(p))).sqrt())
+            .fold(0., f32::max);
+        println!("GT {gt:?} estimated {m:?} inliers={n} rms={rms} max_corner_px={err}");
+        assert!(err < 0.6);
+    }
+    assert!(f.estimate(&frame(1., 0., 0., 0., 1234567)).is_none());
+    assert!(f
+        .estimate(&Frame {
+            w: 320,
+            h: 240,
+            data: vec![0; 76800]
+        })
+        .is_none());
+}
+impl Frame {
+    /// Validate the cumulative transform with photometric correlation inside the original target.
+    pub fn agrees(&self, current: &Frame, m: Motion, rect: [f32; 4]) -> bool {
+        if self.w != current.w
+            || self.h != current.h
+            || self.w.checked_mul(self.h) != Some(self.data.len())
+            || self.data.len() != current.data.len()
+        {
+            return false;
+        }
+        let [l, t, r, b] = rect;
+        if !(0.0 <= l && l < r && r <= 1.0 && 0.0 <= t && t < b && b <= 1.0) {
+            return false;
+        }
+        let (mut n, mut sx, mut sy, mut xx, mut yy, mut xy) = (0f64, 0., 0., 0., 0., 0.);
+        for j in ((t * self.h as f32) as usize..(b * self.h as f32) as usize).step_by(4) {
+            for i in ((l * self.w as f32) as usize..(r * self.w as f32) as usize).step_by(4) {
+                let (a, b) = m.map((i as f32, j as f32));
+                if a < 0. || b < 0. || a.round() >= self.w as f32 || b.round() >= self.h as f32 {
+                    continue;
+                }
+                let x = self.data[j * self.w + i] as f64;
+                let y = current.data[b.round() as usize * self.w + a.round() as usize] as f64;
+                n += 1.;
+                sx += x;
+                sy += y;
+                xx += x * x;
+                yy += y * y;
+                xy += x * y;
+            }
+        }
+        let denom = ((n * xx - sx * sx) * (n * yy - sy * sy)).sqrt();
+        n >= 120. && denom > n * n * 6. && (n * xy - sx * sy) / denom > 0.48
+    }
+}
+#[test]
+fn reference_and_occlusion() {
+    let mut f = Frame {
+        w: 160,
+        h: 120,
+        data: (0..19200).map(|i| (i * 33) as u8).collect(),
+    };
+    let q = [0.25, 0.25, 0.75, 0.75];
+    assert!(f.agrees(&f, Motion::ID, q));
+    let other = Frame {
+        w: f.w,
+        h: f.h,
+        data: f.data.clone(),
+    };
+    for j in 30..90 {
+        f.data[j * 160 + 40..j * 160 + 120].fill(125)
+    }
+    assert!(!f.agrees(&other, Motion::ID, q))
+}

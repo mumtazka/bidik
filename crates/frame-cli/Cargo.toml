@@ -1,0 +1,8 @@
+[package]
+name="frame-cli"
+version="1.0.0"
+edition="2021"
+[dependencies]
+frame-core={path="../frame-core"}
+image={version="=0.25.10",default-features=false,features=["png","jpeg"]}
+serde_json="=1.0.157"

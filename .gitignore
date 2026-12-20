@@ -1,0 +1,16 @@
+.gradle/
+.kotlin/
+build/
+target/
+local.properties
+*.jks
+*.keystore
+*.pth
+*.onnx
+*.properties.local
+__pycache__/
+app/src/research/assets/
+signing.properties
+.env
+*.apks
+*.pem

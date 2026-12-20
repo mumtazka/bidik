@@ -1,0 +1,48 @@
+plugins { id 'com.android.application' }
+android {
+ namespace='dev.bidik.camera'
+ compileSdk=36
+ buildToolsVersion='36.0.0'
+ ndkVersion='28.2.13676358'
+ defaultConfig {
+  applicationId='dev.bidik.camera'
+  minSdk=26
+  ndk { abiFilters.add(System.getenv("BIDIK_ABI") ?: "arm64-v8a") }
+  targetSdk=36
+  versionCode=1
+  versionName='1.0.0'
+  testInstrumentationRunner='androidx.test.runner.AndroidJUnitRunner'
+ }
+ buildTypes {
+  debug { applicationIdSuffix='.debug' }
+  release {
+   minifyEnabled=true
+   shrinkResources=true
+   proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),'rules.pro'
+  }
+  qa { initWith release; applicationIdSuffix='.qa'; signingConfig=signingConfigs.debug; matchingFallbacks=['release'] }
+  research { initWith debug; applicationIdSuffix='.research'; matchingFallbacks=['debug'] }
+ }
+}
+dependencies {
+ implementation 'androidx.activity:activity:1.10.1'
+ ['camera-camera2','camera-lifecycle','camera-view'].each { implementation "androidx.camera:${it}:1.5.3" }
+ implementation 'androidx.exifinterface:exifinterface:1.4.2'
+ testImplementation 'junit:junit:4.13.2'
+ androidTestImplementation 'androidx.test:runner:1.6.2'
+ androidTestImplementation 'androidx.test:rules:1.6.1'
+ androidTestImplementation 'androidx.test:core:1.6.1'
+}
+androidComponents.onVariants(androidComponents.selector().all()) { variant ->
+ def name=variant.name
+ def output=layout.buildDirectory.dir("native/$name/"+(System.getenv("BIDIK_ABI") ?: "arm64-v8a"))
+ def task=tasks.register("rust${name.capitalize()}",Exec) {
+  inputs.files(rootProject.file("scripts/policy.py"),fileTree("src") { include "**/assets/**" },rootProject.fileTree("crates"),rootProject.file("Cargo.lock"),rootProject.file("Cargo.toml"),rootProject.file("scripts/native.sh"),rootProject.file("models/manifest.json"))
+  inputs.property("abi",System.getenv("BIDIK_ABI") ?: "arm64-v8a")
+  outputs.dir(output)
+  commandLine rootProject.file('scripts/native.sh'),output.get().asFile
+ }
+ android.sourceSets.getByName(name).jniLibs.srcDir(output.get().asFile)
+ tasks.configureEach { t -> if(t.name=="merge${name.capitalize()}JniLibFolders") t.dependsOn(task) }
+}
+dependencyLocking { lockAllConfigurations() }
