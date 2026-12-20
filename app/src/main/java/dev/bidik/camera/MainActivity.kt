@@ -52,6 +52,10 @@ class MainActivity:ComponentActivity(){
   }
  }
  private val prefs by lazy{getSharedPreferences("camera",0)}
+ private val recentPhoto=SharedPreferences.OnSharedPreferenceChangeListener{store,key->
+  // A JPEG may finish while Android is recreating the Activity for rotation.
+  if(key=="last"&&::thumb.isInitialized)store.getString("last",null)?.let{thumbnail(it.toUri())}
+ }
  private val main by lazy{ContextCompat.getMainExecutor(this)}
  private val analysis=Executors.newSingleThreadExecutor()
  private val lime=0xffc4f579.toInt()
@@ -107,9 +111,10 @@ class MainActivity:ComponentActivity(){
  private fun row()=LinearLayout(this).apply{gravity=Gravity.CENTER}
  private fun bar(v:View)=HorizontalScrollView(this).apply{isFillViewport=true;isHorizontalScrollBarEnabled=false;addView(v)}
  private fun button(label:String,action:()->Unit)=Button(this).apply{
-  text=label;isAllCaps=false;setTextColor(Color.WHITE);textSize=13f;typeface=Typeface.create("sans-serif-medium",Typeface.NORMAL)
+  text=label;isAllCaps=false;setTextColor(0xfff2f6f2.toInt());textSize=13f;typeface=Typeface.create("sans-serif-medium",Typeface.NORMAL)
   minWidth=dp(48);minimumWidth=dp(48);minHeight=dp(48)
-  setPadding(dp(8),0,dp(8),0)
+  val pad=dp(if(landscape||resources.configuration.screenWidthDp<=320)5 else 8)
+  setPadding(pad,0,pad,0)
   val emphasis=label==getString(R.string.scan)||label==getString(R.string.lock)||label==getString(R.string.allow)
   if(emphasis)setTextColor(ink)
   val bg=GradientDrawable().apply{cornerRadius=dp(24).toFloat();setColor(if(emphasis)lime else 0xff202725.toInt())}
@@ -135,10 +140,12 @@ class MainActivity:ComponentActivity(){
  }
  override fun onSaveInstanceState(outState:Bundle){outState.putString("export",exporting?.toString());super.onSaveInstanceState(outState)}
  override fun onResume(){super.onResume();retries=0
+  prefs.registerOnSharedPreferenceChangeListener(recentPhoto)
   sensors.getDefaultSensor(Sensor.TYPE_GYROSCOPE)?.let{sensors.registerListener(gyro,it,SensorManager.SENSOR_DELAY_GAME)}
   showCamera()}
  override fun onPause(){
   if(::status.isInitialized)status.removeCallbacks(stale).also{status.removeCallbacks(expire)}
+  prefs.unregisterOnSharedPreferenceChangeListener(recentPhoto)
   sensors.unregisterListener(gyro)
   optIn=false;auto.cancel();session++;req=null;pending=false;zoomTicket++
   dialog?.dismiss();detachObservers();provider?.unbindAll();camera=null;capture=null
@@ -148,7 +155,7 @@ class MainActivity:ComponentActivity(){
  private fun showCamera(){
   if(isFinishing||isDestroyed)return
   if(::status.isInitialized)status.removeCallbacks(stale).also{status.removeCallbacks(expire)}
-  auto.cancel();pending=false;zoomTicket++
+  auto.cancel();pending=false;zoomTicket++;supported=false
   detachObservers()
   val token=++session
   provider?.unbindAll();camera=null;capture=null;req=null;zoom=1f;manual=false
@@ -178,7 +185,12 @@ class MainActivity:ComponentActivity(){
   panel.addView(status,-1,-2)
   panel.addView(bar(actions),-1,dp(62))
   val bottom=row()
-  thumb=ImageButton(this).apply{contentDescription=getString(R.string.review);setBackgroundColor(0xff2e3633.toInt());scaleType=ImageView.ScaleType.CENTER_CROP;setOnClickListener{review()};visibility=View.INVISIBLE}
+  thumb=ImageButton(this).apply{
+   contentDescription=getString(R.string.review)
+   background=GradientDrawable().apply{cornerRadius=dp(14).toFloat();setColor(0xff2e3633.toInt())}
+   setPadding(0,0,0,0);clipToOutline=true;scaleType=ImageView.ScaleType.CENTER_CROP
+   setOnClickListener{review()};visibility=View.INVISIBLE
+  }
   shutter=button(""){shoot()}.apply{
    contentDescription=getString(R.string.shutter)
    val ring=GradientDrawable().apply{shape=GradientDrawable.OVAL;setColor(ink);setStroke(dp(2),Color.WHITE)}
@@ -191,7 +203,7 @@ class MainActivity:ComponentActivity(){
   bottom.addView(shutter,LinearLayout.LayoutParams(dp(72),dp(72)).apply{setMargins(dp(15),dp(4),dp(15),dp(6))})
   bottom.addView(zoomButton,dp(64),dp(52))
   panel.addView(bottom,-1,-2)
-  root.addView(ScrollView(this).apply{addView(panel)},if(landscape)min(dp(258),resources.displayMetrics.widthPixels/2) else -1,if(landscape)-1 else -2)
+  root.addView(ScrollView(this).apply{isFillViewport=landscape;addView(panel)},if(landscape)min(dp(290),resources.displayMetrics.widthPixels/2) else -1,if(landscape)-1 else -2)
   prefs.getString("last",null)?.let{thumbnail(it.toUri())}
   gestures()
   area.addOnLayoutChangeListener{_,left,up,right,bottom,_,_,_,_->
@@ -341,8 +353,12 @@ class MainActivity:ComponentActivity(){
     })
    },-1,dp(48))
   }
-  col.add(TextView(this).apply{setText(R.string.help)})
-  dialog=AlertDialog.Builder(this).setTitle(R.string.engine).setView(ScrollView(this).apply{addView(col)}).setPositiveButton(android.R.string.ok,null).show()
+  col.add(TextView(this).apply{setText(R.string.help);setTextColor(0xffbec8c4.toInt());setLineSpacing(dp(3).toFloat(),1f)})
+  dialog=AlertDialog.Builder(this).setTitle(R.string.engine)
+   .setView(ScrollView(this).apply{addView(col)}).setPositiveButton(android.R.string.ok,null).show().apply{
+    window?.setBackgroundDrawable(android.graphics.drawable.InsetDrawable(
+     GradientDrawable().apply{setColor(0xff1b2220.toInt());cornerRadius=dp(24).toFloat()},dp(12)))
+   }
  }
  private fun message(id:Int){
   val s=if(id==0)"" else getString(id)
@@ -355,8 +371,8 @@ class MainActivity:ComponentActivity(){
    actions.add(button(if(guide)R.string.photo else R.string.guide){
     guide=!guide;prefs.edit().putBoolean("guide",guide).apply();clear()
    })
+   actions.add(button(R.string.scan){start(null,null)})
    if(guide){
-    actions.add(button(R.string.scan){start(null,null)})
     actions.add(button(R.string.manual){edit(true,0.5f,0.5f)})
     actions.add(button(R.string.subject){edit(false,0.5f,0.5f)})
    }
@@ -415,6 +431,10 @@ class MainActivity:ComponentActivity(){
    actions.removeAllViews()
    result.choices.forEachIndexed{i,(bm,label)->
     val v=ImageButton(this).apply{
+     if(android.animation.ValueAnimator.areAnimatorsEnabled()){
+      alpha=0f;translationY=dp(5).toFloat()
+      animate().alpha(1f).translationY(0f).setStartDelay(i*30L).setDuration(130).start()
+     }
      setImageBitmap(bm);scaleType=ImageView.ScaleType.FIT_CENTER;setPadding(dp(3),dp(3),dp(3),dp(3))
      background=GradientDrawable().apply{cornerRadius=dp(9).toFloat();setColor(0xff242b29.toInt());if(i==0)setStroke(dp(1),lime)}
      contentDescription=getString(label)+" "+(i+1)
@@ -423,7 +443,7 @@ class MainActivity:ComponentActivity(){
       actions.removeAllViews();actions.add(button(R.string.cancel){clear()});actions.add(button(R.string.scan){start(current.subject,null)})
      }
     }
-    actions.addView(v,LinearLayout.LayoutParams(dp(66),dp(60)).apply{setMargins(dp(2),0,dp(2),0)})
+    actions.addView(v,LinearLayout.LayoutParams(dp(if(landscape)60 else 66),dp(60)).apply{setMargins(dp(2),0,dp(2),0)})
    }
    actions.add(button(R.string.cancel){clear()})
   }
@@ -474,6 +494,7 @@ class MainActivity:ComponentActivity(){
   preview.setOnClickListener{
    val tap=focus?:PointF(preview.width/2f,preview.height/2f)
    focus=null
+   if(camera!=null)markers.focusAt(tap)
    val point=preview.meteringPointFactory.createPoint(tap.x,tap.y)
    camera?.cameraControl?.startFocusAndMetering(FocusMeteringAction.Builder(point).build())
   }
@@ -505,7 +526,7 @@ class MainActivity:ComponentActivity(){
     if(!isDestroyed&&::shutter.isInitialized){
      shutter.isEnabled=camera!=null
      toast(if(uri==null)R.string.error else R.string.saved)
-     if(uri!=null){retries=0;thumbnail(uri)}else if(token==session)unavailable()
+     if(uri!=null)retries=0 else if(token==session)unavailable()
     }
    }
   }

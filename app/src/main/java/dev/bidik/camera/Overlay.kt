@@ -8,6 +8,13 @@ internal class Overlay(c:Context):View(c){
  var grid=false
  var box:FloatArray?=null
  var quad:FloatArray?=null
+ private var focusedAt=-1000L
+ private val focus=PointF()
+ fun focusAt(point:PointF){
+  focus.set(point)
+  focusedAt=android.os.SystemClock.uptimeMillis()
+  invalidate()
+ }
  private var ready=false
  private var lockedAt=0L
  private val paint=Paint(Paint.ANTI_ALIAS_FLAG).apply{style=Paint.Style.STROKE;strokeCap=Paint.Cap.ROUND;strokeJoin=Paint.Join.ROUND}
@@ -28,6 +35,16 @@ internal class Overlay(c:Context):View(c){
   val w=width.toFloat();val h=height.toFloat()
   paint.strokeWidth=dp;paint.color=0x66ffffff
   if(grid)for(i in 1..2){canvas.drawLine(i*w/3,0f,i*w/3,h,paint);canvas.drawLine(0f,i*h/3,w,i*h/3,paint)}
+  val age=android.os.SystemClock.uptimeMillis()-focusedAt
+  if(age<700){
+   // Indicates the tap location only. Focus success depends on the camera.
+   val shrink=if(android.animation.ValueAnimator.areAnimatorsEnabled())(1f-age/180f).coerceAtLeast(0f) else 0f
+   paint.color=Color.WHITE
+   paint.alpha=((700-age)*2).coerceIn(0,255).toInt()
+   paint.strokeWidth=dp*1.5f
+   canvas.drawCircle(focus.x,focus.y,dp*(22+shrink*8),paint)
+   postInvalidateOnAnimation()
+  }
   val p=quad?:box?.let{floatArrayOf(it[0],it[1],it[2],it[1],it[2],it[3],it[0],it[3])}?:return
   val progress=((android.os.SystemClock.uptimeMillis()-lockedAt)/180f).coerceIn(0f,1f)
   if(progress<1f)postInvalidateOnAnimation()
@@ -53,7 +70,7 @@ internal class Overlay(c:Context):View(c){
   }
   for(layer in 0..1){
    paint.color=if(layer==0)0xbb000000.toInt() else if(quad!=null)0xffc4f579.toInt() else Color.WHITE
-   paint.strokeWidth=dp*if(layer==0)4f else 2f
+   paint.strokeWidth=dp*if(layer==0)3.5f else 1.5f
    canvas.drawPath(path,paint)
    canvas.drawCircle(x,y,dp*if(ready&&quad!=null)10f else 6f,paint)
   }
