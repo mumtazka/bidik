@@ -45,12 +45,14 @@ pub struct Frame {
     pub h: usize,
 }
 impl Frame {
-    fn corners(&self, threshold: f32) -> Vec<Point> {
-        let mut pts = Vec::with_capacity(120);
+    fn corners(&self) -> Vec<Point> {
+        // Keep one response per cell. Reuse it at all contrast thresholds.
+        let mut cells = [((0., 0.), 0.); 120];
+        let (mut strong, mut medium, mut weak) = (0, 0, 0);
         let w = self.w;
         for j in 0..10 {
             for i in 0..12 {
-                let mut best = threshold;
+                let mut best = 6.;
                 let mut p = None;
                 for y in (6 + j * (self.h - 12) / 10..6 + (j + 1) * (self.h - 12) / 10).step_by(3) {
                     for x in (6 + i * (w - 12) / 12..6 + (i + 1) * (w - 12) / 12).step_by(3) {
@@ -74,10 +76,27 @@ impl Frame {
                         }
                     }
                 }
-                pts.extend(p);
+                if let Some(point) = p {
+                    cells[j * 12 + i] = (point, best);
+                    strong += usize::from(best > 900.);
+                    medium += usize::from(best > 90.);
+                    weak += usize::from(best > 25.);
+                }
             }
         }
-        pts
+        let threshold = if strong >= 35 {
+            900.
+        } else if medium >= 20 {
+            90.
+        } else if weak >= 20 {
+            25.
+        } else {
+            6.
+        };
+        cells
+            .into_iter()
+            .filter_map(|(p, v)| (v > threshold).then_some(p))
+            .collect()
     }
     fn search(&self, next: &Self, p: Point, center: Point, r: i32) -> Option<Point> {
         let w = self.w;
@@ -143,13 +162,7 @@ impl Frame {
         {
             return None;
         }
-        let mut corners = self.corners(900.);
-        if corners.len() < 35 {
-            corners = self.corners(90.);
-        }
-        if corners.len() < 20 {
-            corners = self.corners(25.);
-        }
+        let corners = self.corners();
         if corners.len() < 15 {
             return None;
         }
@@ -416,4 +429,29 @@ fn reference_and_occlusion() {
         f.data[j * 160 + 40..j * 160 + 120].fill(125)
     }
     assert!(!f.agrees(&other, Motion::ID, q))
+}
+#[test]
+fn low_contrast_translation_recovery_and_cut() {
+    let frame = |offset: usize, seed: u32| Frame {
+        w: 320,
+        h: 240,
+        data: (0..76800)
+            .map(|i| {
+                let k = ((i + offset) as u32 ^ seed).wrapping_mul(2654435761);
+                15 + ((k ^ (k >> 14)) % 6) as u8 + ((i / 320 / 30) % 2 * 5) as u8
+            })
+            .collect(),
+    };
+    let f = frame(0, 0);
+    let blocked = Frame {
+        w: f.w,
+        h: f.h,
+        data: vec![16; f.data.len()],
+    };
+    assert!(f.estimate(&blocked).is_none());
+    let shifted = frame(9, 0);
+    let (m, _, _) = f.estimate(&shifted).unwrap();
+    assert!((m.x + 9.).abs() < 0.3 && m.y.abs() < 0.3);
+    assert!(f.agrees(&shifted, m, [0.2, 0.2, 0.8, 0.8]));
+    assert!(f.estimate(&frame(0, 123456)).is_none());
 }

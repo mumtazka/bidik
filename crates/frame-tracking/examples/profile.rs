@@ -12,7 +12,7 @@ fn main() {
                 .collect()
         });
     assert_eq!(src.len(), 76800);
-    println!("scenario,p50_ms,p95_ms,losses_30,corner_error_px,drift_10px,reacquired");
+    println!("scenario,p50_ms,p95_ms,losses_30,corner_error_px,drift_10px,reacquired,recovery_ms");
     for (label, a, b, x, y) in [
         ("still", 1., 0., 0., 0.),
         ("translation", 1., 0., 5., -3.),
@@ -21,6 +21,8 @@ fn main() {
         ("fast", 1., 0., 21., -12.),
         ("occlusion", 1., 0., 0., 0.),
         ("dark", 1., 0., 4., -2.),
+        ("combined", 1.025, 0.035, 14., -10.),
+        ("blur", 1., 0., 4., -2.),
         ("flat", 1., 0., 0., 0.),
         ("cut", 1., 0., 0., 0.),
     ] {
@@ -42,6 +44,14 @@ fn main() {
                     };
                     match label {
                         "flat" => 120,
+                        "blur" if next && (2..318).contains(&j) && (0..240).contains(&k) => {
+                            let index = (k * 320 + j) as usize;
+                            (src[index - 2..=index + 2]
+                                .iter()
+                                .map(|&v| u16::from(v))
+                                .sum::<u16>()
+                                / 5) as u8
+                        }
                         "dark" => z / 4,
                         "cut" if next => src[76799 - i],
                         "occlusion" if next && (60..260).contains(&(i % 320)) => 100,
@@ -89,11 +99,30 @@ fn main() {
                 .to_string()
             })
             .unwrap_or_default();
+        // Reacquire from the original keyframe after an opaque obstruction.
+        let mut shifted = Frame {
+            w: f.w,
+            h: f.h,
+            data: vec![0; f.data.len()],
+        };
+        for (dst, row) in shifted.data.chunks_mut(f.w).zip(f.data.chunks(f.w)) {
+            dst[9..].copy_from_slice(&row[..f.w - 9]);
+        }
+        let t = std::time::Instant::now();
+        let recovered = track(&f, &shifted).is_some_and(|m| {
+            err(
+                m,
+                Motion {
+                    x: 9.,
+                    ..Motion::ID
+                },
+            ) < 2.
+        });
         println!(
-            "{label},{:.4},{:.4},{losses},{e},{drift},{}",
+            "{label},{:.4},{:.4},{losses},{e},{drift},{recovered},{:.4}",
             ms[14],
             ms[28],
-            track(&f, &f).is_some()
+            t.elapsed().as_secs_f64() * 1000.
         );
     }
 }
