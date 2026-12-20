@@ -1,4 +1,4 @@
-d2ea4edc7b27c3e4397cbed8643bb9760326d2a0768b8512a491f7f8d1061006  app/build/outputs/apk/qa/app-qa.apk
+0181760502cee6243c3766bdf241b13712c7c3acdbfaec687ab6660b75c2f7a8  app/build/outputs/apk/qa/app-qa.apk
 Verification successful
 package: name='dev.bidik.camera.qa' versionCode='2' versionName='1.1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
 sdkVersion:'26'
@@ -30,7 +30,7 @@ Rank8 SHA-256 OK
 lib/arm64-v8a/libframe_jni.so LOAD [16384, 16384, 16384, 16384]
 lib/arm64-v8a/libimage_processing_util_jni.so LOAD [16384, 16384, 16384]
 lib/arm64-v8a/libsurface_util_jni.so LOAD [16384, 16384]
-f1a5689e8219aa556fcb8baf1aec2f6e6501699dc9ae3a2e7fbad07e97480d36  app/build/outputs/apk/debug/app-debug.apk
+13d920efd0f3773e2b0cce49002b264ed5764013b78c0c22c9e760533e4ec2a3  app/build/outputs/apk/debug/app-debug.apk
 Verification successful
 package: name='dev.bidik.camera.debug' versionCode='2' versionName='1.1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
 sdkVersion:'26'
@@ -62,7 +62,7 @@ Rank8 SHA-256 OK
 lib/arm64-v8a/libframe_jni.so LOAD [16384, 16384, 16384, 16384]
 lib/arm64-v8a/libimage_processing_util_jni.so LOAD [16384, 16384, 16384]
 lib/arm64-v8a/libsurface_util_jni.so LOAD [16384, 16384]
-d095c00b6662fffbc615ac12fad5416098358dec27c1b008cfd95a76adb9dbc7  app/build/outputs/apk/release/app-release-unsigned.apk
+06247da090a9334809ffbfd549363f65acc9a866953049e75a65b823b8d77631  app/build/outputs/apk/release/app-release-unsigned.apk
 Verification successful
 package: name='dev.bidik.camera' versionCode='2' versionName='1.1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
 sdkVersion:'26'
@@ -113,7 +113,7 @@ Rank8 SHA-256 OK
 base/lib/arm64-v8a/libframe_jni.so LOAD [16384, 16384, 16384, 16384]
 base/lib/arm64-v8a/libimage_processing_util_jni.so LOAD [16384, 16384, 16384]
 base/lib/arm64-v8a/libsurface_util_jni.so LOAD [16384, 16384]
-ee71c4a4f8a363a6a3ddd3bea19a1cbb54354fb9bdbdf797628a17a374c2a28a  app/build/outputs/bundle/release/app-release.aab
+277c9a0b91e0a71fa9847cd8e861dc5e226a4001a9689201319aa23585c55db7  app/build/outputs/bundle/release/app-release.aab
 App Bundle information
 ------------
 Feature modules:

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="dev.bidik.camera.AutoTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-20T15:37:58.912Z" hostname="local" time="0.013">
+<testsuite name="dev.bidik.camera.AutoTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-20T15:49:44.184Z" hostname="local" time="0.023">
   <properties/>
-  <testcase name="cancelCooldownAndDebounce" classname="dev.bidik.camera.AutoTest" time="0.003"/>
+  <testcase name="cancelCooldownAndDebounce" classname="dev.bidik.camera.AutoTest" time="0.005"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

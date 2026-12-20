@@ -38,3 +38,11 @@ Uji pertama terputus setelah 22 foto saat emulator berhenti (interrupted.log). U
 Python 3.13.15 dan dependensi tools/rank/requirements.txt dijalankan ulang di CPU. Epoch 280 dipilih dari validasi, rata-rata IoU 0,83129. File parameter hasil training identik SHA-256 dengan aset aplikasi. Kedua CSV hasil evaluasi identik byte demi byte dengan putaran sebelumnya. Lihat repro.log. Notebook diuji sintaksnya, belum dijalankan di Google Colab. Handler formulir uji buta diperiksa dengan DOM simulasi di Node. Tidak ada jawaban penilai tersimpan.
 
 Bukti emulator memakai build x86_64 dengan Gradle lokal 9.3.1. APK yang dibagikan merupakan build ARM64 terpisah. Tangkapan layar di folder screens pada paket hasil mencakup pengembangan dan QA akhir, bukan foto dari X6833B.
+
+## Build yang diserahkan
+
+Wrapper Gradle 9.9.4 dengan SHA-256 terverifikasi menjalankan ulang 187 tugas dalam mode offline, termasuk testDebugUnitTest, lintDebug, assembleDebug, assembleQa, assembleResearch, assembleRelease dan bundleRelease. Audit ulang scripts/audit.sh lulus. Perkiraan hasil unduhan split bundletool 756.396–758.071 byte untuk spesifikasi Android 14 ARM64 xxhdpi, bukan ukuran berkas AAB. SHA-256 hasil akhir tersedia di audit.log.
+
+Gradle masih memperingatkan dua penggunaan API lama, Configuration.setVisible dan notasi dependensi Project. Laporan build memuat plugin com.android.internal.application. Tidak ada suppression lint. AGP melaporkan kegagalan strip ulang library. Build native Rust sudah menjalankan llvm-strip dalam scripts/native.sh. Simbol terpisah dan mapping disertakan. Toolchain Android lengkap dan migrasi Gradle mayor perlu diuji sebelum rilis.
+
+Uji host dari ekstraksi ZIP sumber 66de44a dicatat di clean-host.log. Commit penutup hanya memperbarui dokumentasi dan bukti. Build Android berjalan di proyek utama. Ekspor ONNX merupakan aset pembanding di folder onnx, aplikasi memakai rank8.json dan Rust.

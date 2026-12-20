@@ -1,235 +1,249 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
 > Task :app:preBuild UP-TO-DATE
 > Task :app:preDebugBuild UP-TO-DATE
-> Task :app:generateDebugResources UP-TO-DATE
-> Task :app:packageDebugResources UP-TO-DATE
-> Task :app:processDebugNavigationResources UP-TO-DATE
-> Task :app:parseDebugLocalResources UP-TO-DATE
-> Task :app:generateDebugRFile UP-TO-DATE
-> Task :app:compileDebugKotlin UP-TO-DATE
-> Task :app:javaPreCompileDebug UP-TO-DATE
-> Task :app:compileDebugJavaWithJavac NO-SOURCE
-> Task :app:checkDebugAarMetadata UP-TO-DATE
-> Task :app:mapDebugSourceSetPaths UP-TO-DATE
-> Task :app:compileDebugNavigationResources UP-TO-DATE
-> Task :app:mergeDebugResources UP-TO-DATE
-> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
-> Task :app:extractDeepLinksDebug UP-TO-DATE
-> Task :app:processDebugMainManifest UP-TO-DATE
-> Task :app:processDebugManifest UP-TO-DATE
-> Task :app:processDebugManifestForPackage UP-TO-DATE
-> Task :app:processDebugResources UP-TO-DATE
-> Task :app:bundleDebugClassesToRuntimeJar UP-TO-DATE
-> Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:processDebugNavigationResources
+> Task :app:javaPreCompileDebug
+> Task :app:parseDebugLocalResources
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugRFile
+> Task :app:compileDebugNavigationResources
+> Task :app:mergeDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+> Task :app:processDebugResources
 > Task :app:preDebugUnitTestBuild UP-TO-DATE
-> Task :app:compileDebugUnitTestKotlin UP-TO-DATE
-> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
-> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
-> Task :app:processDebugJavaRes UP-TO-DATE
-> Task :app:processDebugUnitTestJavaRes UP-TO-DATE
-> Task :app:testDebugUnitTest UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest
 > Task :app:preDebugAndroidTestBuild SKIPPED
-> Task :app:generateDebugAndroidTestLintModel UP-TO-DATE
-> Task :app:extractProguardFiles UP-TO-DATE
-> Task :app:generateDebugLintReportModel UP-TO-DATE
-> Task :app:generateDebugUnitTestLintModel UP-TO-DATE
-> Task :app:lintAnalyzeDebug UP-TO-DATE
-> Task :app:lintAnalyzeDebugAndroidTest UP-TO-DATE
-> Task :app:lintAnalyzeDebugUnitTest UP-TO-DATE
-> Task :app:lintReportDebug UP-TO-DATE
-> Task :app:lintDebug
+> Task :app:extractProguardFiles
 > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
 > Task :app:generateDebugAssets UP-TO-DATE
-> Task :app:mergeDebugAssets UP-TO-DATE
-> Task :app:compressDebugAssets UP-TO-DATE
-> Task :app:mergeDebugJavaResource UP-TO-DATE
-> Task :app:checkDebugDuplicateClasses UP-TO-DATE
-> Task :app:desugarDebugFileDependencies UP-TO-DATE
-> Task :app:mergeExtDexDebug UP-TO-DATE
-> Task :app:mergeLibDexDebug UP-TO-DATE
-> Task :app:dexBuilderDebug UP-TO-DATE
-> Task :app:mergeProjectDexDebug UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:checkDebugDuplicateClasses
+> Task :app:desugarDebugFileDependencies
+> Task :app:compileDebugKotlin
+> Task :app:mergeExtDexDebug
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:processDebugJavaRes
+> Task :app:generateDebugAndroidTestLintModel
+> Task :app:generateDebugLintReportModel
+> Task :app:generateDebugUnitTestLintModel
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes
+> Task :app:testDebugUnitTest
+> Task :app:lintAnalyzeDebugAndroidTest
+> Task :app:lintAnalyzeDebugUnitTest
+> Task :app:mergeDebugJavaResource
+> Task :app:mergeLibDexDebug
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
 
 > Task :app:rustDebug
-    Finished `release` profile [optimized + debuginfo] target(s) in 0.30s
+    Finished `release` profile [optimized + debuginfo] target(s) in 0.21s
 
 > Task :app:mergeDebugJniLibFolders
-> Task :app:validateSigningDebug UP-TO-DATE
-> Task :app:writeDebugAppMetadata UP-TO-DATE
-> Task :app:writeDebugSigningConfigVersions UP-TO-DATE
-> Task :app:preQaBuild UP-TO-DATE
 > Task :app:mergeDebugNativeLibs
 
-> Task :app:rustQa
-    Finished `release` profile [optimized + debuginfo] target(s) in 0.09s
-
 > Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libframe_jni.so. Run with --info option to learn more.
+Unable to strip the following libraries, packaging them as they are: libframe_jni.so, libimage_processing_util_jni.so, libsurface_util_jni.so. Run with --info option to learn more.
+
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:lintAnalyzeDebug
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+> Task :app:preQaBuild UP-TO-DATE
+
+> Task :app:rustQa
+    Finished `release` profile [optimized + debuginfo] target(s) in 0.15s
 
 > Task :app:mergeQaJniLibFolders
 > Task :app:mergeQaNativeLibs
 
 > Task :app:stripQaDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libframe_jni.so. Run with --info option to learn more.
+Unable to strip the following libraries, packaging them as they are: libframe_jni.so, libimage_processing_util_jni.so, libsurface_util_jni.so. Run with --info option to learn more.
 
 > Task :app:extractQaNativeSymbolTables
 > Task :app:mergeQaNativeDebugMetadata NO-SOURCE
-> Task :app:checkQaDuplicateClasses UP-TO-DATE
-> Task :app:generateQaResources UP-TO-DATE
-> Task :app:packageQaResources UP-TO-DATE
-> Task :app:processQaNavigationResources UP-TO-DATE
-> Task :app:parseQaLocalResources UP-TO-DATE
-> Task :app:generateQaRFile UP-TO-DATE
-> Task :app:compileQaKotlin UP-TO-DATE
-> Task :app:javaPreCompileQa UP-TO-DATE
-> Task :app:compileQaJavaWithJavac NO-SOURCE
-> Task :app:mergeQaArtProfile UP-TO-DATE
-> Task :app:checkQaAarMetadata UP-TO-DATE
-> Task :app:mapQaSourceSetPaths UP-TO-DATE
-> Task :app:compileQaNavigationResources UP-TO-DATE
-> Task :app:mergeQaResources UP-TO-DATE
-> Task :app:createQaCompatibleScreenManifests UP-TO-DATE
-> Task :app:extractDeepLinksQa UP-TO-DATE
-> Task :app:processQaMainManifest UP-TO-DATE
-> Task :app:processQaManifest UP-TO-DATE
-> Task :app:processQaManifestForPackage UP-TO-DATE
-> Task :app:processQaResources UP-TO-DATE
-> Task :app:expandQaArtProfileWildcards UP-TO-DATE
-> Task :app:mergeQaGeneratedProguardFiles UP-TO-DATE
-> Task :app:processQaJavaRes UP-TO-DATE
-> Task :app:mergeQaJavaResource UP-TO-DATE
-> Task :app:mergeQaStartupProfile UP-TO-DATE
-> Task :app:minifyQaWithR8 UP-TO-DATE
-> Task :app:compileQaArtProfile UP-TO-DATE
+> Task :app:checkQaDuplicateClasses
+> Task :app:generateQaResources
+> Task :app:packageQaResources
+> Task :app:processQaNavigationResources
+> Task :app:parseQaLocalResources
+> Task :app:generateQaRFile
+> Task :app:lintReportDebug
+> Task :app:lintDebug
+> Task :app:javaPreCompileQa
+> Task :app:mergeQaArtProfile
+> Task :app:checkQaAarMetadata
+> Task :app:mapQaSourceSetPaths
+> Task :app:compileQaNavigationResources
+> Task :app:mergeQaResources
+> Task :app:createQaCompatibleScreenManifests
+> Task :app:extractDeepLinksQa
+> Task :app:processQaMainManifest
+> Task :app:processQaManifest
+> Task :app:processQaManifestForPackage
+> Task :app:processQaResources
+> Task :app:mergeQaStartupProfile
 > Task :app:generateQaAssets UP-TO-DATE
-> Task :app:mergeQaAssets UP-TO-DATE
-> Task :app:compressQaAssets UP-TO-DATE
-> Task :app:extractQaVersionControlInfo UP-TO-DATE
-> Task :app:generateQaLintVitalReportModel UP-TO-DATE
-> Task :app:lintVitalAnalyzeQa UP-TO-DATE
-> Task :app:lintVitalReportQa UP-TO-DATE
-> Task :app:lintVitalQa
-> Task :app:convertShrunkResourcesToBinaryQa UP-TO-DATE
-> Task :app:optimizeQaResources UP-TO-DATE
-> Task :app:collectQaDependencies UP-TO-DATE
-> Task :app:packageDebug
-> Task :app:createDebugApkListingFileRedirect UP-TO-DATE
-> Task :app:assembleDebug
-> Task :app:sdkQaDependencyData UP-TO-DATE
-> Task :app:validateSigningQa UP-TO-DATE
-> Task :app:writeQaAppMetadata UP-TO-DATE
-> Task :app:writeQaSigningConfigVersions UP-TO-DATE
+> Task :app:mergeQaAssets
+> Task :app:compressQaAssets
+> Task :app:extractQaVersionControlInfo
+> Task :app:collectQaDependencies
+> Task :app:sdkQaDependencyData
+> Task :app:validateSigningQa
+> Task :app:writeQaAppMetadata
+> Task :app:writeQaSigningConfigVersions
 > Task :app:preResearchBuild UP-TO-DATE
 > Task :app:mergeResearchNativeDebugMetadata NO-SOURCE
-> Task :app:generateResearchResources UP-TO-DATE
-> Task :app:packageResearchResources UP-TO-DATE
-> Task :app:processResearchNavigationResources UP-TO-DATE
-> Task :app:parseResearchLocalResources UP-TO-DATE
-> Task :app:generateResearchRFile UP-TO-DATE
-> Task :app:compileResearchKotlin UP-TO-DATE
-> Task :app:javaPreCompileResearch UP-TO-DATE
+> Task :app:generateResearchResources
+> Task :app:packageResearchResources
+> Task :app:processResearchNavigationResources
+> Task :app:parseResearchLocalResources
+> Task :app:generateResearchRFile
+> Task :app:compileQaKotlin
+> Task :app:compileQaJavaWithJavac NO-SOURCE
+> Task :app:expandQaArtProfileWildcards
+> Task :app:mergeQaGeneratedProguardFiles
+> Task :app:processQaJavaRes
+> Task :app:mergeQaJavaResource
+> Task :app:compileResearchKotlin
+> Task :app:minifyQaWithR8
+> Task :app:generateQaLintVitalReportModel
+> Task :app:lintVitalAnalyzeQa
+> Task :app:lintVitalReportQa
+> Task :app:lintVitalQa
+> Task :app:javaPreCompileResearch
 > Task :app:compileResearchJavaWithJavac NO-SOURCE
 > Task :app:generateResearchAssets UP-TO-DATE
-> Task :app:mergeResearchAssets UP-TO-DATE
-> Task :app:compressResearchAssets UP-TO-DATE
-> Task :app:checkResearchDuplicateClasses UP-TO-DATE
-> Task :app:desugarResearchFileDependencies UP-TO-DATE
-> Task :app:mergeExtDexResearch UP-TO-DATE
-> Task :app:mergeLibDexResearch UP-TO-DATE
-> Task :app:checkResearchAarMetadata UP-TO-DATE
-> Task :app:mapResearchSourceSetPaths UP-TO-DATE
-> Task :app:compileResearchNavigationResources UP-TO-DATE
-> Task :app:mergeResearchResources UP-TO-DATE
-> Task :app:createResearchCompatibleScreenManifests UP-TO-DATE
-> Task :app:extractDeepLinksResearch UP-TO-DATE
-> Task :app:processResearchMainManifest UP-TO-DATE
-> Task :app:processResearchManifest UP-TO-DATE
-> Task :app:processResearchManifestForPackage UP-TO-DATE
-> Task :app:processResearchResources UP-TO-DATE
-> Task :app:dexBuilderResearch UP-TO-DATE
-> Task :app:mergeProjectDexResearch UP-TO-DATE
-> Task :app:processResearchJavaRes UP-TO-DATE
-> Task :app:mergeResearchJavaResource UP-TO-DATE
+> Task :app:mergeResearchAssets
+> Task :app:compressResearchAssets
+> Task :app:checkResearchDuplicateClasses
+> Task :app:desugarResearchFileDependencies
+> Task :app:mergeExtDexResearch
+> Task :app:mergeLibDexResearch
+> Task :app:checkResearchAarMetadata
+> Task :app:mapResearchSourceSetPaths
+> Task :app:compileResearchNavigationResources
+> Task :app:mergeResearchResources
+> Task :app:createResearchCompatibleScreenManifests
+> Task :app:extractDeepLinksResearch
+> Task :app:processResearchMainManifest
+> Task :app:processResearchManifest
+> Task :app:processResearchManifestForPackage
+> Task :app:processResearchResources
+> Task :app:dexBuilderResearch
+> Task :app:mergeProjectDexResearch
+> Task :app:processResearchJavaRes
+> Task :app:mergeResearchJavaResource
 
 > Task :app:rustResearch
-    Finished `release` profile [optimized + debuginfo] target(s) in 0.11s
+    Finished `release` profile [optimized + debuginfo] target(s) in 0.14s
 
 > Task :app:mergeResearchJniLibFolders
-> Task :app:packageQa
-> Task :app:createQaApkListingFileRedirect UP-TO-DATE
-> Task :app:assembleQa
-> Task :app:validateSigningResearch UP-TO-DATE
-> Task :app:writeResearchAppMetadata UP-TO-DATE
-> Task :app:writeResearchSigningConfigVersions UP-TO-DATE
-> Task :app:preReleaseBuild UP-TO-DATE
-> Task :app:rustRelease UP-TO-DATE
-> Task :app:mergeReleaseJniLibFolders UP-TO-DATE
 > Task :app:mergeResearchNativeLibs
-> Task :app:mergeReleaseNativeLibs UP-TO-DATE
-> Task :app:stripReleaseDebugSymbols UP-TO-DATE
-> Task :app:extractReleaseNativeSymbolTables UP-TO-DATE
-> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
 
 > Task :app:stripResearchDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libframe_jni.so. Run with --info option to learn more.
+Unable to strip the following libraries, packaging them as they are: libframe_jni.so, libimage_processing_util_jni.so, libsurface_util_jni.so. Run with --info option to learn more.
 
-> Task :app:checkReleaseDuplicateClasses UP-TO-DATE
+> Task :app:validateSigningResearch
+> Task :app:writeResearchAppMetadata
+> Task :app:writeResearchSigningConfigVersions
+> Task :app:packageResearch
+> Task :app:createResearchApkListingFileRedirect
+> Task :app:assembleResearch
+> Task :app:preReleaseBuild UP-TO-DATE
+
+> Task :app:rustRelease
+    Finished `release` profile [optimized + debuginfo] target(s) in 0.14s
+
+> Task :app:mergeReleaseJniLibFolders
+> Task :app:mergeReleaseNativeLibs
+
+> Task :app:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libframe_jni.so, libimage_processing_util_jni.so, libsurface_util_jni.so. Run with --info option to learn more.
+
+> Task :app:extractReleaseNativeSymbolTables
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:checkReleaseDuplicateClasses
 > Task :app:generateReleaseResources
 > Task :app:packageReleaseResources
 > Task :app:processReleaseNavigationResources
 > Task :app:parseReleaseLocalResources
-> Task :app:generateReleaseRFile UP-TO-DATE
-> Task :app:packageResearch
-> Task :app:createResearchApkListingFileRedirect UP-TO-DATE
-> Task :app:assembleResearch
-> Task :app:javaPreCompileRelease UP-TO-DATE
-> Task :app:mergeReleaseArtProfile UP-TO-DATE
-> Task :app:checkReleaseAarMetadata UP-TO-DATE
-> Task :app:mapReleaseSourceSetPaths
-> Task :app:compileReleaseNavigationResources UP-TO-DATE
-> Task :app:mergeReleaseResources
-> Task :app:createReleaseCompatibleScreenManifests UP-TO-DATE
-> Task :app:extractDeepLinksRelease UP-TO-DATE
-> Task :app:processReleaseMainManifest UP-TO-DATE
-> Task :app:processReleaseManifest UP-TO-DATE
-> Task :app:processReleaseManifestForPackage UP-TO-DATE
-> Task :app:processReleaseResources
-> Task :app:mergeReleaseStartupProfile UP-TO-DATE
-> Task :app:generateReleaseAssets UP-TO-DATE
-> Task :app:mergeReleaseAssets UP-TO-DATE
-> Task :app:compressReleaseAssets UP-TO-DATE
-> Task :app:extractReleaseVersionControlInfo UP-TO-DATE
-> Task :app:collectReleaseDependencies UP-TO-DATE
-> Task :app:sdkReleaseDependencyData UP-TO-DATE
-> Task :app:writeReleaseAppMetadata UP-TO-DATE
-> Task :app:writeReleaseSigningConfigVersions UP-TO-DATE
-> Task :app:configureReleaseDependencies UP-TO-DATE
-> Task :app:parseReleaseIntegrityConfig UP-TO-DATE
+> Task :app:generateReleaseRFile
 > Task :app:compileReleaseKotlin
+> Task :app:compileQaArtProfile
+> Task :app:convertShrunkResourcesToBinaryQa
+> Task :app:optimizeQaResources
+> Task :app:packageQa
+> Task :app:createQaApkListingFileRedirect
+> Task :app:assembleQa
+> Task :app:javaPreCompileRelease
+> Task :app:mergeReleaseArtProfile
+> Task :app:checkReleaseAarMetadata
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:compileReleaseNavigationResources
+> Task :app:mergeReleaseResources
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :app:processReleaseManifestForPackage
+> Task :app:processReleaseResources
+> Task :app:mergeReleaseStartupProfile
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:collectReleaseDependencies
+> Task :app:sdkReleaseDependencyData
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:configureReleaseDependencies
+> Task :app:parseReleaseIntegrityConfig
 > Task :app:compileReleaseJavaWithJavac NO-SOURCE
-> Task :app:mergeReleaseGeneratedProguardFiles UP-TO-DATE
-> Task :app:processReleaseJavaRes UP-TO-DATE
-> Task :app:mergeReleaseJavaResource UP-TO-DATE
-> Task :app:generateReleaseLintVitalReportModel
+> Task :app:mergeReleaseGeneratedProguardFiles
+> Task :app:processReleaseJavaRes
 > Task :app:expandReleaseArtProfileWildcards
+> Task :app:generateReleaseLintVitalReportModel
+> Task :app:mergeReleaseJavaResource
 > Task :app:lintVitalAnalyzeRelease
+> Task :app:minifyReleaseWithR8
 > Task :app:lintVitalReportRelease
 > Task :app:lintVitalRelease
-> Task :app:minifyReleaseWithR8
 > Task :app:convertShrunkResourcesToBinaryRelease
 > Task :app:compileReleaseArtProfile
 > Task :app:buildReleasePreBundle
 > Task :app:optimizeReleaseResources
 > Task :app:packageRelease
-> Task :app:createReleaseApkListingFileRedirect UP-TO-DATE
+> Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
 > Task :app:packageReleaseBundle
 > Task :app:signReleaseBundle
 > Task :app:produceReleaseBundleIdeListingFile
-> Task :app:createReleaseBundleListingFileRedirect UP-TO-DATE
+> Task :app:createReleaseBundleListingFileRedirect
 > Task :app:bundleRelease
-Persisted dependency lock state for buildscript of root project 'Bidik'
-Persisted dependency lock state for project ':app'
 
-BUILD SUCCESSFUL in 1m 27s
-187 actionable tasks: 40 executed, 147 up-to-date
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.3.1/userguide/configuration_cache_enabling.html
+[Incubating] Problems report is available at: file://[local]/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 6m 49s
+187 actionable tasks: 187 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.4/userguide/configuration_cache_enabling.html
