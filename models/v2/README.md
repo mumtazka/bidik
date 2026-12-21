@@ -1,0 +1,11 @@
+# Bidik Vision V2
+
+Research and QA assets only. Rank8 remains the release baseline. `vision.json` contains 512 FP32 values. First 64 are four stride-4 projections of centered 4×4 patches. Per scene, 2,304 local responses share 147,456 projection MACs. Absolute activation retains local contrast with either sign. A candidate gets 14 existing context values, inside / outside / center means of each projection, horizontal symmetry, diagonal energy, near-thirds row change and edge energy. These are cues, not horizon coordinates, depth, gaze, pose, or line detectors. Remaining parameters encode 14 groups of 30 coefficients, bias, output weight. The tanh head uses 434 MACs per candidate. The score gap relative to full frame is uncalibrated. A missing full frame yields gap zero.
+
+The OpenCV frontal-face model uses integral and squared integral sums over a scale pyramid with three overlapping detections required. Up to eight regions, expanded upwards by 18%, take precedence over ranking. Manual selection supersedes automatic protection. The post-head margin penalty is deterministic. Flat or ambiguous inputs can return no recommendations. Frontal faces can be missed or falsely detected. No identity, non-face class, tracking across scans or anatomical landmark model is provided.
+
+## Training data and rights
+
+Each `licenses.jsonl` row describes a verified local image, original source and weak crop annotation. Empty subject arrays denote no supplied region. No personal releases are implied. `Image Catalog` occurs across splits and many creators are unknown. No photographer-independent claim is made. The frozen holdouts are inherited from 1.1 and were already reported historically. No new blind test or human label is claimed.
+
+PCA and ranking weights were derived locally from CC0 training photos and original weak labels. No third-party backbone weights. Face model redistribution requires preserving `face-license.txt`. Its original XML is SHA-256 pinned in `tools/vision/face.py`. The export includes this notice. The three ONNX graphs implement the ranking head only and take a dynamic matrix of 30-feature Rust rows. FP16 operator placement depends on ORT. INT8 uses fixed symmetric ranges and is experimental. Android executes FP32 directly in Rust.

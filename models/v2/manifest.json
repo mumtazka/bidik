@@ -1,0 +1,15 @@
+{
+  "assets": {
+    "face-license.txt": "19e8dd4f2afaf8d4c781caeeb6b9791fa2740a7f64c83168836115af98e82190",
+    "face.bin": "2893ef71100b75cf9f8c1762fe0db89c6e2539f7a291a752f475dddfc4ab9c34",
+    "vision.json": "ff11f6ce85c8c7e219d909c4045c8cb163b5039fd22246bd7fc70aa730c144c1"
+  },
+  "engine": "Bidik Vision V2",
+  "schema": 3,
+  "precision": "FP32",
+  "architecture": "4 PCA projections (4x4, stride 4) + spatial pooling + tanh RankNet",
+  "training_digest": "61524275e829e1a45ac1eb6c11fde2aa2a2e1d45c17519a3ba63e241956a9c04",
+  "license": "Intel OpenCV license for face.bin (face-license.txt); PCA and MLP trained locally on CC0 photographs",
+  "annotations": "agent weak crop targets plus optional train-only preferences",
+  "labels_sha256": null
+}
