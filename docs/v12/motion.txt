@@ -1,0 +1,6 @@
+before 39 / 40 max-corner px median, p95 0.048854064 0.78980714 false positives 0 max p95 ms 5.5751 max drift px 4.3443775 after obstruction 5 median ms 2.8911
+before loaded 8 / 8 max-corner px median, p95 0.024427032 0.2589942 false positives 0 max p95 ms 17.9404 max drift px 1.5738682 after obstruction 1 median ms 16.2675
+after 40 / 40 max-corner px median, p95 0.024427032 0.48284125 false positives 0 max p95 ms 7.8227 max drift px 4.3443775 after obstruction 5 median ms 2.8572
+after loaded 8 / 8 max-corner px median, p95 0.024427032 0.2589942 false positives 0 max p95 ms 15.3698 max drift px 1.5738682 after obstruction 1 median ms 10.4859
+LK similarity 39 / 40 max-corner px median, p95 0.03173600260118812 0.2178016757262736 false positives 0 max p95 ms 19.160543 max drift px None after obstruction 0 median ms None
+LK affine 39 / 40 max-corner px median, p95 0.05229635834545369 0.4326510222055172 false positives 0 max p95 ms 18.594436 max drift px None after obstruction 0 median ms None

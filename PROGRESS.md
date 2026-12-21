@@ -29,3 +29,9 @@
 # 1.2.0 · feature/bidik-vision-v2
 - [x] Audit awal di docs/v12/AUDIT.md. Basis v1.1.0 dipertahankan.
 - [ ] Vision V2, evaluasi independen, kamera dan pengujian.
+- [x] Adaptasi corner dengan satu lintasan memulihkan kasus 824 gelap. Uji Rust tracking lokal lulus.
+- [x] Pengujian JVM dan lint pertama lulus. Harness Infinix tersedia, tidak ada perangkat fisik di ADB.
+- [x] Hasil 24 foto belum mengungguli Rank8. V2 dipisahkan dari produksi. Belum ada preferensi manusia.
+- [ ] Sedang menguji ABI, antarmuka dan paket.
+- [x] Emulator API 26 mode pesawat, instrumentasi 5/5 termasuk Vision, warna dan lanskap. Input 819 mematikan provider di setParameters, Retry memulihkan pratinjau. Ulang pada 960×1280 juga gagal.
+- [x] Clean host dari git archive a12cca1 lulus. Klien Gradle terputus saat R8. Build dilanjutkan pada checkout bersih yang sama.
