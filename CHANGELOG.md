@@ -1,3 +1,10 @@
+# Bidik 1.2.0 · kode 3
+
+- Vision V2 Beta menggunakan proyeksi visual bersama, pemeringkat terlatih dan proteksi wajah frontal. Produksi tetap Lite dan Rank8.
+- Tambahan pilihan scan langsung, thumbnail warna, cincin fokus, pengaturan model dan pemulihan transaksi kamera.
+- Ambang tracking untuk kontras rendah, pengukuran drift dan perbandingan LK.
+- Preference Lab, 24 foto evaluasi, eksperimen 509 foto tambahan, notebook dan harness Infinix.
+
 # Bidik 1.1.0 · kode 2
 
 - Pemeringkat lokal Rank8 opsional dan mode Research terpisah. Foto asli, split, anotasi agen, validasi dan ekspor ONNX disertakan.

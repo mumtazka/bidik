@@ -35,3 +35,6 @@
 - [ ] Sedang menguji ABI, antarmuka dan paket.
 - [x] Emulator API 26 mode pesawat, instrumentasi 5/5 termasuk Vision, warna dan lanskap. Input 819 mematikan provider di setParameters, Retry memulihkan pratinjau. Ulang pada 960×1280 juga gagal.
 - [x] Clean host dari git archive a12cca1 lulus. Klien Gradle terputus saat R8. Build dilanjutkan pada checkout bersih yang sama.
+- [x] ARM64 dan audit paket selesai. Chart 100/100 JPEG, 13 JVM, 15 Rust, lima instrumentasi. Bukti di docs/v12/tests.
+- [x] Enam sel kode notebook CPU lulus, bobot identik. Eksperimen 509 foto tambahan terpisah. Paket dan checksum lokal. Tidak ada publikasi.
+- [ ] Lihat BLOCKERS.md untuk syarat yang belum terverifikasi.
