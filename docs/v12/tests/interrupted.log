@@ -1,0 +1,142 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:processDebugNavigationResources
+> Task :app:javaPreCompileDebug
+> Task :app:parseDebugLocalResources
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:compileDebugNavigationResources
+> Task :app:generateDebugRFile
+> Task :app:mergeDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+> Task :app:processDebugResources
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :app:extractProguardFiles
+> Task :app:preQaBuild UP-TO-DATE
+
+> Task :app:rustQa
+   Compiling compiler_builtins v0.1.160 (WORK/rust-src-1.100.1/rust-src/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (WORK/rust-src-1.100.1/rust-src/lib/rustlib/src/rust/library/core)
+   Compiling libc v0.2.189
+   Compiling object v0.39.1
+   Compiling std v0.0.0 (WORK/rust-src-1.100.1/rust-src/lib/rustlib/src/rust/library/std)
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling syn v2.0.119
+   Compiling jni-sys-macros v0.4.1
+   Compiling thiserror v1.0.69
+   Compiling jni-sys v0.3.1
+   Compiling thiserror-impl v1.0.69
+
+> Task :app:compileDebugKotlin
+
+> Task :app:rustQa
+   Compiling rustc-std-workspace-core v1.99.0 (WORK/rust-src-1.100.1/rust-src/lib/rustlib/src/rust/library/rustc-std-workspace-core)
+   Compiling alloc v0.0.0 (WORK/rust-src-1.100.1/rust-src/lib/rustlib/src/rust/library/alloc)
+   Compiling unwind v0.0.0 (WORK/rust-src-1.100.1/rust-src/lib/rustlib/src/rust/library/unwind)
+   Compiling adler2 v2.0.1
+   Compiling memchr v2.8.3
+   Compiling cfg-if v1.0.4
+   Compiling rustc-demangle v0.1.28
+   Compiling rustc-literal-escaper v0.0.8
+   Compiling rustc-std-workspace-alloc v1.99.0 (WORK/rust-src-1.100.1/rust-src/lib/rustlib/src/rust/library/rustc-std-workspace-alloc)
+   Compiling gimli v0.34.0
+   Compiling addr2line v0.27.1
+   Compiling std_detect v0.1.5 (WORK/rust-src-1.100.1/rust-src/lib/rustlib/src/rust/library/std_detect)
+   Compiling miniz_oxide v0.9.1
+   Compiling hashbrown v0.17.1
+   Compiling panic_unwind v0.0.0 (WORK/rust-src-1.100.1/rust-src/lib/rustlib/src/rust/library/panic_unwind)
+   Compiling panic_abort v0.0.0 (WORK/rust-src-1.100.1/rust-src/lib/rustlib/src/rust/library/panic_abort)
+   Compiling proc_macro v0.0.0 (WORK/rust-src-1.100.1/rust-src/lib/rustlib/src/rust/library/proc_macro)
+   Compiling bytes v1.12.2
+   Compiling memchr v2.8.4
+   Compiling jni-sys v0.4.1
+   Compiling combine v4.6.10
+   Compiling cesu8 v1.1.0
+   Compiling log v0.4.35
+   Compiling frame-infer v1.0.0 (BUILD/clean/crates/frame-infer)
+   Compiling cfg-if v1.0.5
+   Compiling frame-core v1.0.0 (BUILD/clean/crates/frame-core)
+   Compiling frame-tracking v1.0.0 (BUILD/clean/crates/frame-tracking)
+   Compiling jni v0.21.1
+   Compiling frame-jni v1.0.0 (BUILD/clean/crates/frame-jni)
+    Finished `release` profile [optimized + debuginfo] target(s) in 1m 25s
+
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:processDebugJavaRes
+> Task :app:generateDebugAndroidTestLintModel
+> Task :app:generateDebugLintReportModel
+> Task :app:generateDebugUnitTestLintModel
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes
+> Task :app:testDebugUnitTest
+> Task :app:lintAnalyzeDebugAndroidTest
+> Task :app:lintAnalyzeDebugUnitTest
+> Task :app:mergeQaJniLibFolders
+> Task :app:mergeQaNativeLibs
+
+> Task :app:stripQaDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libframe_jni.so, libimage_processing_util_jni.so, libsurface_util_jni.so. Run with --info option to learn more.
+
+> Task :app:extractQaNativeSymbolTables
+> Task :app:mergeQaNativeDebugMetadata NO-SOURCE
+> Task :app:checkQaDuplicateClasses
+> Task :app:generateQaResources
+> Task :app:packageQaResources
+> Task :app:processQaNavigationResources
+> Task :app:parseQaLocalResources
+> Task :app:generateQaRFile
+> Task :app:lintAnalyzeDebug
+> Task :app:lintReportDebug
+> Task :app:lintDebug
+> Task :app:javaPreCompileQa
+> Task :app:mergeQaArtProfile
+> Task :app:checkQaAarMetadata
+> Task :app:mapQaSourceSetPaths
+> Task :app:compileQaNavigationResources
+> Task :app:mergeQaResources
+> Task :app:createQaCompatibleScreenManifests
+> Task :app:extractDeepLinksQa
+> Task :app:processQaMainManifest
+> Task :app:processQaManifest
+> Task :app:processQaManifestForPackage
+> Task :app:processQaResources
+> Task :app:mergeQaStartupProfile
+> Task :app:generateQaAssets UP-TO-DATE
+> Task :app:mergeQaAssets
+> Task :app:compressQaAssets
+> Task :app:extractQaVersionControlInfo
+> Task :app:collectQaDependencies
+> Task :app:sdkQaDependencyData
+> Task :app:validateSigningQa
+> Task :app:writeQaAppMetadata
+> Task :app:writeQaSigningConfigVersions
+> Task :app:preResearchBuild UP-TO-DATE
+> Task :app:mergeResearchNativeDebugMetadata NO-SOURCE
+> Task :app:generateResearchResources
+> Task :app:packageResearchResources
+> Task :app:processResearchNavigationResources
+> Task :app:parseResearchLocalResources
+> Task :app:generateResearchRFile
+> Task :app:compileQaKotlin
+> Task :app:compileQaJavaWithJavac NO-SOURCE
+> Task :app:expandQaArtProfileWildcards
+> Task :app:mergeQaGeneratedProguardFiles
+> Task :app:processQaJavaRes
+> Task :app:mergeQaJavaResource
+> Task :app:compileResearchKotlin
+> Task :app:generateQaLintVitalReportModel
+> Task :app:minifyQaWithR8

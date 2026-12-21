@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.bidik.camera.VisionTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:35:15.395Z" hostname="archlinux" time="0.04">
+  <properties/>
+  <testcase name="fallbackAfterMalformedOrMissingModel" classname="dev.bidik.camera.VisionTest" time="0.007"/>
+  <testcase name="throttlingDoesNotLoadModelsOrPermanentlyDisableThem" classname="dev.bidik.camera.VisionTest" time="0.002"/>
+  <testcase name="badNativeBoxesAndOom" classname="dev.bidik.camera.VisionTest" time="0.002"/>
+  <testcase name="lateResultIgnoredAndBlocked" classname="dev.bidik.camera.VisionTest" time="0.002"/>
+  <testcase name="exactlyOneCompletionAcrossTimeoutAndCallbacks" classname="dev.bidik.camera.VisionTest" time="0.017"/>
+  <testcase name="chromaMatchesStridedCroppedRotatedLuma" classname="dev.bidik.camera.VisionTest" time="0.007"/>
+  <testcase name="saturatedRed" classname="dev.bidik.camera.VisionTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

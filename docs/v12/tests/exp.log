@@ -1,0 +1,12 @@
+manifest 66b3d72351a91fccfdfbaba58802aed5530db388d86d528fa7b87d7135732cd3
+extension training only 509 Counter({'Aves': 273, 'Plantae': 120, 'Insecta': 116})
+Photographer/agency overlap in historical split {'Image Catalog': ['test', 'train', 'validation']}
+76 unique scenes, 7792 candidates
+6 0.8362191363465924 30
+14 0.841295094273897 150
+ORT 1.32.0 ['AzureExecutionProvider', 'CPUExecutionProvider']
+fp32 2031 bytes 088d35e24f3127b6162ce6021990fc5de5502de32f30a67fcb82e77be767e470 max abs 7.152557373046875e-06 argmax 12 / 12 us p50/p95/p99 [22.7215  32.25105 65.85832]
+fp16 1166 bytes fb545c386bd3dfe3ab1e1c599709b0bd369ce6cc582e7595a22ff9b56c05c936 max abs 0.009542703628540039 argmax 12 / 12 us p50/p95/p99 [24.3895  28.9832  37.30592]
+int8 1097 bytes f290c9e37d61827241bd04accb4e0d21f9997032b1ee71276f4b840de2a1628e max abs 1.109342098236084 argmax 10 / 12 us p50/p95/p99 [ 71.7705   87.8764  134.35077]
+test mean weak IoU 0.8282692808696396
+extra mean weak IoU 0.8298728397388775

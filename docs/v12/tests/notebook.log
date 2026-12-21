@@ -1,0 +1,22 @@
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+   Compiling frame-infer v1.0.0 (BUILD/notebook/crates/frame-infer)
+   Compiling frame-core v1.0.0 (BUILD/notebook/crates/frame-core)
+   Compiling frame-cli v1.0.0 (BUILD/notebook/crates/frame-cli)
+    Finished `release` profile [optimized + debuginfo] target(s) in 2.25s
+Photographer/agency overlap in historical split {'Image Catalog': ['test', 'train', 'validation']}
+76 unique scenes, 7792 candidates
+6 0.8302718835993397 30
+14 0.8380682944771389 180
+ORT 1.32.0 ['AzureExecutionProvider', 'CPUExecutionProvider']
+fp32 2031 bytes 2355da435f7750520eb92c198fc1ee1daa8cada38917bc361a126bfcc95c855f max abs 1.1920928955078125e-05 argmax 12 / 12 us p50/p95/p99 [ 7.796   13.5107  18.26222]
+fp16 1166 bytes 759b7bd2e6e608fda9c5aa1ae35dd855aa38a53767c4e357fd5178141aa02cfa max abs 0.014276504516601562 argmax 12 / 12 us p50/p95/p99 [ 7.799    8.83905 13.62625]
+int8 1097 bytes b36998dc00f55f41f653d9c02d39d22391bfc9c5d08e916cb2c012a12fae7625 max abs 1.1041352152824402 argmax 9 / 12 us p50/p95/p99 [21.442   22.83055 29.37481]
+test mean weak IoU 0.8168003949855486
+extra mean weak IoU 0.8023732511194304
+1 ['stream']
+2 ['stream', 'stream', 'stream']
+3 ['stream', 'stream', 'display_data']
+4 ['stream', 'display_data']
+5 ['stream', 'stream', 'display_data']
+6 ['stream']
+Executed all notebook cells on local CPU

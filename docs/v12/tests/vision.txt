@@ -1,0 +1,12 @@
+12-21 11:32:06.707  2942  2959 I BidikPerf: golden_scan_us p50=819 p95=2983 p99=3751
+12-21 11:32:32.003  3331  3331 I BidikPerf: preview=STREAMING uptime=91475
+12-21 11:33:09.296  3331  3331 I BidikPerf: preview=STREAMING uptime=128768
+12-21 11:33:34.081  3659  3659 I BidikPerf: preview=STREAMING uptime=153553
+12-21 11:33:37.621  3659  3697 I BidikPerf: scan_us=99365 weights=512 requested=VISION actual=VISION
+12-21 11:33:37.654  3659  3659 I BidikPerf: tap_ms=225
+12-21 11:33:58.325  3659  3697 I BidikPerf: scan_us=72718 weights=512 requested=VISION actual=VISION
+12-21 11:33:58.374  3659  3659 I BidikPerf: tap_ms=251
+12-21 11:34:23.701  3659  3659 I BidikPerf: preview=STREAMING uptime=203173
+12-21 11:34:34.987  3659  4239 I BidikPerf: scan_us=57600 weights=512 requested=VISION actual=VISION
+12-21 11:34:34.998  3659  3659 I BidikPerf: tap_ms=133
+12-21 11:34:53.525  3659  3659 I BidikPerf: preview=STREAMING uptime=232997

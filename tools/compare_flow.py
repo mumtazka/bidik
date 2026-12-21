@@ -19,7 +19,7 @@ def track(f,g,fit):
     if a.std()*b.std()>6 and np.corrcoef(a.ravel(),b.ravel())[0,1]>.68:return m
 out=csv.writer(sys.stdout)
 out.writerow(['scene','method','scenario','max_corner_px','median_ms','p95_ms'])
-for i in (66,805,809,818,824):
+for i in ([int(sys.argv[1])] if len(sys.argv)>1 else (66,805,809,818,824)):
     src=np.fromfile(f'target/{i}.y',np.uint8).reshape(240,320)
     for name,a,b,x,y in [('still',1,0,0,0),('translation',1,0,5,-3),('rotation',1,.035,4,-5),('zoom',1.04,0,-6,-5),('fast',1,0,21,-12),('occlusion',1,0,0,0),('dark',1,0,4,-2),('combined',1.025,.035,14,-10),('blur',1,0,4,-2),('flat',1,0,0,0),('cut',1,0,0,0)]:
         truth=np.float32([[a,-b,x],[b,a,y]])

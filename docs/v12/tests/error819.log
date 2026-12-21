@@ -1,0 +1,20 @@
+12-21 11:32:02.083  2942  2942 I BidikPerf: preview=IDLE uptime=61555
+12-21 11:32:03.326  2942  2942 I BidikPerf: preview=IDLE uptime=62797
+12-21 11:32:04.405  2942  2942 I BidikPerf: preview=IDLE uptime=63877
+12-21 11:32:05.341  2942  2942 I BidikPerf: preview=IDLE uptime=64813
+12-21 11:32:05.740  2942  2942 I BidikPerf: preview=IDLE uptime=65212
+12-21 11:32:05.953  2942  2942 I BidikPerf: preview=IDLE uptime=65425
+12-21 11:32:29.180  3331  3331 I BidikPerf: preview=IDLE uptime=88652
+12-21 11:32:32.003  3331  3331 I BidikPerf: preview=STREAMING uptime=91475
+12-21 11:32:44.543  1390  2999 E libc++abi: Pure virtual function called!
+12-21 11:32:44.543  1390  2999 F libc    : Fatal signal 6 (SIGABRT), code -6 in tid 2999 (HwBinder:1390_2)
+12-21 11:32:44.561  3477  3477 F DEBUG   : pid: 1390, tid: 2999, name: HwBinder:1390_2  >>> /vendor/bin/hw/android.hardware.camera.provider@2.4-service <<<
+12-21 11:32:44.561  3477  3477 F DEBUG   : signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+12-21 11:32:44.562  3477  3477 F DEBUG   : Abort message: 'Pure virtual function called!'
+12-21 11:32:44.667  1496  3000 F libc    : Fatal signal 6 (SIGABRT), code -6 in tid 3000 (Binder:1496_3)
+12-21 11:32:44.699  3484  3484 F DEBUG   : pid: 1496, tid: 3000, name: Binder:1496_3  >>> /system/bin/cameraserver <<<
+12-21 11:32:44.699  3484  3484 F DEBUG   : signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+12-21 11:32:45.763  3331  3331 I BidikPerf: preview=IDLE uptime=105235
+12-21 11:32:48.798  3331  3439 W RequestHolder: Capture failed for request: 0
+12-21 11:33:08.057  3331  3331 I BidikPerf: preview=IDLE uptime=127529
+12-21 11:33:09.296  3331  3331 I BidikPerf: preview=STREAMING uptime=128768

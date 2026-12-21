@@ -1,0 +1,17 @@
+64 verified images
+validation mean IoU 0.8312892772723959 epoch 280
+PASS 64 scenes 6699 candidates, max score error vs NumPy 4.76837158203125e-06
+A iou=0.8259 retention=1.0000 area=1.0000 imbalance=0.0856 rim_energy=0.1346 quiet=0.1719 count=1.0000 unchanged=1.0000 cut 0
+B iou=0.7355 retention=0.9174 area=0.6400 imbalance=0.0862 rim_energy=0.1510 quiet=0.1458 count=1.0000 unchanged=0.0000 cut 10
+C iou=0.7905 retention=0.9722 area=0.9392 imbalance=0.0883 rim_energy=0.1378 quiet=0.1510 count=1.1667 unchanged=0.9167 cut 1
+D iou=0.8465 retention=1.0000 area=0.9727 imbalance=0.0797 rim_energy=0.1330 quiet=0.1667 count=1.1667 unchanged=0.9167 cut 0
+E iou=0.8497 retention=1.0000 area=0.9424 imbalance=0.0803 rim_energy=0.1339 quiet=0.1667 count=1.7500 unchanged=0.5833 cut 0
+ORT 1.32.0 ['AzureExecutionProvider', 'CPUExecutionProvider']
+fp32 744 bytes 2cff90de4be81b90345af9726130d604719fe22166ca6a97b6f9cef0dd0158c4 max abs 4.219822585582733e-06 argmax 12 / 12 us p50/p95/p99 [ 18.6925   24.6971  251.17203]
+fp16 519 bytes ca6f79c4ddd5b9226fba7e5f233a13b7983cd819fb3acd8737869a6d0727979d max abs 0.010127782821655273 argmax 12 / 12 us p50/p95/p99 [17.4185  24.1169  41.47178]
+int8 750 bytes 93b7fb836511dab123ea98f4bedb59a1ba1d68f3370843445e4a7a88b4b4eadb max abs 0.5846015214920044 argmax 9 / 12 us p50/p95/p99 [42.244   51.02445 75.5997 ]
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.037s
+
+OK

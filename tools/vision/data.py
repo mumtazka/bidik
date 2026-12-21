@@ -75,7 +75,9 @@ if __name__ == "__main__":
     rows = records(True)
     source = digest(rows)
     validate(rows)
-    encoder = fit(rows)
+    # The expansion experiment writes its input only in an isolated workspace.
+    extension = json.loads(Path("target/unlabeled.json").read_text()) if "--expanded" in sys.argv else []
+    encoder = fit(rows + extension)
     p = Path("target/pca.json")
     p.write_text(
         json.dumps(

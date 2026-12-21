@@ -1,0 +1,32 @@
+12-21 11:35:22.245  2594  2594 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-21 11:35:22.245  2594  2594 F DEBUG   : Build fingerprint: 'Android/sdk_phone_x86_64/generic_x86_64:8.0.0/OSR1.180418.004/4931640:userdebug/test-keys'
+12-21 11:35:22.245  2594  2594 F DEBUG   : Revision: '0'
+12-21 11:35:22.245  2594  2594 F DEBUG   : ABI: 'x86'
+12-21 11:35:22.245  2594  2594 F DEBUG   : pid: 1385, tid: 1607, name: HwBinder:1385_1  >>> /vendor/bin/hw/android.hardware.camera.provider@2.4-service <<<
+12-21 11:35:22.245  2594  2594 F DEBUG   : signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+12-21 11:35:22.246  2594  2594 F DEBUG   : Abort message: 'Pure virtual function called!'
+12-21 11:35:22.246  2594  2594 F DEBUG   :     eax 00000000  ebx 00000569  ecx 00000647  edx 00000006
+12-21 11:35:22.246  2594  2594 F DEBUG   :     esi 00000647  edi f1a0c6e8
+12-21 11:35:22.246  2594  2594 F DEBUG   :     xcs 00000023  xds 0000002b  xes 0000002b  xfs 00000003  xss 0000002b
+12-21 11:35:22.246  2594  2594 F DEBUG   :     eip f3556af0  ebp f1a0c708  esp f1a0c69c  flags 00000296
+12-21 11:35:22.253  2594  2594 F DEBUG   : 
+12-21 11:35:22.253  2594  2594 F DEBUG   : backtrace:
+12-21 11:35:22.253  2594  2594 F DEBUG   :     #00 pc 00000af0  [vdso:f3556000] (__kernel_vsyscall+16)
+12-21 11:35:22.253  2594  2594 F DEBUG   :     #01 pc 00083edc  /system/lib/libc.so (tgkill+28)
+12-21 11:35:22.253  2594  2594 F DEBUG   :     #02 pc 0002e38e  /system/lib/libc.so (abort+110)
+12-21 11:35:22.253  2594  2594 F DEBUG   :     #03 pc 00033e2a  /system/lib/vndk-sp/libc++.so (abort_message+154)
+12-21 11:35:22.253  2594  2594 F DEBUG   :     #04 pc 00062fe3  /system/lib/vndk-sp/libc++.so (__cxa_pure_virtual+35)
+12-21 11:35:22.253  2594  2594 F DEBUG   :     #05 pc 0002bec8  /vendor/lib/hw/camera.ranchu.so (_ZN7android14EmulatedCamera13setParametersEPKc+632)
+12-21 11:35:22.253  2594  2594 F DEBUG   :     #06 pc 0002cf7b  /vendor/lib/hw/camera.ranchu.so (_ZN7android14EmulatedCamera14set_parametersEP13camera_devicePKc+43)
+12-21 11:35:22.253  2594  2594 F DEBUG   :     #07 pc 000123e5  /vendor/lib/camera.device@1.0-impl.so (_ZN7android8hardware6camera6device4V1_014implementation12CameraDevice13setParametersERKNS0_11hidl_stringE+85)
+12-21 11:35:22.253  2594  2594 F DEBUG   :     #08 pc 0004df31  /system/lib/android.hardware.camera.device@1.0.so (_ZN7android8hardware6camera6device4V1_014BsCameraDevice13setParametersERKNS0_11hidl_stringE+129)
+12-21 11:35:22.253  2594  2594 F DEBUG   :     #09 pc 0003f4dc  /system/lib/android.hardware.camera.device@1.0.so (_ZN7android8hardware6camera6device4V1_016BnHwCameraDevice10onTransactEjRKNS0_6ParcelEPS5_jNSt3__18functionIFvRS5_EEE+12988)
+12-21 11:35:22.253  2594  2594 F DEBUG   :     #10 pc 0000ee63  /system/lib/vndk-sp/libhwbinder.so (_ZN7android8hardware9BHwBinder8transactEjRKNS0_6ParcelEPS2_jNSt3__18functionIFvRS2_EEE+99)
+12-21 11:35:22.253  2594  2594 F DEBUG   :     #11 pc 00013595  /system/lib/vndk-sp/libhwbinder.so (_ZN7android8hardware14IPCThreadState14executeCommandEi+757)
+12-21 11:35:22.253  2594  2594 F DEBUG   :     #12 pc 0001319d  /system/lib/vndk-sp/libhwbinder.so (_ZN7android8hardware14IPCThreadState20getAndExecuteCommandEv+173)
+12-21 11:35:22.253  2594  2594 F DEBUG   :     #13 pc 00013a61  /system/lib/vndk-sp/libhwbinder.so (_ZN7android8hardware14IPCThreadState14joinThreadPoolEb+81)
+12-21 11:35:22.253  2594  2594 F DEBUG   :     #14 pc 0001fd89  /system/lib/vndk-sp/libhwbinder.so (_ZN7android8hardware10PoolThread10threadLoopEv+41)
+12-21 11:35:22.253  2594  2594 F DEBUG   :     #15 pc 00010424  /system/lib/vndk-sp/libutils.so (_ZN7android6Thread11_threadLoopEPv+292)
+12-21 11:35:22.253  2594  2594 F DEBUG   :     #16 pc 0000fc26  /system/lib/vndk-sp/libutils.so (_ZN13thread_data_t10trampolineEPKS_+246)
+12-21 11:35:22.253  2594  2594 F DEBUG   :     #17 pc 0007ed75  /system/lib/libc.so (_ZL15__pthread_startPv+53)
+12-21 11:35:22.253  2594  2594 F DEBUG   :     #18 pc 0002f84b  /system/lib/libc.so (__start_thread+75)

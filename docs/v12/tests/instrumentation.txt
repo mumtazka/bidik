@@ -1,0 +1,10 @@
+
+dev.bidik.camera.CameraTest:..
+dev.bidik.camera.RankTest:..
+dev.bidik.camera.VisionAssetTest:.
+
+Time: 26.942
+
+OK (5 tests)
+
+

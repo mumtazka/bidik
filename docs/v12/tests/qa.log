@@ -1,0 +1,3 @@
+12-21 11:48:50.911  5159  5159 I BidikPerf: preview=STREAMING uptime=791771
+12-21 11:48:53.804  5159  5211 I BidikPerf: scan_us=796 weights=0 requested=LITE actual=LITE
+12-21 11:48:53.857  5159  5159 I BidikPerf: tap_ms=104
