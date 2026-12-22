@@ -1,0 +1,76 @@
+openapi: 3.1.0
+info: {title: Bidik shot plans, version: 1.0.0}
+paths:
+  /health:
+    get:
+      responses:
+        '204': {description: Process alive, no provider access}
+  /v1/shot-plans:
+    post:
+      security: [{session: []}]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [metadata, image]
+              additionalProperties: false
+              properties:
+                metadata: {$ref: '#/components/schemas/Meta'}
+                image: {type: string, format: binary, maxLength: 2000000}
+            encoding:
+              metadata: {contentType: application/json}
+              image: {contentType: image/jpeg}
+      responses:
+        '200':
+          description: Choice linked to the request
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [schemaVersion, requestId, frameId, decision, bestId, alternateId, label]
+                properties:
+                  schemaVersion: {const: 1}
+                  requestId: {type: string}
+                  frameId: {type: string}
+                  decision: {enum: [SELECT, KEEP, NONE]}
+                  bestId: {type: [string, 'null']}
+                  alternateId: {type: [string, 'null']}
+                  label: {type: string, minLength: 1, maxLength: 48}
+        '400': {description: Invalid request}
+        '401': {description: Unauthorized or expired}
+        '409': {description: Already reserved}
+        '429': {description: Capacity or quota exceeded}
+        '502': {description: Upstream failure}
+        '503': {description: Circuit open}
+        '504': {description: Upstream timeout}
+components:
+  securitySchemes:
+    session: {type: http, scheme: bearer}
+  schemas:
+    Meta:
+      type: object
+      additionalProperties: false
+      required: [requestId, frameId, locale, sourcePx, outputAspect, zoomRef, zoomRange, allowedCandidates, qualityFlags]
+      properties:
+        requestId: {type: string, pattern: '^[a-zA-Z0-9-]{1,64}$'}
+        frameId: {type: string, pattern: '^[a-zA-Z0-9-]{1,64}$'}
+        locale: {type: string, pattern: '^[a-zA-Z0-9-]{1,64}$'}
+        sourcePx: {type: array, minItems: 2, maxItems: 2, items: {type: integer, minimum: 64, maximum: 1536}}
+        outputAspect: {type: number}
+        zoomRef: {type: number}
+        zoomRange: {type: array, minItems: 2, maxItems: 2, items: {type: number}}
+        qualityFlags: {type: array, maxItems: 1, items: {enum: [dark]}}
+        allowedCandidates:
+          type: array
+          minItems: 2
+          maxItems: 10
+          items:
+            type: object
+            additionalProperties: false
+            required: [id, rect]
+            properties:
+              id: {type: string, pattern: '^c[a-zA-Z0-9-]{0,63}$'}
+              rect: {type: array, minItems: 4, maxItems: 4, items: {type: number, minimum: 0, maximum: 1}, description: Normalized left/top/width/height}

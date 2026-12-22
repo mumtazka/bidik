@@ -1,0 +1,17 @@
+[workspace]
+[package]
+name="bidik-service"
+version="2.0.0"
+edition="2024"
+
+[dependencies]
+axum={version="0.8",features=["multipart"]}
+tokio={version="1",features=["rt-multi-thread","macros","net","time","sync"]}
+reqwest={version="0.12",default-features=false,features=["json","rustls-tls"]}
+serde={version="1",features=["derive"]}
+serde_json="1"
+image={version="0.25",default-features=false,features=["jpeg"]}
+base64="0.22"
+
+[dev-dependencies]
+reqwest={version="0.12",default-features=false,features=["multipart"]}
