@@ -78,6 +78,7 @@ internal fun Editor(source:Uri,onClose:()->Unit){
   var info by remember{mutableStateOf(FrameInfo())}
   var failed by remember{mutableStateOf(false)}
   var compare by remember{mutableStateOf(false)}
+  var library by remember{mutableStateOf(false)}
   var menu by remember{mutableStateOf(false)}
   var discard by remember{mutableStateOf(false)}
   var output by remember{mutableStateOf<Uri?>(null)}
@@ -112,7 +113,7 @@ internal fun Editor(source:Uri,onClose:()->Unit){
       try{Photos.saveCopy(context.applicationContext,result)}finally{result.recycle()}
      }
      output=copy
-     prefs.edit().putString("output:$location",copy.toString()).apply()
+     rememberPhoto(prefs,copy.toString(),true)
      if(send)share(copy)else Toast.makeText(context,R.string.saved,Toast.LENGTH_SHORT).show()
     }catch(cancel:CancellationException){throw cancel}
     catch(_:Exception){Toast.makeText(context,R.string.error,Toast.LENGTH_LONG).show()}
@@ -123,6 +124,7 @@ internal fun Editor(source:Uri,onClose:()->Unit){
   LaunchedEffect(uri){
    val bitmap=withContext(Dispatchers.IO){Photos.read(context,uri,1600)}
    original=bitmap;preview=bitmap;failed=bitmap==null
+   if(bitmap!=null)rememberPhoto(prefs,location,false)
    info=withContext(Dispatchers.IO){FrameInfo.read(context,uri)}
   }
   val looks=listOf("Natural","Pesisir","Senja","Cetak","Monokrom","Hangat")
@@ -191,7 +193,7 @@ internal fun Editor(source:Uri,onClose:()->Unit){
       Text(value.toString(),Modifier.width(42.dp),color=white,fontSize=13.sp)
       Slider(sliding?:value.toFloat(),{sliding=it},Modifier.weight(1f).semantics{contentDescription=labels[index]},
        enabled=enabled,valueRange=if(index in 1..7)-100f..100f else 0f..100f,
-       onValueChangeFinished={edit(change(value));sliding=null},
+       onValueChangeFinished={edit(change(sliding?.toInt()?:value));sliding=null},
        colors=SliderDefaults.colors(thumbColor=yellow,activeTrackColor=yellow,inactiveTrackColor=Color.DarkGray))
       Action("↺",enabled=enabled,description=t("Atur ulang","Reset")){edit(change(if(index==0)100 else 0))}
      }else Text(t("Tahan foto untuk melihat asli","Hold photo to compare"),color=gray,fontSize=12.sp)
@@ -231,13 +233,15 @@ internal fun Editor(source:Uri,onClose:()->Unit){
     }
     Spacer(Modifier.weight(1f))
     if(busy)CircularProgressIndicator(Modifier.size(20.dp),color=yellow,strokeWidth=2.dp)
-    else Action(t("Simpan","Save"),true,enabled&&output==null){export(false)}
+    else if(output!=null)Action(t("Bagikan","Share"),true){output?.let(::share)}
+    else Action(t("Simpan","Save"),true,enabled){export(false)}
     Box{
      Action("⋯",enabled=!busy,description=t("Lainnya","More")){menu=true}
      DropdownMenu(expanded=menu,onDismissRequest={menu=false},containerColor=Color(0xff202020)){
       DropdownMenuItem(text={Text(t("Bagikan salinan","Share copy"),color=white)},enabled=enabled,onClick={
        menu=false;output?.let{share(it)}?:export(true)
       })
+      DropdownMenuItem(text={Text(t("Terbaru","Recent"),color=white)},onClick={menu=false;library=true})
       DropdownMenuItem(text={Text(t("Buka foto","Open photo"),color=white)},onClick={
        menu=false;picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
       })
@@ -256,6 +260,9 @@ internal fun Editor(source:Uri,onClose:()->Unit){
      panel()
     }
    }
+  }
+  if(library)EditorLibrary(prefs,local,{library=false}){entry->
+   library=false;location=entry
   }
   if(discard)AlertDialog(onDismissRequest={discard=false},containerColor=Color(0xff202020),
    title={Text(t("Hapus draf?","Discard draft?"),color=white)},
