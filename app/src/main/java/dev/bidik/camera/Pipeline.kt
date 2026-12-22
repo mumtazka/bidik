@@ -125,7 +125,8 @@ internal class Pipeline(private val w:Int,private val h:Int,private val diagnost
   transform=track.copyOfRange(0,4)
   val quad=track.copyOfRange(8,16)
   val width=kotlin.math.hypot(track[0],track[1])*(box[2]-box[0])
-  val direction=direction((quad[0]+quad[4]-1)/2,(quad[1]+quad[5]-1)/2,width)
+  val roll=Math.toDegrees(kotlin.math.atan2(track[1],track[0]).toDouble()).toFloat()
+  val direction=direction((quad[0]+quad[4]-1)/2,(quad[1]+quad[5]-1)/2,width,roll)
   val steady=!rotating&&!recovering&&!pending&&direction==0&&step[5]>0&&track[7]<1f
   val settled=dwell.update(now,steady)
   val goal=zoomGoal(request.zoomRef,box[2]-box[0])
@@ -134,6 +135,8 @@ internal class Pipeline(private val w:Int,private val h:Int,private val diagnost
    settled&&goal>request.maxZoom+.001f -> R.string.closer
    settled&&filled -> R.string.ready
    settled&&abs(zoom/goal-1f)>.025f -> R.string.zooming
+   settled&&width<.95f -> R.string.zin
+   settled&&width>1.05f -> R.string.zout
    else -> hints[guidance.update(direction)]
   }
   return Result(id,now,message,quad,goal)

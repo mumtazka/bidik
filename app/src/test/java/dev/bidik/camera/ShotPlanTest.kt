@@ -26,6 +26,13 @@ class ShotPlanTest {
    assertTrue(b.all{it in 0f..1.000001f})
   }
  }
+ @Test fun rollPreventsFalseAlignment(){
+  for(roll in listOf(-15f,-2.1f,2.1f,15f)){
+   assertEquals(5,direction(0f,0f,.5f,roll))
+   assertEquals(2,direction(.15f,0f,.5f,roll))
+  }
+  assertEquals(0,direction(.001f,.002f,.5f,1.9f))
+ }
  @Test fun drawToOutput(){
   for(dx in listOf(-.3f,.3f))for(dy in listOf(-.3f,.3f)){
    val box=drawnFrame(.5f,.5f,.5f+dx,.5f+dy,.1f)

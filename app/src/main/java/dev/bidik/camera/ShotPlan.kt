@@ -22,10 +22,10 @@ internal fun zoomAt(start:Float,end:Float,fraction:Float):Float {
     val t=fraction.coerceIn(0f,1f)
     return start*exp(ln(end/start)*t*t*(3-2*t))
 }
-internal fun direction(dx:Float,dy:Float,size:Float):Int {
+internal fun direction(dx:Float,dy:Float,size:Float,roll:Float=0f):Int {
     val margin=min(.03f,.08f*size)
     return when {
-        max(abs(dx),abs(dy))<margin -> 0
+        max(abs(dx),abs(dy))<margin -> if(abs(roll)>2f)5 else 0
         abs(dx)>=abs(dy) -> if(dx<0) 1 else 2
         dy<0 -> 3
         else -> 4
