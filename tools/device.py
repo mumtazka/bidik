@@ -11,13 +11,22 @@ def summary(log,frames):
     nums=lambda tag:[int(z) for z in re.findall(r'\b'+tag+r'=(\d+)',log)]
     ts=nums('time')
     secs=(ts[-1]-ts[0])/1000 if len(ts)>1 else 0
-    f=sorted(frames or set(nums("preview_ns")))
+    # Some camera HALs deliver negative timestamps or non-nanosecond intervals.
+    # A monotonic log records delivery, independently of the sensor clock.
+    def delivery(tag):
+        return [round(float(t)*1e9) for t in re.findall(
+            r"(?m)^\s*(\d+\.\d+)\s+[^\n]*?BidikPerf:\s+"+tag+r"=-?\d+",log)]
+    updates=delivery("preview_ns")
+    samples=delivery("analysis_ns")
+    f=sorted(frames or set(updates or nums("preview_ns")))
+    analysis=[(b-a)/1e6 for a,b in zip(samples,samples[1:]) if b>a]
+    if not samples:analysis=[x/1e6 for x in nums("delta_ns") if x]
     durations=[(b-a)/1e6 for a,b in zip(f,f[1:]) if b>a]
     fps=1000/statistics.mean(durations) if durations else None
     # Estimate missing presentations against a 30 Hz target, not hardware dropped buffers.
     misses=sum(max(0,round(x*30/1000)-1) for x in durations) if durations else None
-    return dict(preview_source="SurfaceFlinger" if frames else "PreviewView updates",preview_fps=fps,presentation_ms=percentiles(durations),estimated_missed_30hz=misses,
-        analysis_period_ms=percentiles([x/1e6 for x in nums('delta_ns') if x]),
+    return dict(preview_source="SurfaceFlinger" if frames else ("Texture update delivery" if updates else "PreviewView timestamps"),preview_fps=fps,presentation_ms=percentiles(durations),estimated_missed_30hz=misses,
+        analysis_period_ms=percentiles(analysis),
         tracking_hz=(len(ts)-1)/secs if secs else None,track_ms=percentiles([x/1000 for x in nums('track_us')]),
         native_scan_ms=percentiles([x/1000 for x in nums('scan_us')]),model_lengths=nums('weights'),
         tap_to_choices_ms=percentiles(nums('tap_ms')),invalid=log.count('valid=false'),

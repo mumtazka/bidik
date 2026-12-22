@@ -1,20 +1,17 @@
-# Bidik 1.2.0
+# Bidik 2.0.0 · QA
 
-Kamera belakang Android luring dengan panduan komposisi dan opsi Rank8 eksperimental. ID sementara dev.bidik.camera, kode versi 3, API 26–36 (min dan target), arm64-v8a. Lihat ACCEPTANCE.csv untuk status aktual. Kualitas fotografi dan kecocokan sensor OEM memerlukan pengujian lanjutan.
+Kamera belakang Android untuk ARM64, API 26–36. Lihat [hasil uji dan batas versi 2.0](WORKLOG.md). Dokumen penerimaan dan rilis 1.x adalah arsip.
 
-## Pemakaian
+## Memotret
 
-Setelan menyediakan Lite dan Rank8. QA juga menawarkan Vision V2 Beta. Research memilih Vision V2 saat pemasangan baru. Lihat [laporan uji](docs/v12/REPORT.md), [batas rilis](BLOCKERS.md) dan [Preference Lab](docs/LAB12.md).
-
-1. Gunakan APK QA di perangkat uji ARM64. Izinkan kamera. Ketuk jendela bidik untuk fokus dan cubit untuk zoom. Tombol rasio zoom mengembalikan 1×.
-2. Ketuk Panduan. Pilih Cari frame atau tekan lama untuk memilih area subjek. Geser kotak dan ubah ukurannya dengan tombol atau cubitan. Kotak mencakup area yang Anda tentukan. Vision dapat menandai wajah frontal tanpa mengenali identitas.
-3. Tahan kamera sampai pilihan muncul. Pilih gambar kecil berwarna dari bingkai aktual atau gunakan Manual dan Kunci. Gerakkan perlahan mengikuti satu petunjuk. Perubahan mendadak bisa memutus pelacakan. Ulangi pemindaian bila target hilang.
-4. Tekan lingkaran putih untuk menyimpan foto. Ketuk foto terakhir untuk melihat, membagikan atau menyalin. API 26–28 menyimpan di ruang aplikasi. Ekspor sebelum menghapus aplikasi. API 29+ memakai Pictures/Bidik.
-5. Rana otomatis hanya di debug dan QA. Pilihan kembali mati saat aktivitas dijeda. Tombol Batal melepas kunci dan menghentikan hitung mundur. Produksi hanya menggunakan rana manual.
+1. Beri izin kamera. Ketuk untuk fokus, cubit untuk zoom atau pilih rasio di kiri atas.
+2. Ketuk bintang untuk satu saran komposisi. Mode lokal menggunakan heuristik isi gambar dan dapat mempertahankan bingkai semula. AI daring hanya bekerja setelah konfigurasi dan persetujuan melalui [layanan pilot](service/README.md).
+3. Untuk memilih sendiri, tahan pada gambar atau ketuk ikon bingkai. Geser bagian dalam untuk memindahkan, tarik sudut kanan bawah untuk mengubah ukuran, lalu lepas. Ikuti arah yang ditampilkan. Setelah stabil, kamera mencoba memperbesar jika perangkat mendukungnya. Pada kamera dengan zoom tetap, panduan hanya menunjukkan posisi. Tekan × untuk membatalkan.
+4. Tombol putih memotret tampilan kamera saat ini dan membuka editor. Pilih tampilan, sesuaikan efek, atau tambahkan bingkai. Tahan foto untuk membandingkan dengan aslinya. Simpan membuat salinan. API 26–28 menyimpan di ruang aplikasi, jadi bagikan salinan sebelum menghapus aplikasi. API 29+ menyimpan di Pictures/Bidik.
 
 ## Build Linux
 
-Gunakan JDK 21, SDK platform 36, build-tools 36.0.0, platform-tools, NDK 28.2.13676358, rustup, Python 3.11+, readelf dan Git. Atur ANDROID_HOME. Gradle 9.9.4, AGP 9.1.0, Kotlin 2.3.10, Rust 1.100.1 dan CameraX 1.5.3 dipatok. Unduhan dependensi diperlukan saat build awal. Aplikasi tidak memerlukan koneksi.
+Gunakan JDK 21, SDK platform 36, build-tools 36.0.0, platform-tools, NDK 28.2.13676358, rustup, Python 3.11+, readelf dan Git. Atur ANDROID_HOME. Gradle 9.9.4, AGP 9.1.0, Kotlin 2.3.10, Rust 1.100.1 dan CameraX 1.5.3 dipatok. Unduhan dependensi diperlukan saat build awal. Mode manual dan saran lokal tidak memerlukan koneksi.
 
 ```sh
 rustup show
@@ -31,4 +28,4 @@ Jalankan ./scripts/verify.sh untuk tiga tahap sekaligus. Keluaran Gradle ada di 
 - crates/frame-core menyediakan peta integral dan geometri. frame-tracking menangani kemiripan visual. frame-jni mengalirkan luma dan status. frame-cli membaca PNG/JPEG dengan orientasi input sudah tegak.
 - app/src/main/java/dev/bidik/camera berisi antarmuka, CameraX, kontrol lifecycle, pelacak sesi dan transaksi foto.
 - tools/train.py --smoke menguji model linear sintetis. tools/blind.py membantu evaluasi manusia. Baca docs/ML.md.
-- RELEASE.md memuat batas distribusi dan pengujian. Simpan mapping dan simbol di luar distribusi.
+- Simpan mapping dan simbol di luar distribusi. APK QA ditandatangani untuk pengujian. APK dan AAB produksi belum ditandatangani.
