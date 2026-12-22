@@ -29,6 +29,9 @@ java -jar "$tool" dump config --bundle="$aab" >"$tmp/config"
 grep -i 'alignment' "$tmp/config"
 grep -q 'PAGE_ALIGNMENT_16K' "$tmp/config"
 echo '{"supportedAbis":["arm64-v8a"],"supportedLocales":["id","en"],"screenDensity":420,"sdkVersion":34}' >"$tmp/device.json"
-java -jar "$tool" build-apks --bundle="$aab" --output="$tmp/lab.apks" --device-spec="$tmp/device.json" --ks="$HOME/.android/debug.keystore" --ks-pass=pass:android --ks-key-alias=androiddebugkey --key-pass=pass:android
+keytool -genkeypair -noprompt -keystore "$tmp/lab.p12" -storetype PKCS12 \
+ -storepass android -alias androiddebugkey -dname 'CN=Bidik bundle audit' \
+ -keyalg RSA -keysize 2048 -validity 2
+java -jar "$tool" build-apks --bundle="$aab" --output="$tmp/lab.apks" --device-spec="$tmp/device.json" --ks="$tmp/lab.p12" --ks-pass=pass:android --ks-key-alias=androiddebugkey --key-pass=pass:android
 unzip -l "$tmp/lab.apks"
 java -jar "$tool" get-size total --apks="$tmp/lab.apks"
