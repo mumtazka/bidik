@@ -13,7 +13,7 @@ internal data class EditRecipe(val look:Int=0,val frame:Int=0,val tools:List<Int
   fun decode(data:String?):EditRecipe=runCatching{
    val a=requireNotNull(data).split(',').map(String::toInt)
    require(a.size==15 && a[0]==1 && a[1] in 0..5 && a[2] in 0..6)
-   require(a.drop(3).all{it in -100..100})
+   require(a[3] in 0..100 && a.slice(4..10).all{it in -100..100} && a.drop(11).all{it in 0..100})
    EditRecipe(a[1],a[2],a.drop(3))
   }.getOrDefault(EditRecipe())
  }
