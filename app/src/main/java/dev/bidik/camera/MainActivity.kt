@@ -151,8 +151,21 @@ class MainActivity:ComponentActivity(){
    scaleType=PreviewView.ScaleType.FILL_CENTER
    contentDescription=getString(R.string.viewfinder)
   }
-  if(lab)preview.setFrameUpdateListener(main){timestamp->
-   if(session==token)android.util.Log.i("BidikPerf","preview_ns=$timestamp")
+  if(lab){
+   val surface=preview
+   var previous=0L
+   surface.postOnAnimation(object:Runnable{
+    override fun run(){
+     if(session!=token)return
+     val texture=(surface.getChildAt(0) as? TextureView)?.surfaceTexture
+     val stamp=texture?.timestamp?:0L
+     if(stamp>0 && stamp!=previous){
+      previous=stamp
+      android.util.Log.i("BidikPerf","preview_ns=$stamp")
+     }
+     surface.postOnAnimation(this)
+    }
+   })
   }
   markers=Overlay(this).also{it.grid=ui.grid}
   val frame=FrameLayout(this).apply{addView(preview);addView(markers)}
