@@ -1,4 +1,5 @@
 package dev.bidik.camera
+import androidx.core.graphics.scale
 
 import android.app.Activity
 import android.app.AlertDialog
@@ -105,7 +106,7 @@ internal class Cloud {
  }
 
  private fun luma(bitmap:Bitmap,w:Int,h:Int):ByteArray {
-  val small=Bitmap.createScaledBitmap(bitmap,w,h,true)
+  val small=bitmap.scale(w,h,true)
   val p=IntArray(w*h)
   small.getPixels(p,0,w,0,0,w,h)
   if(small!==bitmap)small.recycle()
@@ -157,7 +158,7 @@ internal class Cloud {
     val scale=minOf(1f,1024f/maxOf(source.width,source.height))
     val w=(source.width*scale).roundToInt()
     val h=(source.height*scale).roundToInt()
-    val bitmap=Bitmap.createScaledBitmap(source,w,h,true)
+    val bitmap=source.scale(w,h,true)
     val scene=luma(bitmap,64,48)
     val factor=320f/maxOf(w,h)
     val sw=(w*factor).roundToInt()

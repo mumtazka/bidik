@@ -1,4 +1,5 @@
 package dev.bidik.camera
+import androidx.core.graphics.createBitmap
 
 import android.content.Context
 import android.graphics.*
@@ -108,7 +109,7 @@ internal object EditorRender {
   if(e.frame==0)return image
   val pad=max(1,min(w,h)/22)
   val caption=when(e.frame){5->info.details;6->info.date;else->""}
-  val output=Bitmap.createBitmap(w+2*pad,h+pad*if(caption.isEmpty())2 else 3,Bitmap.Config.ARGB_8888)
+  val output=createBitmap(w+2*pad,h+pad*if(caption.isEmpty())2 else 3,Bitmap.Config.ARGB_8888)
   val canvas=Canvas(output)
   canvas.drawColor(when(e.frame){2,4->Color.BLACK;3->0xffeee4cf.toInt();else->Color.WHITE})
   canvas.drawBitmap(image,null,Rect(pad,pad,w+pad,h+pad),null)

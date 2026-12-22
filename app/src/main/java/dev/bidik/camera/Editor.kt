@@ -1,4 +1,7 @@
 package dev.bidik.camera
+import androidx.core.content.edit
+import androidx.core.net.toUri
+import androidx.core.graphics.scale
 
 import android.content.Context
 import android.content.Intent
@@ -66,7 +69,7 @@ internal fun Editor(source:Uri,onClose:()->Unit){
   }
  }
  key(location){
-  val uri=remember{Uri.parse(location)}
+  val uri=remember{location.toUri()}
   val prefs=remember{context.getSharedPreferences("editor-v1",Context.MODE_PRIVATE)}
   var recipe by remember{mutableStateOf(EditRecipe.decode(prefs.getString(location,null)))}
   var tab by rememberSaveable{mutableIntStateOf(0)}
@@ -86,7 +89,7 @@ internal fun Editor(source:Uri,onClose:()->Unit){
   fun persist(next:EditRecipe){
    output=null
    recipe=next
-   prefs.edit().putString(location,next.encode()).apply()
+   prefs.edit{putString(location,next.encode())}
   }
   fun edit(next:EditRecipe){
    if(next==recipe||busy)return
@@ -151,7 +154,7 @@ internal fun Editor(source:Uri,onClose:()->Unit){
    if(tab!=0&&tab!=3)return@LaunchedEffect
    val thumb=withContext(renderer){
     val scale=192f/maxOf(image.width,image.height)
-    Bitmap.createScaledBitmap(image,maxOf(1,(image.width*scale).toInt()),maxOf(1,(image.height*scale).toInt()),true)
+    image.scale(maxOf(1,(image.width*scale).toInt()),maxOf(1,(image.height*scale).toInt()),true)
    }
    for(i in (if(tab==0)looks else frames).indices){
     val id=tab*10+i
@@ -253,7 +256,7 @@ internal fun Editor(source:Uri,onClose:()->Unit){
     if(maxWidth>maxHeight){
      Row(Modifier.fillMaxSize()){
       photo(Modifier.weight(1f).fillMaxHeight())
-      Box(Modifier.width(minOf(maxWidth*.52f,370.dp)).align(Alignment.CenterVertically).verticalScroll(rememberScrollState())){panel()}
+      Box(Modifier.width(minOf(this@BoxWithConstraints.maxWidth*.52f,370.dp)).align(Alignment.CenterVertically).verticalScroll(rememberScrollState())){panel()}
      }
     }else Column(Modifier.fillMaxSize()){
      photo(Modifier.weight(1f).fillMaxWidth())
@@ -268,7 +271,7 @@ internal fun Editor(source:Uri,onClose:()->Unit){
    title={Text(t("Hapus draf?","Discard draft?"),color=white)},
    text={Text(t("Foto asli tetap tersimpan.","Your original photo will remain."),color=gray)},
    confirmButton={Action(t("Hapus","Discard"),true){
-    prefs.edit().remove(location).apply()
+    prefs.edit{remove(location)}
     undo.clear();redo.clear();recipe=EditRecipe();discard=false;output=null
    }},
    dismissButton={Action(t("Batal","Cancel")){discard=false}})

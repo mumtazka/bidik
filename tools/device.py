@@ -43,7 +43,7 @@ def main():
     if ('X6833B' not in prop('ro.product.model') or prop('ro.build.version.sdk')!='34'
         or 'arm64-v8a' not in prop('ro.product.cpu.abilist') or prop('ro.kernel.qemu')=='1'):raise SystemExit('Wrong device')
     info=sh('dumpsys','package',pkg)
-    if 'versionName=1.2.0' not in info or 'android.permission.CAMERA: granted=true' not in info:raise SystemExit('Install 1.2.0 with CAMERA granted first')
+    if 'versionName=2.0.0' not in info or 'android.permission.CAMERA: granted=true' not in info:raise SystemExit('Install 2.0.0 with CAMERA granted first')
     a.out.mkdir(parents=True,exist_ok=False)
     def foreground():
         if not any('mCurrentFocus=' in s and pkg in s for s in sh('dumpsys','window','windows').splitlines()):raise RuntimeError('App not foreground')
@@ -67,8 +67,7 @@ def main():
     if not pid.isdigit():raise RuntimeError('Startup failed')
     time.sleep(3);foreground()
     if not a.manual:
-        tap('Find frames|Cari frame');time.sleep(2)
-        tap('(Keep.*|Closer|Wider|Lebih dekat|Lebih luas|Pertahankan frame) 1')
+        tap('Find a frame|Cari komposisi');time.sleep(2)
     frames=set();readings=[];end=time.monotonic()+a.seconds
     layer=next((s for s in sh('dumpsys','SurfaceFlinger','--list').splitlines() if pkg in s and 'SurfaceView' in s and 'BLAST' in s),None)
     if not layer:layer=next((s for s in sh('dumpsys','SurfaceFlinger','--list').splitlines() if pkg in s and 'SurfaceView' in s),None)

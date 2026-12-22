@@ -1,4 +1,6 @@
 package dev.bidik.camera
+import androidx.core.content.edit
+import androidx.core.net.toUri
 
 import android.content.SharedPreferences
 import android.graphics.Bitmap
@@ -27,9 +29,10 @@ private fun recent(prefs:SharedPreferences):List<String> = runCatching{
 
 internal fun rememberPhoto(prefs:SharedPreferences,uri:String,copy:Boolean){
  val items=(listOf(uri)+recent(prefs)).distinct().take(48)
- val edit=prefs.edit().putString("recent",JSONArray(items).toString())
- if(copy)edit.putBoolean("copy:$uri",true)
- edit.apply()
+ prefs.edit{
+  putString("recent",JSONArray(items).toString())
+  if(copy)putBoolean("copy:$uri",true)
+ }
 }
 
 @Composable
@@ -51,7 +54,7 @@ internal fun EditorLibrary(prefs:SharedPreferences,local:Boolean,dismiss:()->Uni
      var bitmap by remember{mutableStateOf<Bitmap?>(null)}
      var checked by remember{mutableStateOf(false)}
      LaunchedEffect(entry){
-      bitmap=withContext(Dispatchers.IO){Photos.read(context,Uri.parse(entry),300)}
+      bitmap=withContext(Dispatchers.IO){Photos.read(context,entry.toUri(),300)}
       checked=true
      }
      val caption=when{

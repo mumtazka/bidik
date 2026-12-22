@@ -32,7 +32,7 @@ with zipfile.ZipFile(sys.argv[1]) as z,tempfile.TemporaryDirectory() as d:
             if not load or min(load)<16384:raise ValueError("alignment")
             if "libframe_jni.so" in name:
                 symbols=subprocess.check_output(["readelf","--dyn-syms","-W",path],text=True)
-                for f in ("track","scan","luma","faces"):
+                for f in ("track","scan","luma","faces","candidates"):
                     assert "Java_dev_bidik_camera_Native_"+f in symbols
     assert any(x.endswith("arm64-v8a/libframe_jni.so") for x in libs)
     assert all("/arm64-v8a/" in x for x in libs)

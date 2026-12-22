@@ -10,6 +10,7 @@ internal object Native {
  init { System.loadLibrary("frame_jni") }
  external fun luma(buffer:ByteBuffer,meta:IntArray):ByteArray?
  external fun faces(data:ByteArray):Boolean
+ external fun candidates(image:ByteArray,w:Int,h:Int,subject:FloatArray,maxScale:Float):FloatArray?
  external fun scan(image:ByteArray,w:Int,h:Int,subject:FloatArray,weights:FloatArray):FloatArray?
  external fun track(reference:ByteArray,previous:ByteArray,current:ByteArray,w:Int,h:Int,state:FloatArray):FloatArray?
 }
@@ -38,10 +39,9 @@ internal class Stability {
  }
 }
 
-internal data class Request(val id:Long,val subject:FloatArray?,val manual:FloatArray?,val selected:Int=-1,val engine:Engine=Engine.LITE)
-internal data class Result(val id:Long,val at:Long,val message:Int,val quad:FloatArray?=null,val choices:List<Pair<Bitmap,Int>>?=null,val engine:Engine=Engine.LITE)
-internal class Pipeline(private val w:Int,private val h:Int,private val engines:Engines,private val diagnostics:Boolean=false) {
- private val pixels by lazy{IntArray(w*h)}
+internal data class Result(val id:Long,val at:Long,val message:Int,val quad:FloatArray?=null,val goal:Float=0f)
+internal class Pipeline(private val w:Int,private val h:Int,private val diagnostics:Boolean=false) {
+ private var previousZoom=1f
  private var id=-1L
  private var ref:ByteArray?=null
  private var prev:ByteArray?=null
@@ -59,10 +59,10 @@ internal class Pipeline(private val w:Int,private val h:Int,private val engines:
  private var attempts=0
  private var cameraTime=CameraOrder()
  private val hints=intArrayOf(R.string.hold,R.string.left,R.string.right,R.string.up,R.string.down,R.string.level,R.string.zin,R.string.zout)
- fun process(proxy:ImageProxy,request:Request,pending:Boolean,slow:Boolean,rotating:Boolean=false):Result? {
+ fun process(proxy:ImageProxy,request:ShotPlan,zoom:Float,pending:Boolean,slow:Boolean,rotating:Boolean=false):Result? {
   val now=SystemClock.elapsedRealtime()
   if(id!=request.id) {
-   id=request.id
+   id=request.id;previousZoom=zoom
    cameraTime=CameraOrder()
    prev=null;ref=null;boxes=emptyList();ended=false;last=0;failures=0;attempts=0;failedAt=-1;tracked=0
    transform=floatArrayOf(1f,0f,0f,0f)
@@ -82,40 +82,27 @@ internal class Pipeline(private val w:Int,private val h:Int,private val engines:
   val c=proxy.cropRect
   val current=Native.luma(buf,intArrayOf(proxy.width,proxy.height,p.rowStride,p.pixelStride,c.left,c.top,c.right,c.bottom,proxy.imageInfo.rotationDegrees,w,h))?:return stop(R.string.poor)
   val old=prev
-  if(old==null){prev=current;return null}
-  val manual=request.manual
+  if(old==null){
+   prev=current
+   // Bind a drawn or cloud-selected crop immediately, before the user starts panning.
+   request.manual?.let{ref=current;lastGood=now;boxes=listOf(it)}
+   return null
+  }
   if(ref==null){
    val stable=Native.track(ref?:old,old,current,w,h,transform+floatArrayOf(0f,0f,1f,1f))
    prev=current
    if(pending||rotating||stable==null||stable[5]==0f) return if(++attempts>24)stop(R.string.poor) else null
    ref=current;lastGood=now
-   if(manual!=null){boxes=listOf(manual);return null}
-   val begin=System.nanoTime()
-   val ranked=engines.scan(request.engine,slow){weights->
-    Native.scan(current,w,h,request.subject?:floatArrayOf(),weights)
-   }?:return stop(R.string.poor)
-   if(diagnostics)android.util.Log.i("BidikPerf","scan_us=${(System.nanoTime()-begin)/1000} weights=${ranked.engine.count} requested=${request.engine} actual=${ranked.engine}")
-   if(ranked.boxes.isEmpty())return stop(R.string.poor)
-   boxes=ranked.boxes.asList().chunked(4).map{it.toFloatArray()}
-   fun chroma(index:Int)=proxy.planes.getOrNull(index)?.let{Chroma(it.buffer.slice(),it.rowStride,it.pixelStride)}
-   previewPixels(pixels,current,w,h,c.left,c.top,c.width(),c.height(),proxy.imageInfo.rotationDegrees,chroma(1),chroma(2))
-   val image=Bitmap.createBitmap(pixels,w,h,Bitmap.Config.ARGB_8888)
-   val choices=boxes.map {
-    val x=(it[0]*w).toInt();val y=(it[1]*h).toInt()
-    val width=(it[2]*w).toInt()-x
-    Bitmap.createBitmap(image,x,y,width,(it[3]*h).toInt()-y) to when {
-     width==w->R.string.keep
-     width>w*0.78->R.string.wider
-     else->R.string.closer
-    }
-   }
-   return Result(id,now,R.string.choose,choices=choices,engine=ranked.engine)
+   val choices=Native.candidates(current,w,h,floatArrayOf(),request.maxZoom/request.zoomRef)
+   if(choices==null||choices.size<4)return stop(R.string.poor)
+   boxes=listOf(choices.copyOf(4))
+   if(boxes.first()[2]-boxes.first()[0]>.997f)return stop(R.string.keep)
+   return null
   }
-  val selected=if(manual!=null)0 else request.selected
-  val box=boxes.getOrNull(selected)?:boxes.first()
+  val box=boxes.first()
   val anchor=ref?:return stop(R.string.lost)
   val begin=System.nanoTime()
-  val step=Native.track(anchor,old,current,w,h,transform+box)
+  val step=Native.track(anchor,old,current,w,h,transform+box+(zoom/previousZoom))
   // Correct cumulative drift using a direct observation. Never replace the immutable anchor.
   val direct=if(step==null||stale||(++tracked%20==0 && step[5]>0))
     Native.track(anchor,anchor,current,w,h,floatArrayOf(1f,0f,0f,0f)+box) else null
@@ -129,16 +116,27 @@ internal class Pipeline(private val w:Int,private val h:Int,private val engines:
    dwell.update(now,false)
    if(failedAt<0)failedAt=now
    failures++
-   return if(now-failedAt>=850||failures>=18)stop(R.string.lost) else if(selected>=0)Result(id,now,R.string.hold) else null
+   return if(now-failedAt>=850||failures>=18)stop(R.string.lost) else Result(id,now,R.string.hold)
   }
   val recovering=failures>0||stale||step==null
   failures=0;failedAt=-1;lastGood=now
+  previousZoom=zoom
   prev=current
   transform=track.copyOfRange(0,4)
-  if(selected<0)return null
-  val direction=track[4].toInt()
-  val ready=dwell.update(now,!rotating&&!recovering&&!pending&&direction==0&&step[5]>0&&track[7]<1f)
-  return Result(id,now,if(ready)R.string.ready else hints[guidance.update(direction)],track.copyOfRange(8,16))
+  val quad=track.copyOfRange(8,16)
+  val width=kotlin.math.hypot(track[0],track[1])*(box[2]-box[0])
+  val direction=direction((quad[0]+quad[4]-1)/2,(quad[1]+quad[5]-1)/2,width)
+  val steady=!rotating&&!recovering&&!pending&&direction==0&&step[5]>0&&track[7]<1f
+  val settled=dwell.update(now,steady)
+  val goal=zoomGoal(request.zoomRef,box[2]-box[0])
+  val filled=abs(width-1f)<.05f && abs(zoom/goal-1f)<.025f
+  val message=when {
+   settled&&filled -> R.string.ready
+   settled&&abs(zoom/goal-1f)>.025f -> R.string.zooming
+   else -> hints[guidance.update(direction)]
+  }
+  return Result(id,now,message,quad,goal)
+
  }
 }
 

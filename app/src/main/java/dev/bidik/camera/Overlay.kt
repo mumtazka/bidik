@@ -20,10 +20,12 @@ internal class Overlay(c:Context):View(c){
  private val paint=Paint(Paint.ANTI_ALIAS_FLAG).apply{style=Paint.Style.STROKE;strokeCap=Paint.Cap.ROUND;strokeJoin=Paint.Join.ROUND}
  private val path=Path()
  private val dp=resources.displayMetrics.density
+ private val dashes=DashPathEffect(floatArrayOf(4*dp,5*dp),0f)
+ private val rounded=CornerPathEffect(9*dp)
  fun update(raw:FloatArray?,state:Int){
   val old=quad
   if(old==null && raw!=null && android.animation.ValueAnimator.areAnimatorsEnabled())lockedAt=android.os.SystemClock.uptimeMillis()
-  ready=state==R.string.ready
+  ready=state==R.string.ready||state==R.string.zooming
   quad=if(old!=null && raw!=null){
    val distance=raw.indices.maxOf{abs(raw[it]-old[it])}
    val gain=(distance*60f).coerceIn(.42f,1f)
@@ -48,31 +50,34 @@ internal class Overlay(c:Context):View(c){
   val p=quad?:box?.let{floatArrayOf(it[0],it[1],it[2],it[1],it[2],it[3],it[0],it[3])}?:return
   val progress=((android.os.SystemClock.uptimeMillis()-lockedAt)/180f).coerceIn(0f,1f)
   if(progress<1f)postInvalidateOnAnimation()
+  val color=if(ready)0xff46d484.toInt() else 0xffffd337.toInt()
+  val x=(p[0]+p[4])*w/2
+  val y=(p[1]+p[5])*h/2
   path.reset()
-  for(i in 0..6 step 2){
-   val x=p[i]*w;val y=p[i+1]*h
-   for(sign in -1..1 step 2){
-    val j=(i+sign*2+8)%8;val u=p[j]*w-x;val v=p[j+1]*h-y
-    val t=min(.32f,dp*(25f-9f*progress)/max(1f,hypot(u,v)))
-    path.moveTo(x,y);path.lineTo(x+t*u,y+t*v)
-   }
+  path.moveTo(p[0]*w,p[1]*h)
+  for(i in 2..6 step 2)path.lineTo(p[i]*w,p[i+1]*h)
+  path.close()
+  paint.color=color
+  paint.strokeWidth=dp*1.8f
+  paint.pathEffect=rounded
+  paint.setShadowLayer(3*dp,0f,dp,0x77000000)
+  if(quad!=null)paint.alpha=(progress*255).toInt()
+  canvas.drawPath(path,paint)
+  paint.pathEffect=null
+  if(box!=null){
+   paint.style=Paint.Style.FILL
+   canvas.drawCircle(p[4]*w,p[5]*h,6*dp,paint)
+   paint.style=Paint.Style.STROKE
+  }else{
+   paint.pathEffect=dashes
+   paint.strokeWidth=dp*1.3f
+   canvas.drawLine(x,y,x+(w/2-x)*progress,y+(h/2-y)*progress,paint)
+   paint.pathEffect=null
+   canvas.drawCircle(x,y,2*dp,paint)
+   paint.strokeWidth=dp*2
+   canvas.drawLine(w/2-7*dp,h/2,w/2+7*dp,h/2,paint)
+   canvas.drawLine(w/2,h/2-7*dp,w/2,h/2+7*dp,paint)
   }
-  val x=w/2;val y=h/2
-  val a=(p[0]+p[4]-1)*x;val b=(p[1]+p[5]-1)*y
-  val d=hypot(a,b)
-  if(quad!=null && d>.04f*min(x,y)){
-   val u=a/d;val v=b/d
-   val ex=x+u*29*dp;val ey=y+v*29*dp
-   path.moveTo(x+u*11*dp,y+v*11*dp);path.lineTo(ex,ey)
-   path.moveTo(ex-(u+v)*6*dp,ey-(v-u)*6*dp);path.lineTo(ex,ey);path.lineTo(ex-(u-v)*6*dp,ey-(v+u)*6*dp)
-  }else if(quad!=null && ready){
-   path.moveTo(x-4*dp,y);path.lineTo(x-dp,y+3*dp);path.lineTo(x+5*dp,y-3*dp)
-  }
-  for(layer in 0..1){
-   paint.color=if(layer==0)0xbb000000.toInt() else if(quad!=null)0xffc4f579.toInt() else Color.WHITE
-   paint.strokeWidth=dp*if(layer==0)3.5f else 1.5f
-   canvas.drawPath(path,paint)
-   canvas.drawCircle(x,y,dp*if(ready&&quad!=null)10f else 6f,paint)
-  }
+  paint.clearShadowLayer()
  }
 }

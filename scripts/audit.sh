@@ -17,7 +17,7 @@ for v in qa debug release research; do
  "$bin/aapt" dump badging "$apk" |grep -E '^package:|SdkVersion|sdkVersion|native-code|launchable-activity'
  "$bin/aapt" dump permissions "$apk" >"$tmp/perms"
  cat "$tmp/perms"
- if grep 'uses-permission' "$tmp/perms"|grep -vE 'android.permission.CAMERA|DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'; then exit 1;fi
+ if grep 'uses-permission' "$tmp/perms"|grep -vE 'android.permission.CAMERA|android.permission.INTERNET|DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'; then exit 1;fi
  if [[ $v != release ]]; then "$bin/apksigner" verify --verbose --print-certs "$apk"
  elif "$bin/apksigner" verify "$apk" 2>/dev/null; then exit 2;fi
  python3 tools/package.py "$apk" "$v"
