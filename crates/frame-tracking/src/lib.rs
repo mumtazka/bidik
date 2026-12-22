@@ -153,6 +153,14 @@ impl Frame {
         self.search(next, p, (p.0 + 2. * (v.0 - u.0), p.1 + 2. * (v.1 - u.1)), 2)
     }
     pub fn estimate(&self, next: &Self) -> Option<(Motion, usize, f32)> {
+        self.estimate_zoom(next, 1.)
+    }
+    /// Observed lens ratio is only a search prior. Each match must survive
+    /// reverse search and a robust fit in actual frame coordinates.
+    pub fn estimate_zoom(&self, next: &Self, zoom: f32) -> Option<(Motion, usize, f32)> {
+        if !(0.5..=2.).contains(&zoom) {
+            return None;
+        }
         if self.w < 40
             || self.h < 40
             || self.w != next.w
@@ -170,6 +178,26 @@ impl Frame {
             return Some((Motion::ID, corners.len(), 0.));
         }
         let mut pairs = Vec::with_capacity(corners.len());
+        if (zoom - 1.).abs() > 0.02 {
+            let project = |(x, y): Point, z: f32| {
+                let (cx, cy) = ((self.w - 1) as f32 / 2., (self.h - 1) as f32 / 2.);
+                ((x - cx) * z + cx, (y - cy) * z + cy)
+            };
+            for &p in &corners {
+                if let Some(q) = self.search(next, p, project(p, zoom), 8) {
+                    if next
+                        .search(self, q, project(q, zoom.recip()), 8)
+                        .is_some_and(|back| norm(sub(back, p)) <= 2.)
+                    {
+                        pairs.push((p, q));
+                    }
+                }
+            }
+            if let Some(m) = Self::fit(&pairs, corners.len(), zoom) {
+                return Some(m);
+            }
+            pairs.clear();
+        }
         for &p in &corners {
             if let Some(q) = self.search(next, p, p, 6) {
                 if next
@@ -180,7 +208,7 @@ impl Frame {
                 }
             }
         }
-        if let Some(m) = Self::fit(&pairs, corners.len()) {
+        if let Some(m) = Self::fit(&pairs, corners.len(), 1.) {
             return Some(m);
         }
         let (a, b) = (self.half(), next.half());
@@ -195,9 +223,9 @@ impl Frame {
                 }
             }
         }
-        Self::fit(&pairs, corners.len())
+        Self::fit(&pairs, corners.len(), 1.)
     }
-    fn fit(pairs: &[(Point, Point)], total: usize) -> Option<(Motion, usize, f32)> {
+    fn fit(pairs: &[(Point, Point)], total: usize, zoom: f32) -> Option<(Motion, usize, f32)> {
         let n = pairs.len();
         if n < 15 || n * 3 < total {
             return None;
@@ -272,7 +300,7 @@ impl Frame {
             .sum::<f32>()
             / len as f32)
             .sqrt();
-        ((0.91..1.1).contains(&m.scale()) && rms < 1.3).then_some((m, len, rms))
+        ((0.91..1.1).contains(&(m.scale() / zoom)) && rms < 1.3).then_some((m, len, rms))
     }
 }
 #[derive(Default)]
@@ -386,13 +414,22 @@ impl Frame {
         {
             return false;
         }
+        if ![m.a, m.b, m.x, m.y].iter().all(|x| x.is_finite()) || m.scale() < 0.05 {
+            return false;
+        }
         let [l, t, r, b] = rect;
         if !(0.0 <= l && l < r && r <= 1.0 && 0.0 <= t && t < b && b <= 1.0) {
             return false;
         }
         let (mut n, mut sx, mut sy, mut xx, mut yy, mut xy) = (0f64, 0., 0., 0., 0., 0.);
-        for j in ((t * self.h as f32) as usize..(b * self.h as f32) as usize).step_by(4) {
-            for i in ((l * self.w as f32) as usize..(r * self.w as f32) as usize).step_by(4) {
+        // Small boxes previously failed even at identity: stride 4 left
+        // fewer than 120 samples. Require coverage in addition to texture.
+        let width = (r * self.w as f32) as usize - (l * self.w as f32) as usize;
+        let height = (b * self.h as f32) as usize - (t * self.h as f32) as usize;
+        let stride = (width.min(height) / 12).clamp(1, 4);
+        let expected = width.div_ceil(stride) * height.div_ceil(stride);
+        for j in ((t * self.h as f32) as usize..(b * self.h as f32) as usize).step_by(stride) {
+            for i in ((l * self.w as f32) as usize..(r * self.w as f32) as usize).step_by(stride) {
                 let (a, b) = m.map((i as f32, j as f32));
                 if a < 0. || b < 0. || a.round() >= self.w as f32 || b.round() >= self.h as f32 {
                     continue;
@@ -408,7 +445,10 @@ impl Frame {
             }
         }
         let denom = ((n * xx - sx * sx) * (n * yy - sy * sy)).sqrt();
-        n >= 120. && denom > n * n * 6. && (n * xy - sx * sy) / denom > 0.68
+        n >= 48.
+            && n >= expected as f64 * 0.55
+            && denom > n * n * 6.
+            && (n * xy - sx * sy) / denom > 0.68
     }
 }
 #[test]
@@ -454,4 +494,64 @@ fn low_contrast_translation_recovery_and_cut() {
     assert!((m.x + 9.).abs() < 0.3 && m.y.abs() < 0.3);
     assert!(f.agrees(&shifted, m, [0.2, 0.2, 0.8, 0.8]));
     assert!(f.estimate(&frame(0, 123456)).is_none());
+}
+
+#[test]
+fn small_zoom_target_and_cut() {
+    let frame = Frame {
+        w: 320,
+        h: 240,
+        data: (0..320 * 240usize)
+            .map(|k| {
+                let noise = |x: usize| {
+                    let v = (x as u32).wrapping_mul(747796405).wrapping_add(2891336453);
+                    let w = ((v >> ((v >> 28) + 4)) ^ v).wrapping_mul(277803737);
+                    (w ^ (w >> 22)) & 255
+                };
+                ((noise(k) + noise(k + 1) + noise(k + 320) + noise(k + 321)) / 4) as u8
+            })
+            .collect(),
+    };
+    let target = [0.46, 0.46, 0.54, 0.54];
+    assert!(frame.agrees(&frame, Motion::ID, target));
+    assert!(!frame.agrees(
+        &frame,
+        Motion {
+            x: 17.,
+            ..Motion::ID
+        },
+        target
+    ));
+    let mut last = Frame {
+        w: 320,
+        h: 240,
+        data: frame.data.clone(),
+    };
+    let mut total = Motion::ID;
+    for i in 1..=4 {
+        let factor = 1.14_f32.powi(i);
+        let mut zoomed = Frame {
+            w: 320,
+            h: 240,
+            data: vec![0; 320 * 240],
+        };
+        for (k, v) in zoomed.data.iter_mut().enumerate() {
+            let x = (((k % 320) as f32 - 159.5) / factor + 159.5).round() as usize;
+            let y = (((k / 320) as f32 - 119.5) / factor + 119.5).round() as usize;
+            *v = frame.data[y * 320 + x]
+        }
+        let step = last
+            .estimate_zoom(&zoomed, 1.14)
+            .unwrap_or_else(|| panic!("stage {i}"))
+            .0;
+        total = total.then(step);
+        assert!((total.scale() - factor).abs() < 0.02);
+        assert!(frame.agrees(&zoomed, total, target));
+        last = zoomed;
+    }
+    let mut covered = last;
+    for y in 96..144 {
+        covered.data[y * 320 + 125..y * 320 + 195].fill(110)
+    }
+    assert!(!frame.agrees(&covered, total, target));
 }

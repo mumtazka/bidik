@@ -151,6 +151,55 @@ pub extern "system" fn Java_dev_bidik_camera_Native_scan(
     .flatten()
     .unwrap_or_default()
 }
+#[no_mangle]
+pub extern "system" fn Java_dev_bidik_camera_Native_candidates(
+    env: JNIEnv,
+    _: JObject,
+    image: JByteArray,
+    w: i32,
+    h: i32,
+    subject: JFloatArray,
+    max_scale: f32,
+) -> jfloatArray {
+    catch_unwind(AssertUnwindSafe(|| {
+        if !(4..=1536).contains(&w)
+            || !(4..=1536).contains(&h)
+            || env.get_array_length(&image).ok()? != w * h
+        {
+            return None;
+        }
+        let mut subjects = vec![];
+        match env.get_array_length(&subject).ok()? {
+            0 => (),
+            4 => {
+                let mut roi = [0.; 4];
+                env.get_float_array_region(&subject, 0, &mut roi).ok()?;
+                subjects.push(roi.map(f64::from))
+            }
+            _ => return None,
+        }
+        let pixels = env.convert_byte_array(image).ok()?;
+        let scene = Scene::new(&pixels, w as usize, h as usize)?;
+        if let Some(detector) = DETECTOR.get() {
+            subjects.extend(detector.detect(&pixels, w as usize, h as usize))
+        }
+        let v: Vec<f32> = scene
+            .compose(&pixels, &subjects, max_scale.into())
+            .into_iter()
+            .flatten()
+            .map(|x| x as f32)
+            .collect();
+        if v.is_empty() {
+            return None;
+        }
+        let out = env.new_float_array(v.len() as i32).ok()?;
+        env.set_float_array_region(&out, 0, &v).ok()?;
+        Some(out.into_raw())
+    }))
+    .ok()
+    .flatten()
+    .unwrap_or_default()
+}
 thread_local! {
     static BUFFERS:std::cell::RefCell<[Frame;3]>=std::cell::RefCell::new(std::array::from_fn(|_| Frame{data:Vec::new(),w:0,h:0}));
 }
@@ -186,7 +235,11 @@ pub extern "system" fn Java_dev_bidik_camera_Native_track(
                 env.get_byte_array_region(&arr, 0, dst).ok()?;
             }
             let [reference, old, current] = &*pool;
-            let (step, n, rms) = old.estimate(current)?;
+            let mut zoom = [1.];
+            if env.get_array_length(&state).ok()? == 9 {
+                env.get_float_array_region(&state, 8, &mut zoom).ok()?;
+            }
+            let (step, n, rms) = old.estimate_zoom(current, zoom[0])?;
             let mut s = [0.; 8];
             env.get_float_array_region(&state, 0, &mut s).ok()?;
             let [a, b, x, y, l, t, r, bot] = s;

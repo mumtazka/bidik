@@ -33,6 +33,23 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     if !subjects.iter().all(|s| valid(*s)) {
         return Err("subject".into());
     }
+    if let Some(cap) = arg("--compose") {
+        if a as u64 * h as u64 != b as u64 * w as u64 {
+            return Err("mask before compose".into());
+        }
+        let start = std::time::Instant::now();
+        let mut protected = subjects.clone();
+        if let Some(path) = arg("--faces") {
+            let detector = faces::Cascade::load(&std::fs::read(path)?).ok_or("face model")?;
+            protected.extend(detector.detect(&img, w as usize, h as usize));
+        }
+        let views = scene.compose(&img, &protected, cap.parse()?);
+        let elapsed = start.elapsed().as_micros();
+        let best = views.first().ok_or("invalid zoom")?;
+        let result = json!({"engine":"compose","compute_us":elapsed,"protected":protected,"status":if *best==FULL{"KEEP"}else{"SELECT"},"views":views});
+        std::fs::write(arg("--json").ok_or("json")?, result.to_string())?;
+        return Ok(());
+    }
     let model = arg("--model")
         .and_then(|f| std::fs::read_to_string(f).ok())
         .and_then(|s| serde_json::from_str::<serde_json::Value>(&s).ok())

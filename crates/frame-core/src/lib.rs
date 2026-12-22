@@ -1,3 +1,4 @@
+mod compose;
 mod context;
 pub mod faces;
 pub mod geometry;
