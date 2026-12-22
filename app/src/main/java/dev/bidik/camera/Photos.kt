@@ -62,7 +62,16 @@ internal object Photos {
       BitmapFactory.decodeFile(tmp.path,info)
       require(info.outWidth>0&&info.outHeight>0)
       if(context.packageName.substringAfterLast('.') in setOf("qa","debug","research"))android.util.Log.i("BidikPerf","jpeg=${info.outWidth}x${info.outHeight}")
-      val uri=if(Build.VERSION.SDK_INT>=29){
+      val uri=publish(context,tmp,name)
+      context.getSharedPreferences("camera",0).edit { putString("last",uri.toString()) }
+      uri
+     }.getOrNull())
+    }
+   })
+  }catch(e:Exception){if(begin())finish(null)}
+ }
+ private fun publish(context:Context,tmp:File,name:String):Uri {
+  return if(Build.VERSION.SDK_INT>=29){
        val resolver=context.contentResolver
        val cv=ContentValues().apply{
         put(MediaStore.Images.Media.DISPLAY_NAME,name)
@@ -82,21 +91,39 @@ internal object Photos {
        check(tmp.renameTo(file))
        FileProvider.getUriForFile(context,context.packageName+".photos",file)
       }
-      context.getSharedPreferences("camera",0).edit { putString("last",uri.toString()) }
-      uri
-     }.getOrNull())
-    }
-   })
-  }catch(e:Exception){if(begin())finish(null)}
  }
+ fun saveCopy(context:Context,bitmap:Bitmap):Uri {
+  val name="Bidik-Edit-"+UUID.randomUUID()+".jpg"
+  val tmp=File(context.cacheDir,name)
+  try{
+   tmp.outputStream().buffered().use{check(bitmap.compress(Bitmap.CompressFormat.JPEG,96,it))}
+   check(tmp.length()>0)
+   return publish(context,tmp,name)
+  }finally{tmp.delete()}
+ }
+
  fun read(context:Context,uri:Uri,limit:Int):Bitmap?=runCatching{
   val resolver=context.contentResolver
   val info=BitmapFactory.Options().apply{inJustDecodeBounds=true;inSampleSize=1}
   resolver.openInputStream(uri).use{BitmapFactory.decodeStream(it,null,info)}
+  require(limit>0 && info.outWidth>0 && info.outHeight>0)
   while(maxOf(info.outWidth,info.outHeight)/info.inSampleSize>limit)info.inSampleSize*=2
+  require(info.outWidth.toLong()*info.outHeight/info.inSampleSize/info.inSampleSize<=64_000_000L)
   info.inJustDecodeBounds=false
+  info.inMutable=true
+  info.inPreferredColorSpace=ColorSpace.get(ColorSpace.Named.SRGB)
+  val orientation=runCatching{
+   resolver.openInputStream(uri).use{
+    val exif=ExifInterface(requireNotNull(it))
+    Matrix().apply{
+     if(exif.isFlipped)postScale(-1f,1f)
+     postRotate(exif.rotationDegrees.toFloat())
+    }
+   }
+  }.getOrDefault(Matrix())
   val bitmap=resolver.openInputStream(uri).use{requireNotNull(BitmapFactory.decodeStream(it,null,info))}
-  val rotation=resolver.openInputStream(uri).use{ExifInterface(requireNotNull(it)).rotationDegrees}
-  Bitmap.createBitmap(bitmap,0,0,bitmap.width,bitmap.height,Matrix().apply{postRotate(rotation.toFloat())},true)
+  if(orientation.isIdentity)bitmap else Bitmap.createBitmap(bitmap,0,0,bitmap.width,bitmap.height,orientation,true).also{
+   if(it!==bitmap)bitmap.recycle()
+  }
  }.getOrNull()
 }
