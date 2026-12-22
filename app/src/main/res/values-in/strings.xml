@@ -41,4 +41,5 @@
  <string name="track_box">Lacak bingkai pilihan</string>
  <string name="grow">Perbesar bingkai</string>
  <string name="shrink">Perkecil bingkai</string>
+ <string name="closer">Di tengah · Zoom tetap</string>
 </resources>

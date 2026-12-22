@@ -41,4 +41,5 @@
  <string name="track_box">Track selected frame</string>
  <string name="grow">Enlarge frame</string>
  <string name="shrink">Shrink frame</string>
+ <string name="closer">Centered · Fixed zoom</string>
 </resources>

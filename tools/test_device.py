@@ -10,6 +10,7 @@ class Device(unittest.TestCase):
         self.assertEqual(row['track_ms']['p95'],5.13)
         self.assertEqual(row['jpeg'],['4000x3000'])
         self.assertIsNone(summary('',[])['preview_fps'])
+        self.assertEqual(summary('preview_ns=10 preview_ns=40000010',[])['preview_fps'],25)
     def test_overlay(self):
         a=[[0,0],[1,0],[1,1],[0,1]]
         self.assertEqual(errors([dict(chart=a,overlay=[[x+3,y+4] for x,y in a])])['median_px'],5)

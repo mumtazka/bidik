@@ -181,11 +181,11 @@ internal fun Editor(source:Uri,onClose:()->Unit){
         }.padding(horizontal=5.dp,vertical=4.dp).defaultMinSize(minWidth=58.dp,minHeight=40.dp),
         horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.Center){
         if(tab==0||tab==3){
-         Box(Modifier.size(58.dp,48.dp)){
+         Box(Modifier.size(58.dp,44.dp)){
           thumbs[tab*10+i]?.let{Image(it.asImageBitmap(),null,Modifier.fillMaxSize(),contentScale=if(tab==0)ContentScale.Crop else ContentScale.Fit)}
          }
         }
-        Text((if(isActive)"✓ " else "")+name,color=if(isActive)yellow else white,fontSize=11.sp,maxLines=1)
+        Text(name,color=if(isActive)yellow else white,fontSize=12.sp,maxLines=1)
        }
       }
      }
@@ -201,10 +201,12 @@ internal fun Editor(source:Uri,onClose:()->Unit){
       Action("↺",enabled=enabled,description=t("Atur ulang","Reset")){edit(change(if(index==0)100 else 0))}
      }else Text(t("Tahan foto untuk melihat asli","Hold photo to compare"),color=gray,fontSize=12.sp)
     }
-    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())){
-     tabs.forEachIndexed{i,label->
-      Action(label,tab==i,!busy){
-       tab=i;tool=if(i==2)9 else 1
+    BoxWithConstraints(Modifier.fillMaxWidth()){
+     Row(Modifier.horizontalScroll(rememberScrollState()).widthIn(min=maxWidth),horizontalArrangement=Arrangement.SpaceEvenly){
+      tabs.forEachIndexed{i,label->
+       Action(label,tab==i,!busy){
+        tab=i;tool=if(i==2)9 else 1
+       }
       }
      }
     }

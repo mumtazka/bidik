@@ -69,8 +69,8 @@ internal enum class Control { GRID, SETTINGS, FLASH, RATIO, SCAN, SHUTTER, GALLE
   val ratio=if(wide)1/aspect else aspect
   val side=if(wide)minOf(244.dp,maxWidth*.39f) else 0.dp
   val compact=maxHeight<680.dp
-  val band=if(compact)80.dp else 100.dp
-  val space=if(wide)maxHeight-12.dp else maxHeight-band-130.dp
+  val band=if(compact)88.dp else 100.dp
+  val space=if(wide)maxHeight-12.dp else maxHeight-band-(if(ui.high==ui.low)86.dp else 130.dp)
   val width=minOf((maxWidth-side)*.94f,space*ratio)
   val height=width/ratio
   val start=if(wide)0.dp else 48.dp
@@ -92,7 +92,7 @@ internal enum class Control { GRID, SETTINGS, FLASH, RATIO, SCAN, SHUTTER, GALLE
    val prefix=if(ui.local)stringResource(R.string.local) else ui.label
    Column(Modifier.height(if(wide)86.dp else 38.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.Center){
     if(ui.status==R.string.busy)TextButton({action(Control.RETRY)}){Text(stringResource(R.string.retry),color=gold)}
-    else Crossfade(if(prefix.isEmpty())text else "$prefix · $text",label="guide"){hint->
+    else Crossfade(if(prefix.isEmpty())text else "$prefix · $text",animationSpec=androidx.compose.animation.core.tween(120),label="guide"){hint->
      Text(hint,color=if(ready)mint else gold,fontSize=13.sp,maxLines=if(wide)2 else 1,overflow=TextOverflow.Ellipsis)
     }
    }
@@ -117,7 +117,7 @@ internal enum class Control { GRID, SETTINGS, FLASH, RATIO, SCAN, SHUTTER, GALLE
     Box(Modifier.size(72.dp).clip(CircleShape).border(2.dp,Color.White,CircleShape).clickable(enabled=ui.enabled){action(Control.SHUTTER)}.semantics{contentDescription=shoot}.padding(5.dp).background(if(ui.enabled)Color.White else Color.Gray,CircleShape))
     val scan=stringResource(if(ui.active)R.string.cancel else R.string.scan)
     Box(Modifier.size(50.dp).clip(CircleShape).background(if(ui.active)Color(0xff272727) else Color(0xff30270d)).clickable{action(Control.SCAN)}.semantics{contentDescription=scan},contentAlignment=Alignment.Center){
-     Crossfade(ui.active,label="sparkle"){cancel->
+     Crossfade(ui.active,animationSpec=androidx.compose.animation.core.tween(140),label="sparkle"){cancel->
       Canvas(Modifier.size(26.dp)){
        val u=size.width/26
        if(cancel){

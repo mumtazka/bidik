@@ -131,6 +131,7 @@ internal class Pipeline(private val w:Int,private val h:Int,private val diagnost
   val goal=zoomGoal(request.zoomRef,box[2]-box[0])
   val filled=abs(width-1f)<.05f && abs(zoom/goal-1f)<.025f
   val message=when {
+   settled&&goal>request.maxZoom+.001f -> R.string.closer
    settled&&filled -> R.string.ready
    settled&&abs(zoom/goal-1f)>.025f -> R.string.zooming
    else -> hints[guidance.update(direction)]

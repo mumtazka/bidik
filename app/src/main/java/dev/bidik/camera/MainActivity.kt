@@ -151,6 +151,9 @@ class MainActivity:ComponentActivity(){
    scaleType=PreviewView.ScaleType.FILL_CENTER
    contentDescription=getString(R.string.viewfinder)
   }
+  if(lab)preview.setFrameUpdateListener(main){timestamp->
+   if(session==token)android.util.Log.i("BidikPerf","preview_ns=$timestamp")
+  }
   markers=Overlay(this).also{it.grid=ui.grid}
   val frame=FrameLayout(this).apply{addView(preview);addView(markers)}
   touch=Touch(preview,markers,ui,{camera},{clear()},{arm(it)},::manualZoom)
@@ -332,7 +335,7 @@ class MainActivity:ComponentActivity(){
  private fun arm(box:FloatArray?){
   clear()
   if(!supported||saving||pending)return
-  if(box!=null&&zoomGoal(zoom,box[2]-box[0])>ui.high+.001f){ui.status=R.string.limit;return}
+  if(box!=null&&ui.high>ui.low&&zoomGoal(zoom,box[2]-box[0])>ui.high+.001f){ui.status=R.string.limit;return}
   ui.active=true;ui.local=box==null;ui.status=if(box==null)R.string.scanning else R.string.hold
   req=ShotPlan(sequence,box,zoom,ui.high)
   markers.box=box;markers.invalidate()

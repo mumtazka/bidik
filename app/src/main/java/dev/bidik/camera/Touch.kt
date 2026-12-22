@@ -17,7 +17,7 @@ internal class Touch(
  private var drawing=false
  private var changed=false
  private var pinched=false
- private val minSize get()=max(.08f,ui.zoom/ui.high)
+ private val minSize get()=if(ui.high==ui.low).18f else max(.08f,ui.zoom/ui.high)
  private val radius=26*view.resources.displayMetrics.density
  private var held=false
  private val hold=Runnable { held=true;begin(origin.x,origin.y) }
