@@ -128,6 +128,52 @@ def best_model(train,val,geom=False):
     idx=int(np.argmax([v[0] for v in vals]))
     return models[idx],vals,vals[idx][2]
 
+class MlpPredictor:
+    """Small candidate ranker; no second vision pass for each crop."""
+    def __init__(self,scaler,network):
+        self.scaler=scaler
+        self.network=network.eval()
+    def predict(self,x):
+        a=torch.from_numpy(self.scaler.transform(x).astype(np.float32))
+        with torch.inference_mode():return self.network(a).flatten().numpy()
+
+def fit_mlp(train,val):
+    # Fixed architecture and hyperparameters before viewing test results.
+    rng=np.random.default_rng(221226);torch.manual_seed(221226)
+    xs=[];ys=[]
+    for _,x,y,_,_ in train:
+        # Pair sampling within each scene: keep high and low-ranked alternatives.
+        a=rng.integers(0,len(y),size=128);b=rng.integers(0,len(y),size=128)
+        good=np.where(y[a]>y[b],a,b);bad=np.where(y[a]>y[b],b,a)
+        keep=(y[good]-y[bad])>.05
+        if np.any(keep):
+            xs.append(np.stack([x[good[keep]],x[bad[keep]]],axis=1))
+            ys.append(np.stack([y[good[keep]],y[bad[keep]]],axis=1))
+    X=np.concatenate(xs);Y=np.concatenate(ys).astype(np.float32)
+    scaler=StandardScaler().fit(X.reshape(-1,X.shape[-1]))
+    X=torch.from_numpy(scaler.transform(X.reshape(-1,X.shape[-1])).reshape(X.shape).astype(np.float32))
+    Y=torch.from_numpy(Y)
+    net=torch.nn.Sequential(torch.nn.Linear(X.shape[-1],24),torch.nn.ReLU(),torch.nn.Linear(24,1))
+    opt=torch.optim.AdamW(net.parameters(),lr=8e-4,weight_decay=.015)
+    best=None;records=[]
+    import copy
+    for epoch in range(1,16):
+        net.train()
+        for idx in torch.randperm(len(X)).split(512):
+            score=net(X[idx]).squeeze(-1)
+            truth=Y[idx]
+            mse=torch.nn.functional.mse_loss(score,truth)
+            pair=torch.nn.functional.softplus(-4*(score[:,0]-score[:,1])).mean()
+            loss=mse+.10*pair
+            opt.zero_grad();loss.backward();opt.step()
+        if epoch in (3,6,9,12,15):
+            model=MlpPredictor(scaler,copy.deepcopy(net))
+            for gain in (0.,.015,.03,.05,.075):
+                metric=float(scores(model,val,False,gain).mean())
+                records.append((metric,epoch,gain))
+                if best is None or metric>best[0]:best=(metric,model,gain)
+    return best[1],records,best[2]
+
 def export_research(net, model, out, gain):
     """Create developer-local model files, never APK assets/production weights."""
     import hashlib
@@ -162,19 +208,29 @@ def export_research(net, model, out, gain):
     assert expected.shape==(1,28,28,104)
     np.testing.assert_allclose(actual,expected,rtol=1e-3,atol=3e-4)
     # Fold StandardScaler mean and std into Ridge for the phone's tiny linear head.
-    scaler=model.named_steps['standardscaler']
-    ridge=model.named_steps['ridge']
-    w=ridge.coef_/scaler.scale_
-    bias=float(ridge.intercept_-np.dot(w,scaler.mean_))
-    assert len(w)==641 and np.isfinite(w).all()
-    (out/'rank-head.json').write_text(json.dumps(dict(schema=1,channels=104,size=28,weights=w.tolist(),bias=bias,
-        encoder_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),minimum_gain=gain,use='research-only FCDB training data; do not distribute')))
+    if isinstance(model,MlpPredictor):
+        scaler=model.scaler
+        w0=model.network[0].weight.detach().numpy()/scaler.scale_[None,:]
+        b0=model.network[0].bias.detach().numpy()-w0@scaler.mean_
+        w1=model.network[2].weight.detach().numpy().reshape(-1)
+        b1=float(model.network[2].bias.detach().numpy()[0])
+        assert w0.shape==(24,641)
+        head=dict(schema=2,hidden=24,weights=w0.reshape(-1).tolist(),hidden_bias=b0.tolist(),output_weights=w1.tolist(),bias=b1)
+    else:
+        scaler=model.named_steps['standardscaler']
+        ridge=model.named_steps['ridge']
+        w=ridge.coef_/scaler.scale_
+        bias=float(ridge.intercept_-np.dot(w,scaler.mean_))
+        assert len(w)==641 and np.isfinite(w).all()
+        head=dict(schema=1,weights=w.tolist(),bias=bias)
+    head.update(channels=104,size=28,encoder_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),minimum_gain=gain,use='research-only FCDB training data; do not distribute')
+    (out/'rank-head.json').write_text(json.dumps(head))
     print('local export verified against PyTorch:',path,flush=True)
 
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--train',type=pathlib.Path,required=True);p.add_argument('--test',type=pathlib.Path,required=True)
-    p.add_argument('--out',type=pathlib.Path,required=True);p.add_argument('--export-dir',type=pathlib.Path);p.add_argument('--viewport',action='store_true');a=p.parse_args()
+    p.add_argument('--out',type=pathlib.Path,required=True);p.add_argument('--export-dir',type=pathlib.Path);p.add_argument('--viewport',action='store_true');p.add_argument('--compare-mlp',action='store_true');a=p.parse_args()
     torch.set_num_threads(2);torch.set_num_interop_threads(1)
     train=json.loads(a.train.read_text());test=json.loads(a.test.read_text())
     assert not ({r['flickr_photo_id'] for r in train}&{r['flickr_photo_id'] for r in test})
@@ -189,13 +245,23 @@ def main():
     print('candidate count',sum(len(x) for _,x,_,_,_ in tr),'features',tr[0][1].shape[1],flush=True)
     geom,gval,ggain=best_model(tr,va,True);rgb,rval,rgain=best_model(tr,va,False)
     print('geometry val',gval,'RGB val',rval,flush=True)
-    result={'train':len(tr),'validation':len(va),'test':len(te),'geometry_val':gval,'rgb_val':rval,'geometry_gain':ggain,'rgb_gain':rgain,'viewport':a.viewport,'rows':[]}
+    selected=rgb;sgain=rgain;selected_name='ridge';mlp=None;mval=[];mgain=0.
+    if a.compare_mlp:
+        mlp,mval,mgain=fit_mlp(tr,va)
+        print('MLP val',mval,flush=True)
+        if max(v[0] for v in mval)>max(v[0] for v in rval):
+            selected=mlp;sgain=mgain;selected_name='mlp'
+    print('Selected by validation:',selected_name,sgain,flush=True)
+    result={'train':len(tr),'validation':len(va),'test':len(te),'geometry_val':gval,'rgb_val':rval,'geometry_gain':ggain,'rgb_gain':rgain,'mlp_val':mval,'mlp_gain':mgain,'selected':selected_name,'selected_gain':sgain,'viewport':a.viewport,'rows':[]}
     for i,x,y,b,ms in te:
         gidx=pick(geom,x,b,True,ggain);ridx=pick(rgb,x,b,False,rgain)
-        result['rows'].append(dict(id=i,geometry=float(y[gidx]),rgb=float(y[ridx]),oracle=float(np.max(y)),geometry_box=b[gidx].tolist(),rgb_box=b[ridx].tolist(),ms=ms))
-    for name in ('geometry','rgb','oracle'):
+        start=time.perf_counter();sidx=pick(selected,x,b,False,sgain);head_ms=(time.perf_counter()-start)*1000
+        row=dict(id=i,geometry=float(y[gidx]),rgb=float(y[ridx]),selected=float(y[sidx]),oracle=float(np.max(y)),geometry_box=b[gidx].tolist(),rgb_box=b[ridx].tolist(),selected_box=b[sidx].tolist(),ms=ms,head_ms=head_ms)
+        if mlp is not None:row['mlp']=float(y[pick(mlp,x,b,False,mgain)])
+        result['rows'].append(row)
+    for name in ('geometry','rgb','selected','oracle')+(('mlp',) if mlp is not None else ()):
         print(name,round(np.mean([r[name] for r in result['rows']]),4),flush=True)
     print('host features p50/p95',np.percentile([r['ms'] for r in result['rows']],[50,95]),flush=True)
     a.out.parent.mkdir(exist_ok=True,parents=True);a.out.write_text(json.dumps(result,indent=2))
-    if a.export_dir:export_research(net,rgb,a.export_dir,rgain)
+    if a.export_dir:export_research(net,selected,a.export_dir,sgain)
 if __name__=='__main__':main()

@@ -16,10 +16,11 @@ internal object SceneEncoderFactory{
   val root=File(context.filesDir,"coach")
   val model=File(root,"encoder.onnx")
   val head=File(root,"rank-head.json")
-  if(!model.isFile||model.length() !in 1024..25_000_000||!head.isFile||head.length() !in 1024..100_000)return null
+  if(!model.isFile||model.length() !in 1024..25_000_000||!head.isFile||head.length() !in 1024..1_000_000)return null
   return runCatching{
    val config=JSONObject(head.readText())
-   require(config.getInt("schema")==1&&config.getInt("channels")==104&&config.getInt("size")==28)
+   val schema=config.getInt("schema")
+   require(schema in 1..2&&config.getInt("channels")==104&&config.getInt("size")==28)
    val weights=config.getJSONArray("weights")
    val digest=MessageDigest.getInstance("SHA-256")
    model.inputStream().use{stream->
@@ -28,7 +29,12 @@ internal object SceneEncoderFactory{
    }
    val sha=digest.digest().joinToString(""){"%02x".format(it.toInt() and 255)}
    require(sha==config.getString("encoder_sha256"))
-   val rank=RgbRankHead(DoubleArray(weights.length()){weights.getDouble(it)},config.getDouble("bias"),config.optDouble("minimum_gain",0.0))
+   val packed=DoubleArray(weights.length()){weights.getDouble(it)}
+   val rank=if(schema==1)RgbRankHead(packed,config.getDouble("bias"),config.optDouble("minimum_gain",0.0))else{
+    require(config.getInt("hidden")==24)
+    val h=config.getJSONArray("hidden_bias");val o=config.getJSONArray("output_weights")
+    RgbRankHead(packed,config.getDouble("bias"),config.optDouble("minimum_gain",0.0),DoubleArray(h.length()){h.getDouble(it)},DoubleArray(o.length()){o.getDouble(it)})
+   }
    val env=OrtEnvironment.getEnvironment()
    val session=OrtSession.SessionOptions().use{options->
     options.setIntraOpNumThreads(2)

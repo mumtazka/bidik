@@ -83,4 +83,14 @@ class CoachTest{
   // Independent NumPy integral + feature layout reference.
   assertEquals(.2533049912255732,score,1e-8)
  }
+ @Test fun hiddenHeadAndZoomCap(){
+  val weights=DoubleArray(641*24);weights[8]=2.0;weights[641+8]=-1.0
+  val hidden=DoubleArray(24){0.0};hidden[1]=.5
+  val out=DoubleArray(24);out[0]=.3;out[1]=.8
+  val head=RgbRankHead(weights,.1,0.0,hidden,out)
+  val map=SpatialPool(104,28,DoubleArray(104*28*28))
+  assertEquals(.7,head.score(map,ShotBox.FULL),1e-8)
+  assertTrue(head.recommend(map,null,minScale=.72f).all{it.width>=.71999f})
+  assertThrows(IllegalArgumentException::class.java){RgbRankHead(DoubleArray(10),0.0,0.0,DoubleArray(24),DoubleArray(24))}
+ }
 }

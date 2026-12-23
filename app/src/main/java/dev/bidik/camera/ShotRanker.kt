@@ -101,12 +101,26 @@ internal class SpatialPool(val channels:Int,val size:Int,values:DoubleArray){
 }
 
 /** Ridge scaler is folded into coefficients when exported (no model training on phone). */
-internal class RgbRankHead(private val weights:DoubleArray,private val bias:Double,private val minimumGain:Double=0.0){
- init{require(weights.size==641&&weights.all{it.isFinite()}&&bias.isFinite()&&minimumGain.isFinite()&&minimumGain in 0.0..0.5)}
+internal class RgbRankHead(private val weights:DoubleArray,private val bias:Double,
+ private val minimumGain:Double=0.0,private val hiddenBias:DoubleArray?=null,private val outputWeights:DoubleArray?=null){
+ init{
+  val hidden=hiddenBias?.size?:0
+  require(bias.isFinite()&&minimumGain.isFinite()&&minimumGain in 0.0..0.5&&weights.all{it.isFinite()})
+  if(hidden==0)require(weights.size==641&&outputWeights==null)
+  else require(hidden==24&&weights.size==641*hidden&&outputWeights?.size==hidden&&
+   hiddenBias!!.all{it.isFinite()}&&outputWeights.all{it.isFinite()})
+ }
  fun score(map:SpatialPool,box:ShotBox):Double{
   require(map.channels==104&&map.size==28)
   val f=map.feature(box)
-  return bias+weights.indices.sumOf{weights[it]*f[it]}
+  if(hiddenBias==null||outputWeights==null)return bias+weights.indices.sumOf{weights[it]*f[it]}
+  var result=bias
+  for(i in hiddenBias.indices){
+   var z=hiddenBias[i]
+   for(j in f.indices)z+=weights[i*641+j]*f[j]
+   result+=max(0.0,z)*outputWeights[i]
+  }
+  return result
  }
  fun recommend(map:SpatialPool,subject:ShotBox?,ratioNorm:Float=1f,minScale:Float=.4f):List<ShotBox>{
   val all=ShotGeometry.candidates(subject,ratioNorm,minScale).map{it to score(map,it)}
