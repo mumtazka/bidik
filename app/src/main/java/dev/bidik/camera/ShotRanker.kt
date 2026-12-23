@@ -20,17 +20,24 @@ internal object ColorCoach{
    val a=((x1-x0)*(y1-y0)*255).coerceAtLeast(1)
    colors[0][j*n+i]=r/a;colors[1][j*n+i]=g/a;colors[2][j*n+i]=b/a
   }
-  val mean=colors.map{it.average()}
+  // Estimate the dominant border color robustly; a global mean wrongly
+  // makes uniform background as salient as an isolated foreground subject.
+  val border=(0 until n*n).filter{it/n in 0..1||it/n in n-2 until n||it%n in 0..1||it%n in n-2 until n}
+  val background=colors.map{c->border.map{c[it]}.sorted().let{it[it.size/2]}}
   val sal=DoubleArray(n*n)
   for(j in 0 until n)for(i in 0 until n){
    val k=j*n+i
    // Color contrast and a local structure cue; not merely grayscale edge energy.
-   val contrast=sqrt(colors.indices.sumOf{c->(colors[c][k]-mean[c]).pow(2)})
+   val contrast=sqrt(colors.indices.sumOf{c->(colors[c][k]-background[c]).pow(2)})
    val chroma=maxOf(colors[0][k],colors[1][k],colors[2][k])-minOf(colors[0][k],colors[1][k],colors[2][k])
    val a=if(i>0)colors.indices.sumOf{c->abs(colors[c][k]-colors[c][k-1])}else 0.0
    val b=if(j>0)colors.indices.sumOf{c->abs(colors[c][k]-colors[c][k-n])}else 0.0
-   sal[k]=.64*contrast+.22*chroma+.14*(a+b)/2
+   sal[k]=.78*contrast+.05*chroma+.17*(a+b)/2
   }
+  // Remove diffuse background response; preserve broad or patterned scenes
+  // by keeping the conservative wide candidate whenever no clear peak exists.
+  val floor=sal.sorted()[sal.size/5]
+  for(k in sal.indices)sal[k]=max(0.0,sal[k]-floor)
   val total=sal.sum()
   if(total<3.0&&subject==null)return listOf(center)
   val maps=SpatialPool(1,n,sal)

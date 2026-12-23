@@ -35,3 +35,16 @@ internal fun drawnFrame(x0:Float,y0:Float,x:Float,y:Float,minimum:Float):FrameBo
     val size=max(abs(x-x0),abs(y-y0)).coerceIn(minimum.coerceIn(.02f,1f),1f)
     return FrameBox(x0+if(x<x0)-size/2 else size/2,y0+if(y<y0)-size/2 else size/2,size).fit(minimum)
 }
+
+/** A short gap is not a scene cut. Never approve a stale target. */
+internal class TrackingRecovery {
+ private var first:Long?=null
+ private var misses=0
+ val active get()=first!=null
+ fun miss(now:Long):Boolean {
+  val start=first?:now.also{first=it}
+  misses++
+  return now-start>=850||misses>=18
+ }
+ fun reset(){first=null;misses=0}
+}

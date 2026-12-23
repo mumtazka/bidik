@@ -8,6 +8,7 @@
  <string name="adjust">Drag to move · Release to track</string>
  <string name="cancel">Cancel</string>
  <string name="hold">Hold steady</string>
+ <string name="recovering">Finding the frame again…</string>
  <string name="lost">Target lost. Scan again.</string>
  <string name="poor">Need more detail or light</string>
  <string name="saved">Photo saved</string>
@@ -41,7 +42,7 @@
  <string name="track_box">Track selected frame</string>
  <string name="grow">Enlarge frame</string>
  <string name="shrink">Shrink frame</string>
- <string name="closer">Centered · Fixed zoom</string>
+ <string name="closer">Move closer · Fixed zoom</string>
  <string name="local_rgb">RGB guide</string>
  <string name="local_ai">Local AI</string>
  <string name="local_luma">Luma guide</string>

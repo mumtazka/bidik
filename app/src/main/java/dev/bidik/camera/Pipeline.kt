@@ -40,7 +40,7 @@ internal class Stability {
  }
 }
 
-internal data class Result(val id:Long,val at:Long,val message:Int,val quad:FloatArray?=null,val goal:Float=0f,val initial:Boolean=false,val engine:Int=0)
+internal data class Result(val id:Long,val at:Long,val message:Int,val quad:FloatArray?=null,val goal:Float=0f,val initial:Boolean=false,val engine:Int=0,val recovering:Boolean=false)
 internal class Pipeline(private val w:Int,private val h:Int,private val diagnostics:Boolean=false,private val encoder:()->SceneEncoder?={null}) {
  private var previousZoom=1f
  private var id=-1L
@@ -55,8 +55,7 @@ internal class Pipeline(private val w:Int,private val h:Int,private val diagnost
  private var lastGood=0L
  private var cost=0L
  private var tracked=0
- private var failedAt=-1L
- private var failures=0
+ private var recovery=TrackingRecovery()
  private var cameraTime=CameraOrder()
  private val hints=intArrayOf(R.string.hold,R.string.left,R.string.right,R.string.up,R.string.down,R.string.level,R.string.zin,R.string.zout)
  fun process(proxy:ImageProxy,request:ShotPlan,zoom:Float,pending:Boolean,slow:Boolean,rotating:Boolean=false):Result? {
@@ -64,7 +63,7 @@ internal class Pipeline(private val w:Int,private val h:Int,private val diagnost
   if(id!=request.id) {
    id=request.id;previousZoom=zoom
    cameraTime=CameraOrder()
-   prev=null;ref=null;boxes=emptyList();ended=false;last=0;failures=0;failedAt=-1;tracked=0
+   prev=null;ref=null;boxes=emptyList();ended=false;last=0;recovery=TrackingRecovery();tracked=0
    transform=floatArrayOf(1f,0f,0f,0f)
    dwell=Stability();guidance=Guidance()
   }
@@ -86,7 +85,7 @@ internal class Pipeline(private val w:Int,private val h:Int,private val diagnost
    val begin=System.nanoTime()
    val manual=ShotBox.from(request.manual)
    val fixedZoom=request.maxZoom<=request.zoomRef+.001f
-   val cap=if(fixedZoom)2.5f else (request.maxZoom/request.zoomRef).coerceIn(1f,3.5f)
+   val cap=if(fixedZoom)2.5f else (request.maxZoom/request.zoomRef).coerceIn(1f,2.5f)
    val minimum=(1f/cap).coerceIn(.4f,1f)
    var engine=0
    val chosen=if(manual!=null)manual else {
@@ -128,21 +127,19 @@ internal class Pipeline(private val w:Int,private val h:Int,private val diagnost
   val step=Native.track(anchor,old,current,w,h,transform+box+(zoom/previousZoom))
   // Correct cumulative drift using a direct observation. Never replace the immutable anchor.
   val direct=if(step==null||stale||(++tracked%20==0 && step[5]>0))
-    Native.track(anchor,anchor,current,w,h,floatArrayOf(1f,0f,0f,0f)+box) else null
+    Native.track(anchor,anchor,current,w,h,floatArrayOf(1f,0f,0f,0f)+box+(zoom/request.zoomRef)) else null
   val track=if(direct!=null && direct[6]>=20 && direct[7]<1f)direct else step
   val us=(System.nanoTime()-begin)/1000
   cost=(cost*3+us/1000)/4
-  if(diagnostics)android.util.Log.i("BidikPerf","track_us=$us time=$now valid=${track!=null} recovering=${failures>0||stale} inliers=${track?.get(6)} rms=${track?.get(7)}")
+  if(diagnostics)android.util.Log.i("BidikPerf","track_us=$us time=$now valid=${track!=null} recovering=${recovery.active||stale} inliers=${track?.get(6)} rms=${track?.get(7)}")
 
   if(track==null) {
    guidance.update(0)
    dwell.update(now,false)
-   if(failedAt<0)failedAt=now
-   failures++
-   return if(now-failedAt>=850||failures>=18)stop(R.string.lost) else Result(id,now,R.string.hold)
+   return if(recovery.miss(now))stop(R.string.lost) else Result(id,now,R.string.recovering,recovering=true)
   }
-  val recovering=failures>0||stale||step==null
-  failures=0;failedAt=-1;lastGood=now
+  val recovering=recovery.active||stale||step==null
+  recovery.reset();lastGood=now
   previousZoom=zoom
   prev=current
   transform=track.copyOfRange(0,4)

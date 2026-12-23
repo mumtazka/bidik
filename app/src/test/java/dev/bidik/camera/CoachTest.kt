@@ -56,6 +56,38 @@ class CoachTest{
   val shots=ColorCoach.recommend(RgbFrame(64,64,p),subject)
   assertTrue(shots.isNotEmpty());assertTrue(shots.all{it.contains(subject)&&it.valid()})
  }
+ @Test fun adaptiveCropVariesBySubjectSizeAndZoomLimit(){
+  fun image(side:Int):RgbFrame {
+   val n=112
+   return RgbFrame(n,n,IntArray(n*n){i->
+    val x=i%n;val y=i/n
+    if(abs(x-56)<side/2&&abs(y-56)<side/2)0xffffbb22.toInt() else 0xff555555.toInt()
+   })
+  }
+  val widths=listOf(16,42,85).map{ColorCoach.recommend(image(it),null).first().width}
+  assertTrue("expected distinct scale: $widths",widths[0]<widths[1]&&widths[1]<widths[2])
+  assertTrue("crop widths: $widths",widths[0]<=.65001f&&widths[2]>=.79999f)
+  val limit=ColorCoach.recommend(image(16),null,minScale=.77f).first()
+  assertTrue(limit.width>=.77f-1e-5f)
+  for(s in listOf(.4f,.59f,.77f,1f)){
+   val candidates=ShotGeometry.candidates(null,minScale=s)
+   assertTrue(candidates.all{it.valid()&&it.width>=s-1e-6f})
+   assertTrue(candidates.any{abs(it.width-s)<1e-5f})
+  }
+ }
+ @Test fun recoverOnlyForBoundedGap(){
+  val r=TrackingRecovery()
+  assertFalse(r.active)
+  assertFalse(r.miss(100))
+  assertTrue(r.active)
+  assertFalse(r.miss(500))
+  assertFalse(r.miss(949))
+  assertTrue(r.miss(950))
+  r.reset()
+  assertFalse(r.active)
+  repeat(17){assertFalse(r.miss(1000+it.toLong()))}
+  assertTrue(r.miss(1018))
+ }
  @Test fun pooledFeaturesMatchAnalyticIntegral(){
   val map=SpatialPool(1,4,DoubleArray(16){it.toDouble()})
   assertEquals(120.0,map.sum(ShotBox.FULL)[0],1e-8)

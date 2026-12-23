@@ -8,6 +8,7 @@
  <string name="adjust">Geser lalu lepas untuk melacak</string>
  <string name="cancel">Batal</string>
  <string name="hold">Tahan kamera</string>
+ <string name="recovering">Mencari frame kembali…</string>
  <string name="lost">Target hilang. Pindai ulang.</string>
  <string name="poor">Perlu detail atau cahaya tambahan</string>
  <string name="saved">Foto tersimpan</string>
@@ -41,7 +42,7 @@
  <string name="track_box">Lacak bingkai pilihan</string>
  <string name="grow">Perbesar bingkai</string>
  <string name="shrink">Perkecil bingkai</string>
- <string name="closer">Di tengah · Zoom tetap</string>
+ <string name="closer">Dekati objek · Zoom tetap</string>
  <string name="local_rgb">Panduan RGB</string>
  <string name="local_ai">AI lokal</string>
  <string name="local_luma">Panduan luma</string>

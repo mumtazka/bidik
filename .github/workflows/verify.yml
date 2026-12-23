@@ -19,6 +19,16 @@ jobs:
           curl -fsSL https://github.com/google/bundletool/releases/download/1.18.2/bundletool-all-1.18.2.jar -o "$RUNNER_TEMP/bundle.jar"
           echo "378b5434cd1378bef6b2bc527b8c7f0ff2584b273830335bce54d6d0813c8584  $RUNNER_TEMP/bundle.jar" | sha256sum -c -
           BUNDLETOOL="$RUNNER_TEMP/bundle.jar" ./scripts/verify.sh release
+      - name: Upload verified phone-testing APKs
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bidik-2-phone-testing-${{ github.sha }}
+          path: |
+            app/build/outputs/apk/qa/app-qa.apk
+            app/build/outputs/apk/research/app-research.apk
+          if-no-files-found: error
+          retention-days: 14
   emulator:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04

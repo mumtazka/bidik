@@ -321,12 +321,12 @@ class MainActivity:ComponentActivity(){
  }
  private val expire=Runnable{if(req!=null)clear(R.string.lost)}
  private val stale=Runnable{
-  if(req!=null){markers.update(null,0);ui.status=R.string.lost;pauseRamp()}
+  if(req!=null){markers.recover();ui.status=R.string.recovering;pauseRamp()}
  }
  private fun pauseRamp(){zoomTicket++;ramp=false;pending=false}
  private fun clear(message:Int=0){
   cloud.cancel();sequence++;req=null;pauseRamp()
-  vibrated=false;ui.active=false;ui.label="";ui.local=false;ui.status=message
+  lastValid=0;vibrated=false;ui.active=false;ui.label="";ui.local=false;ui.status=message
   if(::markers.isInitialized){
    markers.removeCallbacks(stale);markers.removeCallbacks(expire)
    markers.box=null;markers.update(null,0)
@@ -370,7 +370,12 @@ class MainActivity:ComponentActivity(){
   markers.postDelayed(stale,260);markers.postDelayed(expire,2000)
   markers.box=null
   if(result.quad==null){
-   pauseRamp();markers.update(null,0);ui.status=R.string.lost;return
+   // Freeze/fade the last known outline during short recovery. It has
+   // no directional cue and cannot become Ready or drive auto zoom.
+   pauseRamp()
+   if(result.recovering){markers.recover();ui.status=R.string.recovering}
+   else{markers.update(null,0);ui.status=R.string.lost}
+   return
   }
   lastValid=now
   if(scanStarted>0){

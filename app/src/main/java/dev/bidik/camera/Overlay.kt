@@ -16,6 +16,8 @@ internal class Overlay(c:Context):View(c){
   invalidate()
  }
  private var ready=false
+ private var recovering=false
+ private var recoveryAt=0L
  private var lockedAt=0L
  private var fromQuad:FloatArray?=null
  private var motionAt=0L
@@ -41,7 +43,8 @@ internal class Overlay(c:Context):View(c){
   val animate=android.animation.ValueAnimator.areAnimatorsEnabled()
   if(old==null&&safe!=null)lockedAt=if(animate)now else now-180
   // Ready is emitted only by the tracker. Zooming is alignment, not capture success.
-  ready=state==R.string.ready||state==R.string.zooming
+  ready=state==R.string.ready
+  recovering=false
   if(safe==null||old==null||!animate||state==R.string.ready){fromQuad=null;motionDuration=0f}
   else{
    val distance=safe.indices.maxOf{abs(safe[it]-old[it])}
@@ -49,6 +52,12 @@ internal class Overlay(c:Context):View(c){
   }
   quad=safe
   invalidate()
+ }
+ fun recover(){
+  if(recovering)return
+  val now=android.os.SystemClock.uptimeMillis()
+  quad=displayed(now);fromQuad=null;motionDuration=0f
+  ready=false;recovering=true;recoveryAt=now;invalidate()
  }
  override fun onDraw(canvas:Canvas){
   val w=width.toFloat();val h=height.toFloat()
@@ -67,6 +76,9 @@ internal class Overlay(c:Context):View(c){
   val p=displayed(android.os.SystemClock.uptimeMillis())?:box?.let{floatArrayOf(it[0],it[1],it[2],it[1],it[2],it[3],it[0],it[3])}?:return
   val progress=((android.os.SystemClock.uptimeMillis()-lockedAt)/180f).coerceIn(0f,1f)
   if(progress<1f)postInvalidateOnAnimation()
+  val recoveryAge=android.os.SystemClock.uptimeMillis()-recoveryAt
+  if(recovering&&recoveryAge>=420)return
+  if(recovering)postInvalidateOnAnimation()
   val color=if(ready)0xff46d484.toInt() else 0xffffd337.toInt()
   val x=(p[0]+p[4])*w/2
   val y=(p[1]+p[5])*h/2
@@ -78,9 +90,10 @@ internal class Overlay(c:Context):View(c){
   paint.strokeWidth=dp*1.8f
   paint.pathEffect=rounded
   paint.setShadowLayer(3*dp,0f,dp,0x77000000)
-  if(quad!=null)paint.alpha=(progress*255).toInt()
+  if(quad!=null)paint.alpha=if(recovering)(135*(1f-recoveryAge/420f)).toInt().coerceIn(0,135) else (progress*255).toInt()
   canvas.drawPath(path,paint)
   paint.pathEffect=null
+  if(recovering){paint.clearShadowLayer();return}
   if(box!=null){
    paint.style=Paint.Style.FILL
    canvas.drawCircle(p[4]*w,p[5]*h,6*dp,paint)

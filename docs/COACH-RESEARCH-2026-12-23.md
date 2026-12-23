@@ -1,8 +1,8 @@
 # Bidik 2.0 local AI coach — release gate
 
 **HOLD — research candidate, not a release.** Based on feature/bidik-2-camera
-at f0129d2; existing camera and editor work preserved. No new public tag,
-release, or production model is authorized by these results.
+at f0129d2; existing camera and editor work preserved. No new public tag, release, or production model is justified by these results.
+The maintainer requested integration to main specifically for phone testing.
 
 ## Changes
 - Actual camera-view RGB sampling honoring crop, rotation and YUV strides.
@@ -67,3 +67,33 @@ algorithm.
    orientation and camera lifecycle. Verify motion and accessibility visually.
 4. Build and verify signed production APK/AAB and release evidence only
    after gates pass. No release or replacement of existing installations now.
+
+
+## Follow-up: tracking and varied zoom
+Additional creator demos were visually observed on TikTok (Instagram's reels
+grid prompted for sign-in before playback):
+- https://www.tiktok.com/@shootframed/video/7698539871811505422 :
+  architecture framed within palm trees, narrow outlined candidate positioned
+  on the glass facade, followed by a centered framing transition and editor.
+- https://www.tiktok.com/@shootframed/video/7710304334319226125 :
+  broad coast preview -> tighter composition featuring palms and path, rather
+  than cropping around the brightest object (the sun); editor follows capture.
+  These are edited demos, not controlled timings or evidence of the private model.
+
+The fallback uses border-color contrast and existing geometry to avoid treating
+uniform background as an equally salient subject. This is still a heuristic,
+not a semantic model. On the 64 available masked FCDB previews without face
+guard it selected 8 tighter frames (width .70–.85); the other 56 were kept.
+This exploratory evaluation is not an independent release gate.
+
+Short tracking gaps now enter a recovery state: stop auto zoom, remove ready
+state and direction cues, fade last valid outline for up to 420 ms; reacquire
+against the immutable anchor using the measured absolute lens zoom ratio.
+Bounded recovery ends after 850 ms or 18 misses, avoiding false lock on a
+different scene. The selected crop spans 0.4–1.0 normalized width before
+hardware zoom limits, allows physical movement on a fixed-zoom lens, and is
+not constrained to one hardcoded zoom size.
+
+Main's CI uploads separate QA and research APKs only after build and package
+audit. No GitHub Release is created. Research uses local separately prepared
+weights only, never included in the repository or CI artifact.
