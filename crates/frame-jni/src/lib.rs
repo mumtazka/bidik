@@ -93,6 +93,35 @@ pub extern "system" fn Java_dev_bidik_camera_Native_faces(
     .unwrap_or(0)
 }
 #[no_mangle]
+pub extern "system" fn Java_dev_bidik_camera_Native_detectSubjects(
+    env: JNIEnv,
+    _: JObject,
+    image: JByteArray,
+    w: i32,
+    h: i32,
+) -> jfloatArray {
+    catch_unwind(AssertUnwindSafe(|| {
+        if !(40..=640).contains(&w)
+            || !(40..=640).contains(&h)
+            || env.get_array_length(&image).ok()? != w * h
+        {
+            return None;
+        }
+        let pixels = env.convert_byte_array(image).ok()?;
+        let mut faces = vec![];
+        if let Some(detector) = DETECTOR.get() {
+            faces = detector.detect(&pixels, w as usize, h as usize);
+        }
+        let v: Vec<f32> = faces.into_iter().flatten().map(|x| x as f32).collect();
+        let out = env.new_float_array(v.len() as i32).ok()?;
+        env.set_float_array_region(&out, 0, &v).ok()?;
+        Some(out.into_raw())
+    }))
+    .ok()
+    .flatten()
+    .unwrap_or_default()
+}
+#[no_mangle]
 pub extern "system" fn Java_dev_bidik_camera_Native_scan(
     env: JNIEnv,
     _: JObject,

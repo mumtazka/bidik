@@ -17,20 +17,37 @@ internal class Overlay(c:Context):View(c){
  }
  private var ready=false
  private var lockedAt=0L
+ private var fromQuad:FloatArray?=null
+ private var motionAt=0L
+ private var motionDuration=0f
  private val paint=Paint(Paint.ANTI_ALIAS_FLAG).apply{style=Paint.Style.STROKE;strokeCap=Paint.Cap.ROUND;strokeJoin=Paint.Join.ROUND}
  private val path=Path()
  private val dp=resources.displayMetrics.density
  private val dashes=DashPathEffect(floatArrayOf(4*dp,5*dp),0f)
  private val rounded=CornerPathEffect(9*dp)
+ private fun displayed(now:Long):FloatArray?{
+  val target=quad?:return null
+  val from=fromQuad?:return target
+  if(motionDuration<=0f)return target
+  val t=((now-motionAt)/motionDuration).coerceIn(0f,1f)
+  val eased=1f-(1f-t)*(1f-t)*(1f-t)
+  if(t<1f)postInvalidateOnAnimation()
+  return FloatArray(8){from[it]+(target[it]-from[it])*eased}
+ }
  fun update(raw:FloatArray?,state:Int){
-  val old=quad
-  if(old==null && raw!=null && android.animation.ValueAnimator.areAnimatorsEnabled())lockedAt=android.os.SystemClock.uptimeMillis()
+  val now=android.os.SystemClock.uptimeMillis()
+  val old=displayed(now)
+  val safe=raw?.takeIf{it.size==8&&it.all{v->v.isFinite()&&v in -4f..5f}}
+  val animate=android.animation.ValueAnimator.areAnimatorsEnabled()
+  if(old==null&&safe!=null)lockedAt=if(animate)now else now-180
+  // Ready is emitted only by the tracker. Zooming is alignment, not capture success.
   ready=state==R.string.ready||state==R.string.zooming
-  quad=if(old!=null && raw!=null){
-   val distance=raw.indices.maxOf{abs(raw[it]-old[it])}
-   val gain=(distance*60f).coerceIn(.42f,1f)
-   FloatArray(8){old[it]+gain*(raw[it]-old[it])}
-  }else raw
+  if(safe==null||old==null||!animate||state==R.string.ready){fromQuad=null;motionDuration=0f}
+  else{
+   val distance=safe.indices.maxOf{abs(safe[it]-old[it])}
+   fromQuad=old;motionAt=now;motionDuration=if(distance>.05f)36f else 86f
+  }
+  quad=safe
   invalidate()
  }
  override fun onDraw(canvas:Canvas){
@@ -47,7 +64,7 @@ internal class Overlay(c:Context):View(c){
    canvas.drawCircle(focus.x,focus.y,dp*(22+shrink*8),paint)
    postInvalidateOnAnimation()
   }
-  val p=quad?:box?.let{floatArrayOf(it[0],it[1],it[2],it[1],it[2],it[3],it[0],it[3])}?:return
+  val p=displayed(android.os.SystemClock.uptimeMillis())?:box?.let{floatArrayOf(it[0],it[1],it[2],it[1],it[2],it[3],it[0],it[3])}?:return
   val progress=((android.os.SystemClock.uptimeMillis()-lockedAt)/180f).coerceIn(0f,1f)
   if(progress<1f)postInvalidateOnAnimation()
   val color=if(ready)0xff46d484.toInt() else 0xffffd337.toInt()
@@ -73,7 +90,7 @@ internal class Overlay(c:Context):View(c){
    paint.strokeWidth=dp*1.3f
    canvas.drawLine(x,y,x+(w/2-x)*progress,y+(h/2-y)*progress,paint)
    paint.pathEffect=null
-   canvas.drawCircle(x,y,2*dp,paint)
+   canvas.drawCircle(x,y,if(ready)3.5f*dp else 2*dp,paint)
    paint.strokeWidth=dp*2
    canvas.drawLine(w/2-7*dp,h/2,w/2+7*dp,h/2,paint)
    canvas.drawLine(w/2,h/2-7*dp,w/2,h/2+7*dp,paint)

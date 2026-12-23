@@ -42,4 +42,7 @@
  <string name="grow">Enlarge frame</string>
  <string name="shrink">Shrink frame</string>
  <string name="closer">Centered · Fixed zoom</string>
+ <string name="local_rgb">RGB guide</string>
+ <string name="local_ai">Local AI</string>
+ <string name="local_luma">Luma guide</string>
 </resources>

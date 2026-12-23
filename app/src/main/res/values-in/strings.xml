@@ -42,4 +42,7 @@
  <string name="grow">Perbesar bingkai</string>
  <string name="shrink">Perkecil bingkai</string>
  <string name="closer">Di tengah · Zoom tetap</string>
+ <string name="local_rgb">Panduan RGB</string>
+ <string name="local_ai">AI lokal</string>
+ <string name="local_luma">Panduan luma</string>
 </resources>

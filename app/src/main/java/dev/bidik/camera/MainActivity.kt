@@ -46,6 +46,7 @@ class MainActivity:ComponentActivity(){
  private val prefs by lazy{getSharedPreferences("camera",0)}
  private val main by lazy{ContextCompat.getMainExecutor(this)}
  private val analysis=Executors.newSingleThreadExecutor()
+ @Volatile private var encoder:SceneEncoder?=null
  private val landscape get()=resources.configuration.orientation==Configuration.ORIENTATION_LANDSCAPE
  private lateinit var preview:PreviewView
  private lateinit var markers:Overlay
@@ -81,7 +82,7 @@ class MainActivity:ComponentActivity(){
  override fun onCreate(savedInstanceState:Bundle?){
   super.onCreate(savedInstanceState)
   WindowCompat.setDecorFitsSystemWindows(window,false)
-  if(lab)analysis.execute{runCatching{assets.open("face.bin").use{Native.faces(it.readBytes())}}}
+  if(lab)analysis.execute{runCatching{assets.open("face.bin").use{Native.faces(it.readBytes())}};encoder=SceneEncoderFactory.create(this)}
   ui.grid=prefs.getBoolean("grid",true)
   savedInstanceState?.getString("editing")?.let{editor(it.toUri())}
   onBackPressedDispatcher.addCallback(this){
@@ -109,7 +110,7 @@ class MainActivity:ComponentActivity(){
   releaseCamera()
   super.onPause()
  }
- override fun onDestroy(){cloud.close();analysis.shutdown();super.onDestroy()}
+ override fun onDestroy(){cloud.close();analysis.execute{encoder?.close();encoder=null};analysis.shutdown();super.onDestroy()}
  private fun releaseCamera(){
   session++
   touch?.dispose()
@@ -215,7 +216,7 @@ class MainActivity:ComponentActivity(){
    if(width!=0){
     val stream=ImageAnalysis.Builder().setTargetRotation(rotation).setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
      .setResolutionSelector(ResolutionSelector.Builder().setResolutionStrategy(ResolutionStrategy(Size(width,width*3/4),ResolutionStrategy.FALLBACK_RULE_CLOSEST_LOWER_THEN_HIGHER)).build()).build()
-    val pipe=Pipeline(if(landscape)320 else (320*preview.width/preview.height).coerceIn(40,320),if(landscape)(320*preview.height/preview.width).coerceIn(40,320) else 320,lab)
+    val pipe=Pipeline(if(landscape)320 else (320*preview.width/preview.height).coerceIn(40,320),if(landscape)(320*preview.height/preview.width).coerceIn(40,320) else 320,lab){encoder}
     val latest=java.util.concurrent.atomic.AtomicReference<Result?>()
     var lastStamp=0L
     var powerCheck=0L
@@ -235,7 +236,8 @@ class MainActivity:ComponentActivity(){
         powerCheck=tick+1000
        }
        val result=pipe.process(proxy,request,zoom,pending,slow||constrained,tick<motionUntil)
-       if(result!=null && latest.getAndSet(result)==null)runOnUiThread{
+       if(result?.initial==true)runOnUiThread{if(session==token&&req?.id==result.id)render(result)}
+       else if(result!=null && latest.getAndSet(result)==null)runOnUiThread{
         val fresh=latest.getAndSet(null)
         if(session==token&&fresh!=null&&req?.id==fresh.id)render(fresh)
        }
@@ -357,9 +359,11 @@ class MainActivity:ComponentActivity(){
  private fun render(result:Result){
   val now=SystemClock.elapsedRealtime()
   if(now-result.at>300)return
+  if(result.initial&&result.engine!=0)ui.label=getString(result.engine)
   if(result.message in listOf(R.string.poor,R.string.keep,R.string.lost)){
    val local=ui.local
-   clear(result.message);ui.local=local
+   val label=ui.label
+   clear(result.message);ui.local=local;ui.label=label
    return
   }
   markers.removeCallbacks(stale);markers.removeCallbacks(expire)
@@ -416,7 +420,7 @@ class MainActivity:ComponentActivity(){
  private fun shoot(){
   val photo=capture?:return
   if(saving||Photos.busy.get())return
-  clear();saving=true;ui.enabled=false
+  clear();saving=true;ui.enabled=false;ui.capturePulse++
   val token=session
   Photos.capture(applicationContext,photo){uri->
    runOnUiThread{
