@@ -40,7 +40,7 @@ internal class Stability {
 }
 
 internal data class Result(val id:Long,val at:Long,val message:Int,val quad:FloatArray?=null,val goal:Float=0f)
-internal class Pipeline(private val w:Int,private val h:Int,private val diagnostics:Boolean=false) {
+internal class Pipeline(private val w:Int,private val h:Int,private val diagnostics:Boolean=false,private val weights:()->FloatArray?={null}) {
  private var previousZoom=1f
  private var id=-1L
  private var ref:ByteArray?=null
@@ -93,7 +93,17 @@ internal class Pipeline(private val w:Int,private val h:Int,private val diagnost
    prev=current
    if(pending||rotating||stable==null||stable[5]==0f) return if(++attempts>24)stop(R.string.poor) else null
    ref=current;lastGood=now
-   val choices=Native.candidates(current,w,h,floatArrayOf(),request.maxZoom/request.zoomRef)
+   val start=System.nanoTime()
+   val cap=request.maxZoom/request.zoomRef
+   val learned=weights()?.let{model->
+    runCatching{Native.scan(current,w,h,floatArrayOf(),model)}.getOrNull()
+   }
+   val feasible=learned?.asList()?.chunked(4)?.firstOrNull{r->
+    r.size==4 && r.all{it in 0f..1f} && r[2]>r[0] && r[3]>r[1] &&
+     abs((r[2]-r[0])-(r[3]-r[1]))<.003f && (r[2]-r[0])*cap>=.9999f
+   }?.toFloatArray()
+   val choices=feasible?:Native.candidates(current,w,h,floatArrayOf(),cap)
+   if(diagnostics)android.util.Log.i("BidikPerf","rank_ms=${(System.nanoTime()-start)/1000000.0} learned=${feasible!=null}")
    if(choices==null||choices.size<4)return stop(R.string.poor)
    boxes=listOf(choices.copyOf(4))
    if(boxes.first()[2]-boxes.first()[0]>.997f)return stop(R.string.keep)

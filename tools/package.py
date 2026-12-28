@@ -3,15 +3,16 @@ assert json.load(open("models/manifest.json"))["release"]==["rank8"]
 with zipfile.ZipFile(sys.argv[1]) as z,tempfile.TemporaryDirectory() as d:
     libs=[]
     import hashlib
-    key=("base/" if sys.argv[1].endswith(".aab") else "")+"assets/rank8.json"
+    prefix="base/" if sys.argv[1].endswith(".aab") else ""
+    key=prefix+"assets/rank8.json"
     assert hashlib.sha256(z.read(key)).hexdigest()==json.load(open("models/manifest.json"))["rank8"]["sha256"]
     print("Rank8 SHA-256 OK")
     research=json.load(open("models/v2/manifest.json"))["assets"]
     extras=set()
     if len(set(z.namelist()))!=len(z.namelist()):raise ValueError("duplicate entry")
-    if sys.argv[2] in {"debug","qa","research"}:
+    if sys.argv[2] in {"debug","qa","research","release"}:
         for f,digest in research.items():
-            path="assets/"+f
+            path=prefix+"assets/"+f
             if hashlib.sha256(z.read(path)).hexdigest()!=digest:raise ValueError(path)
             extras.add(path)
     print("Experimental assets",sorted(extras))

@@ -45,6 +45,7 @@ class MainActivity:ComponentActivity(){
  }
  private val prefs by lazy{getSharedPreferences("camera",0)}
  private val main by lazy{ContextCompat.getMainExecutor(this)}
+ @Volatile private var visionWeights:FloatArray?=null
  private val analysis=Executors.newSingleThreadExecutor()
  private val landscape get()=resources.configuration.orientation==Configuration.ORIENTATION_LANDSCAPE
  private lateinit var preview:PreviewView
@@ -81,7 +82,7 @@ class MainActivity:ComponentActivity(){
  override fun onCreate(savedInstanceState:Bundle?){
   super.onCreate(savedInstanceState)
   WindowCompat.setDecorFitsSystemWindows(window,false)
-  if(lab)analysis.execute{runCatching{assets.open("face.bin").use{Native.faces(it.readBytes())}}}
+  analysis.execute{visionWeights=runCatching{Engine.VISION.load(assets)}.getOrNull()}
   ui.grid=prefs.getBoolean("grid",true)
   savedInstanceState?.getString("editing")?.let{editor(it.toUri())}
   onBackPressedDispatcher.addCallback(this){
@@ -215,7 +216,7 @@ class MainActivity:ComponentActivity(){
    if(width!=0){
     val stream=ImageAnalysis.Builder().setTargetRotation(rotation).setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
      .setResolutionSelector(ResolutionSelector.Builder().setResolutionStrategy(ResolutionStrategy(Size(width,width*3/4),ResolutionStrategy.FALLBACK_RULE_CLOSEST_LOWER_THEN_HIGHER)).build()).build()
-    val pipe=Pipeline(if(landscape)320 else (320*preview.width/preview.height).coerceIn(40,320),if(landscape)(320*preview.height/preview.width).coerceIn(40,320) else 320,lab)
+    val pipe=Pipeline(if(landscape)320 else (320*preview.width/preview.height).coerceIn(40,320),if(landscape)(320*preview.height/preview.width).coerceIn(40,320) else 320,lab){visionWeights}
     val latest=java.util.concurrent.atomic.AtomicReference<Result?>()
     var lastStamp=0L
     var powerCheck=0L
